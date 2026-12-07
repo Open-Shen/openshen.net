@@ -11,7 +11,7 @@ export function Footer({ locale, m }: { locale: Locale; m: Messages }) {
             <div className="container footer__grid">
                 <div>
                     <p className="wordmark">{m.meta.siteName}</p>
-                    <p>{f.nonAffiliation}</p>
+                    <p>{f.tagline}</p>
                 </div>
                 <div>
                     <h2>{f.project}</h2>
@@ -46,9 +46,6 @@ export function Footer({ locale, m }: { locale: Locale; m: Messages }) {
                     <ul role="list">
                         <li>
                             <Link href={`/${locale}/licence/`}>{f.licence}</Link>
-                        </li>
-                        <li>
-                            <Link href={`/${locale}/disclaimer/`}>{f.disclaimer}</Link>
                         </li>
                     </ul>
                 </div>

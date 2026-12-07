@@ -100,10 +100,11 @@
 }
 
 /* 3.2 Script fonts by page language. */
-:root:lang(zh-Hans) { --font-script: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; }
-:root:lang(zh-Hant) { --font-script: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, sans-serif; }
-:root:lang(ja) { --font-script: "Hiragino Sans", "Yu Gothic UI", "Noto Sans CJK JP", system-ui, sans-serif; }
-:root:lang(ko) { --font-script: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", system-ui, sans-serif; }
+:root:lang(zh-Hans), .langs a:lang(zh-Hans) { --font-script: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; }
+:root:lang(zh-Hant), .langs a:lang(zh-Hant) { --font-script: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, sans-serif; }
+:root:lang(ja), .langs a:lang(ja) { --font-script: "Hiragino Sans", "Yu Gothic UI", "Noto Sans CJK JP", system-ui, sans-serif; }
+:root:lang(ko), .langs a:lang(ko) { --font-script: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", system-ui, sans-serif; }
+:root:lang(th), .langs a:lang(th) { --font-script: "Leelawadee UI", "Thonburi", "Noto Sans Thai", system-ui, sans-serif; }
 :root:lang(vi) { --font-display: "Inter", var(--font-script); }
 :root:lang(ur) { --font-display: var(--font-script); }
 
@@ -199,6 +200,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
     position: fixed; inset: var(--header-h) auto auto auto;
     inset-inline-end: max(var(--gutter), (100vi - 75rem) / 2 + var(--gutter));
     margin: 0; min-inline-size: 12rem; padding: var(--space-2);
+    max-block-size: calc(100dvb - var(--header-h) - var(--space-4)); overflow-y: auto;
     border: 1px solid var(--border-strong); border-radius: var(--radius-control);
     background: var(--surface); color: var(--text);
 }
@@ -209,10 +211,14 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
     }
 }
 .langs ul { list-style: none; margin: 0; padding: 0; }
+.langs li { break-inside: avoid; }
+@media (width >= 53.75rem) { .langs ul { columns: 2; column-gap: var(--space-2); } }
 .langs a {
     display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
     min-block-size: 2.75rem; padding-inline: var(--space-3); border-radius: var(--radius-control);
     color: var(--text); text-decoration: none;
+    /* --font-text resolved on :root, so re-read this link's own --font-script. */
+    font-family: "Inter", var(--font-script);
 }
 .langs a:hover { background: color-mix(in srgb, var(--text) 9%, transparent); }
 .langs a:not([aria-current]) .icon { visibility: hidden; }

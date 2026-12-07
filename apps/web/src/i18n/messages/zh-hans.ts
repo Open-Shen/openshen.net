@@ -9,8 +9,6 @@ const zhHans: Messages = {
         downloadsDescription: "下载 Open Shen 一体化安装程序，或单独下载服务端、客户端和启动器，支持 Windows 和 Linux。",
         licenceTitle: "许可证",
         licenceDescription: "Open Shen 以及本网站所用字体和图标的许可证。",
-        disclaimerTitle: "免责声明",
-        disclaimerDescription: "Open Shen 是什么，不是什么。",
         notFoundTitle: "找不到页面",
     },
     common: {
@@ -135,7 +133,7 @@ const zhHans: Messages = {
         failed: "无法复制",
     },
     footer: {
-        nonAffiliation: "与该游戏的开发商或发行商无关。",
+        tagline: "某款二次元游戏的开源服务端软件。",
         project: "项目",
         community: "社区",
         legal: "法律",
@@ -146,7 +144,6 @@ const zhHans: Messages = {
         contributing: "贡献指南",
         codeOfConduct: "行为准则",
         licence: "许可证",
-        disclaimer: "免责声明",
     },
     licence: {
         lead: "Open Shen 各项目均为自由软件，采用 GNU Affero 通用公共许可证第 3 版（AGPLv3）。",
@@ -158,14 +155,6 @@ const zhHans: Messages = {
         fontLicenceRubik: "Rubik 许可证（SIL OFL 1.1）",
         iconLicence: "Phosphor Icons 许可证（MIT）",
         agplLicence: "GNU Affero 通用公共许可证 v3.0",
-    },
-    disclaimer: {
-        lead: "Open Shen 是一个独立的社区项目。",
-        paragraphs: [
-            "Open Shen 与该游戏的开发商或发行商没有任何关联，也未获得其认可或赞助。它不包含他们的任何代码或资源，使用时需要你自己拥有游戏。",
-            "本软件按原样提供，不附带任何形式的担保。使用风险自负，并请备份你重视的一切。",
-            "此文本为占位内容。维护者将在此发布正式的免责声明。",
-        ],
     },
     notFound: {
         text: "你要找的页面不存在，或已被移动。",

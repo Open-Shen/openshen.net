@@ -29,7 +29,7 @@ export function pageMetadata(
             title: fullTitle,
             description,
             url: `/${locale}${path}`,
-            locale: localeInfo[locale].lang.replace("-", "_"),
+            locale: localeInfo[locale].og,
             images: [{ url: socialImage, width: 1200, height: 630, alt: siteName }],
         },
         twitter: { card: "summary_large_image", title: fullTitle, description, images: [socialImage] },

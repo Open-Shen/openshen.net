@@ -41,11 +41,11 @@ describe("format", () => {
     });
     test("formatDate is long and in UTC", () => {
         expect(formatDate("en", "2026-12-02T23:30:00Z")).toBe("2 December 2026");
-        expect(formatDate("ar", "2026-12-02T00:00:00Z")).toContain("2026");
+        expect(formatDate("ja", "2026-12-02T00:00:00Z")).toContain("2026");
     });
     test("localizePath swaps the language segment", () => {
         expect(localizePath("/en/downloads/", "ru")).toBe("/ru/downloads/");
-        expect(localizePath("/ar/", "zh-hans")).toBe("/zh-hans/");
+        expect(localizePath("/ja/", "zh-hans")).toBe("/zh-hans/");
         expect(localizePath("/downloads", "en")).toBe("/en/downloads/");
     });
 });

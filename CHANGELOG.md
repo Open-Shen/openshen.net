@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Site (`apps/web`)
+
+- Every text language the game ships in: Traditional Chinese, Japanese, Korean, Spanish, French,
+  Thai, Vietnamese, German, Indonesian, Brazilian Portuguese, Turkish and Italian join English,
+  Simplified Chinese and Russian. The language list shows two columns on wide screens.
+- Removed Arabic, which the game doesn't ship in.
+- `og:locale` is a valid language_TERRITORY value (`zh_TW`, `pt_BR`) instead of the page's
+  language tag.
+- Removed the disclaimer page. The footer now describes the project instead.
+- The Discord invite points at the real server.
+
 ### Serving (`nginx`, `deploy`)
 
 - Deploys on Coolify: its proxy handles TLS and certificates, so certbot, the TLS snippet and

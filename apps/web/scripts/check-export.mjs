@@ -5,8 +5,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const out = resolve(dirname(fileURLToPath(import.meta.url)), "../out");
-const locales = ["en", "zh-hans", "ru", "ar"];
-const pages = ["", "downloads/", "licence/", "disclaimer/", "page-not-found/"];
+const locales = ["en", "zh-hans", "zh-hant", "ja", "ko", "es", "fr", "ru", "th", "vi", "de", "id", "pt", "tr", "it"];
+const pages = ["", "downloads/", "licence/", "page-not-found/"];
 const problems = [];
 
 for (const locale of locales) {
@@ -33,9 +33,6 @@ const all = css.join("\n");
 for (const needle of ["light-dark(", "animation-timeline", "inset-inline", "/resources/scenes/hero-light.svg", ":dir(rtl)"]) {
     if (!all.includes(needle)) problems.push(`built CSS lost "${needle}"`);
 }
-
-const ar = readFileSync(join(out, "ar/index.html"), "utf8");
-if (!/<html[^>]*lang="ar"[^>]*dir="rtl"/.test(ar)) problems.push("ar/index.html is not lang=ar dir=rtl");
 
 if (problems.length) {
     console.error(`[check-export] ${problems.length} problem(s):\n  ${problems.join("\n  ")}`);

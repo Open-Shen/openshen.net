@@ -112,7 +112,7 @@ export const links = {
     /** The header's, hero's and footer's "Source code" links point at the server (section 1.2). */
     sourceCode: projects.server.sourceUrl,
     releaseNotes: `${github(projects.server)}/releases`,
-    discord: "https://discord.gg/openshen",
+    discord: "https://discord.gg/sJ7VatCYvZ",
     contributing: `${projects.server.sourceUrl}/blob/main/CONTRIBUTING.md`,
     codeOfConduct: `${projects.server.sourceUrl}/blob/main/CODE_OF_CONDUCT.md`,
 } as const;

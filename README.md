@@ -10,7 +10,7 @@ section numbers.
 
 ```
                  ┌────────────────────────── NGINX ──────────────────────────┐
- browser ──────▶ │ /                → 302 to /en/, /zh-hans/, /ru/ or /ar/   │
+ browser ──────▶ │ /                → 302 to /en/, /zh-hans/, /ja/, …        │
                  │ /{lang}/…        → static pages (Next.js export)          │
                  │ /_next/static/   → hashed build files, cached for a year  │
                  │ /resources/      → fonts, scenes, licences                │
@@ -34,8 +34,10 @@ loads. That gives the states the plan describes: placeholder bars while loading,
 loading fails, and Download buttons that work before any of it arrives, because file names carry
 no version and point at GitHub's `releases/latest/download/` addresses.
 
-The site ships in English, Simplified Chinese, Russian and Arabic (right to left). Translations
-are drafts and need review by native speakers before launch.
+The site ships in every text language the game supports (English, Simplified and Traditional
+Chinese, Japanese, Korean, Spanish, French, Russian, Thai, Vietnamese, German, Indonesian,
+Brazilian Portuguese, Turkish, Italian). Translations are drafts and need review by native
+speakers before launch.
 
 ## Before going live: values to confirm
 
@@ -49,8 +51,7 @@ marked there.
 - Each project's `status`: `released`, `prerelease` or `unreleased`. It is known in advance, like
   the file names, so buttons work before release details load.
 - The release file names (`files`). They must match the assets on the GitHub releases exactly.
-- The Discord invite, contributing guide, code of conduct and "Other builds" links (`links`).
-- The disclaimer wording (`apps/web/src/i18n/messages/*.ts`, `disclaimer`).
+- The contributing guide, code of conduct and "Other builds" links (`links`).
 
 Release hashes come from GitHub's asset `digest` field. For older assets without one, the API reads
 a `SHA256SUMS` (or `checksums.txt`) asset in the same release, or a `<file>.sha256` asset beside
@@ -175,8 +176,9 @@ else to English. A missing page answers 404 with the not-found page in the addre
 
 To add a language: add it to `apps/web/src/i18n/locales.ts`, add a message file beside
 `messages/en.ts` (the type checker and `src/test/i18n.test.ts` insist that every message and
-placeholder is present), and add it to the three `map` blocks in `nginx/conf.d/00-maps.conf` and
-the list in `apps/web/scripts/check-export.mjs`.
+placeholder is present) and register it in `apps/web/src/i18n/index.ts`, add it to the four `map`
+blocks in `nginx/conf.d/00-maps.conf` and the list in `apps/web/scripts/check-export.mjs`, and, if
+its script needs its own fonts, add a `--font-script` rule in `apps/web/src/app/globals.css`.
 
 ## Licences
 

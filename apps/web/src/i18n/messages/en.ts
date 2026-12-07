@@ -14,8 +14,6 @@ const en = {
             "Download the Open Shen installer, or the server, client and launcher by themselves, for Windows and Linux.",
         licenceTitle: "Licence",
         licenceDescription: "The licences of Open Shen and of the fonts and icons this website uses.",
-        disclaimerTitle: "Disclaimer",
-        disclaimerDescription: "What Open Shen is and is not.",
         notFoundTitle: "Page not found",
     },
     common: {
@@ -144,7 +142,7 @@ const en = {
         failed: "Could not copy",
     },
     footer: {
-        nonAffiliation: "Not affiliated with the game's developer or publisher.",
+        tagline: "An open-source server software for a certain anime game.",
         project: "Project",
         community: "Community",
         legal: "Legal",
@@ -155,7 +153,6 @@ const en = {
         contributing: "Contributing",
         codeOfConduct: "Code of conduct",
         licence: "Licence",
-        disclaimer: "Disclaimer",
     },
     licence: {
         lead: "The Open Shen projects are free software under the GNU Affero General Public License, version 3 (AGPLv3).",
@@ -167,14 +164,6 @@ const en = {
         fontLicenceRubik: "Rubik licence (SIL OFL 1.1)",
         iconLicence: "Phosphor Icons licence (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
-    },
-    disclaimer: {
-        lead: "Open Shen is an independent community project.",
-        paragraphs: [
-            "Open Shen is not affiliated with, endorsed by or sponsored by the game's developer or publisher. It contains none of their code or assets, and you need your own copy of the game to use it.",
-            "The software is provided as is, without warranty of any kind. Use it at your own risk, and keep backups of anything you care about.",
-            "This text is a placeholder. The maintainers will publish the final disclaimer here.",
-        ],
     },
     notFound: {
         text: "The page you asked for does not exist, or it has moved.",

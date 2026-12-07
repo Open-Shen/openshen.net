@@ -11,8 +11,6 @@ const ru: Messages = {
             "Скачайте установщик Open Shen или отдельно сервер, клиент и лаунчер для Windows и Linux.",
         licenceTitle: "Лицензия",
         licenceDescription: "Лицензии Open Shen, а также шрифтов и значков этого сайта.",
-        disclaimerTitle: "Отказ от ответственности",
-        disclaimerDescription: "Что такое Open Shen и чем он не является.",
         notFoundTitle: "Страница не найдена",
     },
     common: {
@@ -139,7 +137,7 @@ const ru: Messages = {
         failed: "Не удалось скопировать",
     },
     footer: {
-        nonAffiliation: "Не связан с разработчиком или издателем игры.",
+        tagline: "Серверное ПО с открытым исходным кодом для одной аниме-игры.",
         project: "Проект",
         community: "Сообщество",
         legal: "Правовая информация",
@@ -150,7 +148,6 @@ const ru: Messages = {
         contributing: "Как помочь проекту",
         codeOfConduct: "Правила поведения",
         licence: "Лицензия",
-        disclaimer: "Отказ от ответственности",
     },
     licence: {
         lead: "Проекты Open Shen — свободное программное обеспечение под лицензией GNU Affero General Public License версии 3 (AGPLv3).",
@@ -162,14 +159,6 @@ const ru: Messages = {
         fontLicenceRubik: "Лицензия Rubik (SIL OFL 1.1)",
         iconLicence: "Лицензия Phosphor Icons (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
-    },
-    disclaimer: {
-        lead: "Open Shen — независимый проект сообщества.",
-        paragraphs: [
-            "Open Shen не связан с разработчиком или издателем игры, не одобрен и не спонсируется ими. Он не содержит их кода или ресурсов, и для работы вам нужна собственная копия игры.",
-            "Программа предоставляется «как есть», без каких-либо гарантий. Используйте её на свой риск и делайте резервные копии всего, что вам важно.",
-            "Это временный текст. Сопровождающие опубликуют здесь окончательный отказ от ответственности.",
-        ],
     },
     notFound: {
         text: "Запрошенной страницы нет или она перемещена.",

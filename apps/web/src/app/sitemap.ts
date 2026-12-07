@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/metadata";
 
 export const dynamic = "force-static";
 
-const pages = ["/", "/downloads/", "/licence/", "/disclaimer/"];
+const pages = ["/", "/downloads/", "/licence/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return pages.flatMap((path) =>
