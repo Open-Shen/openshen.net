@@ -12,52 +12,52 @@
 @font-face { font-family: "Inter"; src: url("../resources/fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  color-scheme: light dark;
+    color-scheme: light dark;
 
-  --azurite-950: #0C2233; --azurite-900: #102A3D; --azurite-800: #17384F; --azurite-700: #1F4A66;
-  --azurite-600: #1F5F86; --azurite-400: #6A8DA3; --azurite-300: #8FC4E4;
-  --malachite-700: #17604F; --malachite-400: #6CC7AB;
-  --gold-700: #8A5A00; --gold-500: #E5A823; --gold-400: #F2BC45;
-  --cinnabar-600: #B93A26; --cinnabar-300: #F08A75;
-  --mist-0: #FFFFFF; --mist-50: #F4F8F7; --mist-100: #E8F0EE; --mist-200: #D3E0DD; --mist-300: #A9BDC6; --mist-500: #647C88;
-  --ink-900: #0F2230; --ink-600: #44596A; --snow: #EAF2F1;
+    --azurite-950: #0C2233; --azurite-900: #102A3D; --azurite-800: #17384F; --azurite-700: #1F4A66;
+    --azurite-600: #1F5F86; --azurite-400: #6A8DA3; --azurite-300: #8FC4E4;
+    --malachite-700: #17604F; --malachite-400: #6CC7AB;
+    --gold-700: #8A5A00; --gold-500: #E5A823; --gold-400: #F2BC45;
+    --cinnabar-600: #B93A26; --cinnabar-300: #F08A75;
+    --mist-0: #FFFFFF; --mist-50: #F4F8F7; --mist-100: #E8F0EE; --mist-200: #D3E0DD; --mist-300: #A9BDC6; --mist-500: #647C88;
+    --ink-900: #0F2230; --ink-600: #44596A; --snow: #EAF2F1;
 
-  --canvas: light-dark(var(--mist-50), var(--azurite-900));
-  --surface: light-dark(var(--mist-0), var(--azurite-800));
-  --sunk: light-dark(var(--mist-100), var(--azurite-950));
-  --text: light-dark(var(--ink-900), var(--snow));
-  --text-muted: light-dark(var(--ink-600), var(--mist-300));
-  --border: light-dark(var(--mist-200), var(--azurite-700));
-  --border-strong: light-dark(var(--mist-500), var(--azurite-400));
-  --link: light-dark(var(--azurite-600), var(--azurite-300));
-  --accent: var(--gold-500);
-  --accent-hover: var(--gold-400);
-  --accent-border: light-dark(var(--gold-700), transparent);
-  --accent-line: var(--text);
-  --on-accent: var(--ink-900);
-  --focus: light-dark(var(--azurite-600), var(--azurite-300));
-  --success: light-dark(var(--malachite-700), var(--malachite-400));
-  --caution: var(--text);
-  --danger: light-dark(var(--cinnabar-600), var(--cinnabar-300));
+    --canvas: light-dark(var(--mist-50), var(--azurite-900));
+    --surface: light-dark(var(--mist-0), var(--azurite-800));
+    --sunk: light-dark(var(--mist-100), var(--azurite-950));
+    --text: light-dark(var(--ink-900), var(--snow));
+    --text-muted: light-dark(var(--ink-600), var(--mist-300));
+    --border: light-dark(var(--mist-200), var(--azurite-700));
+    --border-strong: light-dark(var(--mist-500), var(--azurite-400));
+    --link: light-dark(var(--azurite-600), var(--azurite-300));
+    --accent: var(--gold-500);
+    --accent-hover: var(--gold-400);
+    --accent-border: light-dark(var(--gold-700), transparent);
+    --accent-line: var(--text);
+    --on-accent: var(--ink-900);
+    --focus: light-dark(var(--azurite-600), var(--azurite-300));
+    --success: light-dark(var(--malachite-700), var(--malachite-400));
+    --caution: var(--text);
+    --danger: light-dark(var(--cinnabar-600), var(--cinnabar-300));
 
-  --font-script: system-ui, sans-serif;
-  --font-display: "Rubik", "Inter", var(--font-script);
-  --font-text: "Inter", var(--font-script);
-  --font-code: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", monospace;
+    --font-script: system-ui, sans-serif;
+    --font-display: "Rubik", "Inter", var(--font-script);
+    --font-text: "Inter", var(--font-script);
+    --font-code: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", monospace;
 
-  --text-display: clamp(2.5rem, 1.671rem + 3.536vw, 4.5rem);
-  --text-h2: clamp(1.75rem, 1.439rem + 1.326vw, 2.5rem);
-  --text-h3: 1.25rem;
-  --text-lead: clamp(1.0625rem, 0.985rem + 0.332vw, 1.25rem);
-  --text-body: 1rem;
-  --text-small: 0.875rem;
-  --text-caption: 0.8125rem;
+    --text-display: clamp(2.5rem, 1.671rem + 3.536vw, 4.5rem);
+    --text-h2: clamp(1.75rem, 1.439rem + 1.326vw, 2.5rem);
+    --text-h3: 1.25rem;
+    --text-lead: clamp(1.0625rem, 0.985rem + 0.332vw, 1.25rem);
+    --text-body: 1rem;
+    --text-small: 0.875rem;
+    --text-caption: 0.8125rem;
 
-  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem;
-  --space-6: 2rem; --space-7: 3rem; --space-8: 4rem; --space-9: 6rem;
-  --radius-control: 6px; --radius-panel: 14px;
-  --header-h: 4rem;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem;
+    --space-6: 2rem; --space-7: 3rem; --space-8: 4rem; --space-9: 6rem;
+    --radius-control: 6px; --radius-panel: 14px;
+    --header-h: 4rem;
+    --gutter: clamp(1rem, 4vw, 2.5rem);
 }
 :root:lang(zh-Hans) { --font-script: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; }
 :root:lang(zh-Hant) { --font-script: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, sans-serif; }
@@ -69,15 +69,15 @@
 /* Scenes switch on exactly the selectors that set color-scheme, so they always match light-dark(). */
 :root { --scene-pin: 0.75; --scene-hero: url("../resources/scenes/hero-light.svg"); --scene-contribute: url("../resources/scenes/contribute-light.svg"); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --scene-hero: url("../resources/scenes/hero-dark.svg"); --scene-contribute: url("../resources/scenes/contribute-dark.svg"); }
+    :root:not([data-theme="light"]) { --scene-hero: url("../resources/scenes/hero-dark.svg"); --scene-contribute: url("../resources/scenes/contribute-dark.svg"); }
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; --scene-hero: url("../resources/scenes/hero-dark.svg"); --scene-contribute: url("../resources/scenes/contribute-dark.svg"); }
 @supports not (color: light-dark(#000, #fff)) {
-  :root { --canvas: var(--mist-50); --surface: var(--mist-0); --sunk: var(--mist-100); --text: var(--ink-900); --text-muted: var(--ink-600); --border: var(--mist-200); --border-strong: var(--mist-500); --link: var(--azurite-600); --accent-border: var(--gold-700); --focus: var(--azurite-600); --success: var(--malachite-700); --danger: var(--cinnabar-600); }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --canvas: var(--azurite-900); --surface: var(--azurite-800); --sunk: var(--azurite-950); --text: var(--snow); --text-muted: var(--mist-300); --border: var(--azurite-700); --border-strong: var(--azurite-400); --link: var(--azurite-300); --accent-border: transparent; --focus: var(--azurite-300); --success: var(--malachite-400); --danger: var(--cinnabar-300); }
-  }
+    :root { --canvas: var(--mist-50); --surface: var(--mist-0); --sunk: var(--mist-100); --text: var(--ink-900); --text-muted: var(--ink-600); --border: var(--mist-200); --border-strong: var(--mist-500); --link: var(--azurite-600); --accent-border: var(--gold-700); --focus: var(--azurite-600); --success: var(--malachite-700); --danger: var(--cinnabar-600); }
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) { --canvas: var(--azurite-900); --surface: var(--azurite-800); --sunk: var(--azurite-950); --text: var(--snow); --text-muted: var(--mist-300); --border: var(--azurite-700); --border-strong: var(--azurite-400); --link: var(--azurite-300); --accent-border: transparent; --focus: var(--azurite-300); --success: var(--malachite-400); --danger: var(--cinnabar-300); }
+    }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -112,24 +112,24 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .menu :is(a, button) { display: flex; align-items: center; gap: var(--space-3); inline-size: 100%; min-block-size: 3rem; padding: 0; border: 0; border-block-end: 1px solid var(--border); background: none; color: var(--text); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; }
 .langs { inset: var(--header-h) auto auto auto; inset-inline-end: max(var(--gutter), (100vi - 75rem) / 2 + var(--gutter)); margin: 0; min-inline-size: 12rem; padding: var(--space-2); border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--surface); color: var(--text); }
 @media (width >= 53.75rem) {
-  @supports (position-area: block-end) {
-    .nav [popovertarget="langs"] { anchor-name: --lang; }
-    .langs { inset: auto; position-anchor: --lang; position-area: block-end span-inline-start; margin-block-start: var(--space-2); }
-  }
+    @supports (position-area: block-end) {
+        .nav [popovertarget="langs"] { anchor-name: --lang; }
+        .langs { inset: auto; position-anchor: --lang; position-area: block-end span-inline-start; margin-block-start: var(--space-2); }
+    }
 }
 .langs ul { list-style: none; margin: 0; padding: 0; }
 .langs a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-block-size: 2.75rem; padding-inline: var(--space-3); border-radius: var(--radius-control); color: var(--text); text-decoration: none; }
 .langs a:hover { background: color-mix(in srgb, var(--text) 9%, transparent); }
 .langs a:not([aria-current]) .icon { visibility: hidden; }
 @media (width < 53.75rem) {
-  .nav { display: none; }
-  .menu-btn { display: inline-flex; }
+    .nav { display: none; }
+    .menu-btn { display: inline-flex; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: scroll()) and (animation-range: 0 1px)) {
-    body:not([data-page="tokens"]) .header::before { animation: header-solid linear both; animation-timeline: scroll(); animation-range: 0 6rem; }
-    @keyframes header-solid { from { opacity: 0; } }
-  }
+    @supports ((animation-timeline: scroll()) and (animation-range: 0 1px)) {
+        body:not([data-page="tokens"]) .header::before { animation: header-solid linear both; animation-timeline: scroll(); animation-range: 0 6rem; }
+        @keyframes header-solid { from { opacity: 0; } }
+    }
 }
 .header__cta { min-block-size: 2.75rem; padding-inline: 1rem; }
 @media (width < 53.75rem) { .header__inner { gap: var(--space-2); } }
@@ -147,11 +147,11 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .band__content::before { content: ""; position: absolute; z-index: -1; inset-block: -100vb; inset-inline: -100vi -16rem; background: var(--canvas); mask-image: linear-gradient(var(--scrim-dir), #000 calc(100% - 30rem), rgb(0 0 0 / 0.9) calc(100% - 16rem), rgb(0 0 0 / 0.3) calc(100% - 7rem), transparent); }
 .band--mirrored .band__content::before { inset-inline: -16rem -100vi; }
 @media (width < 53.75rem) {
-  .band, .band--short { align-items: start; padding-block-end: max(10rem, 35vw); }
-  .band--short { padding-block-end: 5rem; }
-  .band .band__content::before { inset-inline: -100vi; inset-block: -100vb -10rem; mask-image: linear-gradient(to bottom, #000 calc(100% - 18rem), rgb(0 0 0 / 0.9) calc(100% - 10rem), transparent); }
-  .band--short .band__content::before { inset-block: -100vb -5rem; mask-image: linear-gradient(to bottom, #000 calc(100% - 9rem), rgb(0 0 0 / 0.9) calc(100% - 5rem), transparent); }
-  .band--mirrored .band__content { margin-inline-start: 0; }
+    .band, .band--short { align-items: start; padding-block-end: max(10rem, 35vw); }
+    .band--short { padding-block-end: 5rem; }
+    .band .band__content::before { inset-inline: -100vi; inset-block: -100vb -10rem; mask-image: linear-gradient(to bottom, #000 calc(100% - 18rem), rgb(0 0 0 / 0.9) calc(100% - 10rem), transparent); }
+    .band--short .band__content::before { inset-block: -100vb -5rem; mask-image: linear-gradient(to bottom, #000 calc(100% - 9rem), rgb(0 0 0 / 0.9) calc(100% - 5rem), transparent); }
+    .band--mirrored .band__content { margin-inline-start: 0; }
 }
 
 .scene { position: absolute; inset: 0; z-index: -1; background: var(--sunk) var(--scene-hero) center bottom / cover no-repeat; }
@@ -159,11 +159,11 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 /* Flip the art with the text column; scale composes with the pin transform. */
 :dir(rtl) .scene { scale: -1 1; }
 @media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .band--top { view-timeline: --band block; view-timeline-inset: 0; }
-    .band--top .scene { animation: pin linear both; animation-timeline: --band; animation-range: exit-crossing; }
-    @keyframes pin { to { transform: translateY(calc(var(--scene-pin) * 100%)); } }
-  }
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        .band--top { view-timeline: --band block; view-timeline-inset: 0; }
+        .band--top .scene { animation: pin linear both; animation-timeline: --band; animation-range: exit-crossing; }
+        @keyframes pin { to { transform: translateY(calc(var(--scene-pin) * 100%)); } }
+    }
 }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-block-size: 2.75rem; padding: 0.5rem 1.25rem; border: 1px solid transparent; border-radius: var(--radius-control); font: 600 1rem/1.25 var(--font-text); text-decoration: none; cursor: pointer; transition: background-color 120ms ease; }
@@ -191,8 +191,8 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .project__title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
 .project__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
 @media (width < 53.75rem) {
-  .project { grid-template-columns: auto minmax(0, 1fr); }
-  .project__actions { grid-column: 2; }
+    .project { grid-template-columns: auto minmax(0, 1fr); }
+    .project__actions { grid-column: 2; }
 }
 
 .badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0.125rem 0.5rem; border: 1px solid currentColor; border-radius: 999px; font: 500 var(--text-caption)/1.4 var(--font-text); }
@@ -228,9 +228,9 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .switch label:has(:checked) { background: var(--text); border-color: var(--text); color: var(--canvas); }
 .switch label:has(:focus-visible) { z-index: 1; outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (width < 40rem) {
-  .switch__group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex-basis: 100%; }
-  .switch label { justify-content: center; padding-inline: var(--space-2); text-align: center; }
-  .switch label .icon { display: none; }
+    .switch__group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex-basis: 100%; }
+    .switch label { justify-content: center; padding-inline: var(--space-2); text-align: center; }
+    .switch label .icon { display: none; }
 }
 .os { display: none; }
 body:not([data-os]) .os--windows, body[data-os="windows"] .os--windows, body[data-os="linux"] .os--linux, body[data-os="arm"] .os--arm { display: contents; }
@@ -266,18 +266,18 @@ body:not([data-os]) .os--windows, body[data-os="windows"] .os--windows, body[dat
 .assets td:first-child { overflow-wrap: anywhere; }
 .assets td > a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
 @media (width < 40rem) {
-  .assets thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-  .assets tr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-4); padding-block: var(--space-3); border-block-start: 1px solid var(--border); }
-  .assets td { padding: 0; border: 0; }
-  .assets td:first-child { grid-column: 1 / -1; }
-  .assets td:nth-child(2) { grid-column: 1 / -1; color: var(--text-muted); }
-  .assets td:nth-child(3) { align-self: center; }
-  .checksum { position: static; }
-  .checksum__hint, .assets td:last-child .checksum__hint { inset-block-start: auto; inset-inline: 0; inline-size: auto; }
+    .assets thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    .assets tr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-4); padding-block: var(--space-3); border-block-start: 1px solid var(--border); }
+    .assets td { padding: 0; border: 0; }
+    .assets td:first-child { grid-column: 1 / -1; }
+    .assets td:nth-child(2) { grid-column: 1 / -1; color: var(--text-muted); }
+    .assets td:nth-child(3) { align-self: center; }
+    .checksum { position: static; }
+    .checksum__hint, .assets td:last-child .checksum__hint { inset-block-start: auto; inset-inline: 0; inline-size: auto; }
 }
 @media (width < 53.75rem) {
-  .chips .checksum { position: static; }
-  .chips .checksum__hint { inset-block-start: auto; inset-inline: 0; inline-size: auto; }
+    .chips .checksum { position: static; }
+    .chips .checksum__hint { inset-block-start: auto; inset-inline: 0; inline-size: auto; }
 }
 .callout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--border); border-inline-start: 4px solid var(--caution); border-radius: var(--radius-control); background: var(--surface); }
 .callout .icon { color: var(--caution); margin-block-start: 0.15em; }
@@ -316,361 +316,361 @@ body[data-page="home"] #home, body[data-page="downloads"] #downloads, body[data-
 <a class="skip" href="#content">Skip to content</a>
 
 <header class="header">
-  <div class="container header__inner">
-    <a class="wordmark" href="#home">Open Shen</a>
-    <nav class="nav" aria-label="Main">
-      <a href="#downloads">Downloads</a>
-      <a href="#home-about">About</a>
-      <a href="#tokens">Tokens</a>
-      <a href="#" aria-label="Source code on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg></a>
-      <a href="#" aria-label="Discord"><svg class="icon" aria-hidden="true"><use href="#i-discord-logo"/></svg></a>
-      <button type="button" popovertarget="langs"><svg class="icon" aria-hidden="true"><use href="#i-translate"/></svg>English<svg class="icon" aria-hidden="true" style="inline-size:.9em"><use href="#i-caret-down"/></svg></button>
-    </nav>
-    <a class="btn btn--primary header__cta" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Download</a>
-    <button type="button" class="menu-btn" popovertarget="menu" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
-  </div>
+    <div class="container header__inner">
+        <a class="wordmark" href="#home">Open Shen</a>
+        <nav class="nav" aria-label="Main">
+            <a href="#downloads">Downloads</a>
+            <a href="#home-about">About</a>
+            <a href="#tokens">Tokens</a>
+            <a href="#" aria-label="Source code on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg></a>
+            <a href="#" aria-label="Discord"><svg class="icon" aria-hidden="true"><use href="#i-discord-logo"/></svg></a>
+            <button type="button" popovertarget="langs"><svg class="icon" aria-hidden="true"><use href="#i-translate"/></svg>English<svg class="icon" aria-hidden="true" style="inline-size:.9em"><use href="#i-caret-down"/></svg></button>
+        </nav>
+        <a class="btn btn--primary header__cta" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Download</a>
+        <button type="button" class="menu-btn" popovertarget="menu" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
+    </div>
 </header>
 <div class="langs" id="langs" popover>
-  <ul role="list">
-    <li><a href="#" lang="en" hreflang="en" aria-current="true">English<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></a></li>
-    <li><a href="#" lang="zh-Hans" hreflang="zh-Hans">中文<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></a></li>
-    <li><a href="#" lang="ru" hreflang="ru">Русский<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></a></li>
-    <li><a href="#" lang="ar" hreflang="ar"><span dir="rtl">العربية</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></a></li>
-  </ul>
+    <ul role="list">
+        <li><a href="#" lang="en" hreflang="en" aria-current="true">English<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></a></li>
+        <li><a href="#" lang="zh-Hans" hreflang="zh-Hans">中文<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></a></li>
+        <li><a href="#" lang="ru" hreflang="ru">Русский<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></a></li>
+        <li><a href="#" lang="ar" hreflang="ar"><span dir="rtl">العربية</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></a></li>
+    </ul>
 </div>
 <nav class="menu" id="menu" popover aria-label="Main">
-  <a href="#downloads" autofocus>Downloads</a>
-  <a href="#home-about">About</a>
-  <a href="#tokens">Tokens</a>
-  <a href="#"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>Source code on GitHub</a>
-  <a href="#"><svg class="icon" aria-hidden="true"><use href="#i-discord-logo"/></svg>Discord</a>
-  <button type="button" popovertarget="langs"><svg class="icon" aria-hidden="true"><use href="#i-translate"/></svg>Language: English</button>
+    <a href="#downloads" autofocus>Downloads</a>
+    <a href="#home-about">About</a>
+    <a href="#tokens">Tokens</a>
+    <a href="#"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>Source code on GitHub</a>
+    <a href="#"><svg class="icon" aria-hidden="true"><use href="#i-discord-logo"/></svg>Discord</a>
+    <button type="button" popovertarget="langs"><svg class="icon" aria-hidden="true"><use href="#i-translate"/></svg>Language: English</button>
 </nav>
 
 <div id="content">
 <main class="page" id="home">
-  <section class="band band--hero band--top" aria-labelledby="home-h">
-    <div class="scene" aria-hidden="true"></div>
-    <div class="container">
-      <div class="band__content">
-        <h1 id="home-h">Open Shen</h1>
-        <p class="lead">An open-source server for a certain anime game, built by the community as a successor to Grasscutter.</p>
-        <p>Install everything in one click, or take only the parts you need. Every part is free and open source.</p>
-        <div class="btn-row">
-          <a class="btn btn--lg btn--primary" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Download</a>
-          <a class="btn btn--lg btn--secondary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>Source code</a>
-        </div>
-        <p class="small muted">Version <span translate="no">1.0.0</span> for Windows and Linux. <a href="#downloads">Other downloads</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="start-h">
-    <div class="container">
-      <div class="section__head"><h2 id="start-h">Playing in three steps</h2></div>
-      <ol class="steps" role="list">
-        <li><h3>Download the installer</h3><p class="muted">One file, for Windows or Linux.</p></li>
-        <li><h3>Run it</h3><p class="muted">It installs the server, the client and the launcher together.</p></li>
-        <li><h3>Open the launcher</h3><p class="muted">It prepares the game and starts your server.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section section--sunk" aria-labelledby="projects-h">
-    <div class="container">
-      <div class="section__head">
-        <h2 id="projects-h">Four projects, one install</h2>
-        <p class="muted">The installer contains the other three. Each one is also available by itself.</p>
-      </div>
-      <div class="bundle">
-        <div class="project">
-          <svg class="project__icon" aria-hidden="true"><use href="#i-package"/></svg>
-          <div class="project__body">
-            <div class="project__title"><h3>All-in-one installer</h3><span class="badge badge--success"><svg class="icon" aria-hidden="true"><use href="#i-seal-check"/></svg>Recommended</span></div>
-            <p class="muted">Installs the launcher, client and server on your computer in one step.</p>
-          </div>
-          <div class="project__actions">
-            <a class="btn btn--secondary" href="#downloads" aria-label="Download, All-in-one installer"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Download</a>
-            <a class="source" href="#home"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>Source on GitHub</a>
-          </div>
-        </div>
-        <ul class="bundle__parts" role="list">
-          <li class="part">
-            <svg class="project__icon" aria-hidden="true"><use href="#i-rocket-launch"/></svg>
-            <h3>Launcher</h3>
-            <p class="muted">Manages game versions, applies the client patch and runs the server.</p>
-            <div class="part__actions">
-              <a class="source" href="#launcher" aria-label="Download, Launcher"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Download</a>
-              <a class="source" href="#home"><svg class="icon" aria-hidden="true"><use href="#i-gitlab-logo-simple"/></svg>Source on GitLab</a>
+    <section class="band band--hero band--top" aria-labelledby="home-h">
+        <div class="scene" aria-hidden="true"></div>
+        <div class="container">
+            <div class="band__content">
+                <h1 id="home-h">Open Shen</h1>
+                <p class="lead">An open-source server for a certain anime game, built by the community as a successor to Grasscutter.</p>
+                <p>Install everything in one click, or take only the parts you need. Every part is free and open source.</p>
+                <div class="btn-row">
+                    <a class="btn btn--lg btn--primary" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Download</a>
+                    <a class="btn btn--lg btn--secondary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>Source code</a>
+                </div>
+                <p class="small muted">Version <span translate="no">1.0.0</span> for Windows and Linux. <a href="#downloads">Other downloads</a></p>
             </div>
-          </li>
-          <li class="part">
-            <svg class="project__icon" aria-hidden="true"><use href="#i-puzzle-piece"/></svg>
-            <h3>Client</h3>
-            <p class="muted">The client mod (a DLL file) that the game needs to connect to Open Shen.</p>
-            <div class="part__actions">
-              <a class="source" href="#client" aria-label="Download, Client"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Download</a>
-              <a class="source" href="#home"><svg class="icon" aria-hidden="true"><use href="#i-gitlab-logo-simple"/></svg>Source on GitLab</a>
-            </div>
-          </li>
-          <li class="part">
-            <svg class="project__icon" aria-hidden="true"><use href="#i-hard-drives"/></svg>
-            <h3>Server</h3>
-            <p class="muted">The server program by itself, for people who host for others.</p>
-            <div class="part__actions">
-              <a class="source" href="#server" aria-label="Download, Server"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Download</a>
-              <a class="source" href="#home"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>Source on GitHub</a>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="home-about" aria-labelledby="about-h">
-    <div class="container about">
-      <div class="prose">
-        <h2 id="about-h">About the project</h2>
-        <p>Open Shen continues the work that Grasscutter started: a free, open-source alternative to the official game server, with room for added features and customisation.</p>
-        <p>A small team of developers and contributors maintains the project. Contributions from anyone are welcome.</p>
-        <dl class="facts">
-          <dt>Licence</dt><dd>To be confirmed</dd>
-          <dt>Runs on</dt><dd>Windows and Linux</dd>
-          <dt>Source</dt><dd><a href="#home">GitHub</a> and <a href="#home">GitLab</a></dd>
-        </dl>
-        <p class="small muted">Open Shen is not affiliated with the game's developer or publisher. Placeholder copy; final wording is the maintainers' call.</p>
-      </div>
-      <div class="panel">
-        <h3>Latest releases</h3>
-        <ul class="releases" role="list">
-          <li><a href="#home">Server <span translate="no">1.0.0</span></a><time datetime="2026-12-02">2 December 2026</time></li>
-          <li><a href="#home">All-in-one installer <span translate="no">1.0.0</span></a><time datetime="2026-12-02">2 December 2026</time></li>
-          <li><a href="#home">Launcher <span translate="no">0.9.2</span></a><time datetime="2026-11-18">18 November 2026</time></li>
-        </ul>
-        <a class="source" href="#downloads">All downloads</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--mirrored" aria-labelledby="contrib-h">
-    <div class="scene scene--contribute" aria-hidden="true"></div>
-    <div class="container">
-      <div class="band__content">
-        <h2 id="contrib-h">Built in the open</h2>
-        <p class="lead">Report a bug, send a patch, translate a page or answer a question. All of it helps.</p>
-        <div class="btn-row">
-          <a class="btn btn--lg btn--primary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>Contribute on GitHub</a>
-          <a class="btn btn--lg btn--secondary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-discord-logo"/></svg>Join the Discord</a>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="section" aria-labelledby="start-h">
+        <div class="container">
+            <div class="section__head"><h2 id="start-h">Playing in three steps</h2></div>
+            <ol class="steps" role="list">
+                <li><h3>Download the installer</h3><p class="muted">One file, for Windows or Linux.</p></li>
+                <li><h3>Run it</h3><p class="muted">It installs the server, the client and the launcher together.</p></li>
+                <li><h3>Open the launcher</h3><p class="muted">It prepares the game and starts your server.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section section--sunk" aria-labelledby="projects-h">
+        <div class="container">
+            <div class="section__head">
+                <h2 id="projects-h">Four projects, one install</h2>
+                <p class="muted">The installer contains the other three. Each one is also available by itself.</p>
+            </div>
+            <div class="bundle">
+                <div class="project">
+                    <svg class="project__icon" aria-hidden="true"><use href="#i-package"/></svg>
+                    <div class="project__body">
+                        <div class="project__title"><h3>All-in-one installer</h3><span class="badge badge--success"><svg class="icon" aria-hidden="true"><use href="#i-seal-check"/></svg>Recommended</span></div>
+                        <p class="muted">Installs the launcher, client and server on your computer in one step.</p>
+                    </div>
+                    <div class="project__actions">
+                        <a class="btn btn--secondary" href="#downloads" aria-label="Download, All-in-one installer"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Download</a>
+                        <a class="source" href="#home"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>Source on GitHub</a>
+                    </div>
+                </div>
+                <ul class="bundle__parts" role="list">
+                    <li class="part">
+                        <svg class="project__icon" aria-hidden="true"><use href="#i-rocket-launch"/></svg>
+                        <h3>Launcher</h3>
+                        <p class="muted">Manages game versions, applies the client patch and runs the server.</p>
+                        <div class="part__actions">
+                            <a class="source" href="#launcher" aria-label="Download, Launcher"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Download</a>
+                            <a class="source" href="#home"><svg class="icon" aria-hidden="true"><use href="#i-gitlab-logo-simple"/></svg>Source on GitLab</a>
+                        </div>
+                    </li>
+                    <li class="part">
+                        <svg class="project__icon" aria-hidden="true"><use href="#i-puzzle-piece"/></svg>
+                        <h3>Client</h3>
+                        <p class="muted">The client mod (a DLL file) that the game needs to connect to Open Shen.</p>
+                        <div class="part__actions">
+                            <a class="source" href="#client" aria-label="Download, Client"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Download</a>
+                            <a class="source" href="#home"><svg class="icon" aria-hidden="true"><use href="#i-gitlab-logo-simple"/></svg>Source on GitLab</a>
+                        </div>
+                    </li>
+                    <li class="part">
+                        <svg class="project__icon" aria-hidden="true"><use href="#i-hard-drives"/></svg>
+                        <h3>Server</h3>
+                        <p class="muted">The server program by itself, for people who host for others.</p>
+                        <div class="part__actions">
+                            <a class="source" href="#server" aria-label="Download, Server"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Download</a>
+                            <a class="source" href="#home"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>Source on GitHub</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="home-about" aria-labelledby="about-h">
+        <div class="container about">
+            <div class="prose">
+                <h2 id="about-h">About the project</h2>
+                <p>Open Shen continues the work that Grasscutter started: a free, open-source alternative to the official game server, with room for added features and customisation.</p>
+                <p>A small team of developers and contributors maintains the project. Contributions from anyone are welcome.</p>
+                <dl class="facts">
+                    <dt>Licence</dt><dd>To be confirmed</dd>
+                    <dt>Runs on</dt><dd>Windows and Linux</dd>
+                    <dt>Source</dt><dd><a href="#home">GitHub</a> and <a href="#home">GitLab</a></dd>
+                </dl>
+                <p class="small muted">Open Shen is not affiliated with the game's developer or publisher. Placeholder copy; final wording is the maintainers' call.</p>
+            </div>
+            <div class="panel">
+                <h3>Latest releases</h3>
+                <ul class="releases" role="list">
+                    <li><a href="#home">Server <span translate="no">1.0.0</span></a><time datetime="2026-12-02">2 December 2026</time></li>
+                    <li><a href="#home">All-in-one installer <span translate="no">1.0.0</span></a><time datetime="2026-12-02">2 December 2026</time></li>
+                    <li><a href="#home">Launcher <span translate="no">0.9.2</span></a><time datetime="2026-11-18">18 November 2026</time></li>
+                </ul>
+                <a class="source" href="#downloads">All downloads</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="band band--mirrored" aria-labelledby="contrib-h">
+        <div class="scene scene--contribute" aria-hidden="true"></div>
+        <div class="container">
+            <div class="band__content">
+                <h2 id="contrib-h">Built in the open</h2>
+                <p class="lead">Report a bug, send a patch, translate a page or answer a question. All of it helps.</p>
+                <div class="btn-row">
+                    <a class="btn btn--lg btn--primary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>Contribute on GitHub</a>
+                    <a class="btn btn--lg btn--secondary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-discord-logo"/></svg>Join the Discord</a>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 
 <main class="page" id="downloads">
-  <section class="band band--short band--top" aria-labelledby="downloads-h">
-    <div class="scene" aria-hidden="true"></div>
-    <div class="container">
-      <div class="band__content" style="gap:var(--space-3)">
-        <h1 id="downloads-h">Downloads</h1>
-        <p class="lead">Most people only need the installer.</p>
-      </div>
+    <section class="band band--short band--top" aria-labelledby="downloads-h">
+        <div class="scene" aria-hidden="true"></div>
+        <div class="container">
+            <div class="band__content" style="gap:var(--space-3)">
+                <h1 id="downloads-h">Downloads</h1>
+                <p class="lead">Most people only need the installer.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section">
+        <div class="container stack">
+            <fieldset class="switch" hidden>
+                <legend>Show downloads for</legend>
+                <span class="switch__group">
+                    <label><input type="radio" name="os" value="windows" checked><svg class="icon" aria-hidden="true"><use href="#i-windows-logo"/></svg>Windows</label>
+                    <label><input type="radio" name="os" value="linux"><svg class="icon" aria-hidden="true"><use href="#i-linux-logo"/></svg>Linux</label>
+                    <label><input type="radio" name="os" value="arm"><svg class="icon" aria-hidden="true"><use href="#i-linux-logo"/></svg>Linux on ARM</label>
+                </span>
+            </fieldset>
+
+            <article class="featured" id="installer" aria-labelledby="dl-installer">
+                <div class="featured__head">
+                    <h2 id="dl-installer">All-in-one installer</h2>
+                    <span class="badge badge--success"><svg class="icon" aria-hidden="true"><use href="#i-seal-check"/></svg>Recommended</span>
+                </div>
+                <p>Installs the server, client and launcher on your computer in one step.</p>
+                <div class="chips">
+                    <span class="chip">Version <span translate="no">1.0.0</span></span>
+                    <span class="chip">Released 2 December 2026</span>
+                    <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-windows-logo"/></svg>Windows</span>
+                    <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-linux-logo"/></svg>Linux</span>
+                </div>
+                <div class="btn-row">
+                    <a class="btn btn--lg btn--primary" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg><span class="os os--windows">Download for Windows</span><span class="os os--linux">Download for Linux</span><span class="os os--arm">Download for Linux on ARM</span><span class="visually-hidden">, All-in-one installer</span></a>
+                    <a class="source" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>Source on GitHub</a>
+                    <a class="source" href="#downloads">Release notes</a>
+                </div>
+                <div class="chips">
+                    <span class="os os--windows"><span class="chip">EXE file, 64-bit, 84 MB</span>
+                    <span class="checksum" data-hash="9f2c41d07a6be85c0e3d1b7f64a2c9d85e10b3f7a4c6d2e8910fb35c7d4e6a12" data-file="openshen-installer-windows-x64.exe" data-os="windows"><button class="checksum__trigger" type="button" aria-controls="sum-1" aria-expanded="false" aria-describedby="sum-1-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-installer-windows-x64.exe</span></span></button><span class="checksum__hint" id="sum-1"><code translate="no">9f2c41d07a6be85c0e3d1b7f64a2c9d85e10b3f7a4c6d2e8910fb35c7d4e6a12</code><span id="sum-1-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></span>
+                    <span class="os os--linux"><span class="chip">AppImage file, 64-bit, 88 MB</span>
+                    <span class="checksum" data-hash="1b7e03c95d2f8a64e0c7b915a3d6f2804c9e17b53a8d0f62e4c1b79a05d3e8f6" data-file="openshen-installer-linux-x64.AppImage" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-2" aria-expanded="false" aria-describedby="sum-2-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-installer-linux-x64.AppImage</span></span></button><span class="checksum__hint" id="sum-2"><code translate="no">1b7e03c95d2f8a64e0c7b915a3d6f2804c9e17b53a8d0f62e4c1b79a05d3e8f6</code><span id="sum-2-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></span>
+                    <span class="os os--arm"><span class="chip">AppImage file, ARM 64-bit, 86 MB</span>
+                    <span class="checksum" data-hash="e4a90b6c27d15f83a1c0e9d74b52f6083d7a1c9e5b08f246d3a7c0e19b5d2f84" data-file="openshen-installer-linux-arm64.AppImage" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-3" aria-expanded="false" aria-describedby="sum-3-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-installer-linux-arm64.AppImage</span></span></button><span class="checksum__hint" id="sum-3"><code translate="no">e4a90b6c27d15f83a1c0e9d74b52f6083d7a1c9e5b08f246d3a7c0e19b5d2f84</code><span id="sum-3-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></span>
+                </div>
+                <details class="assets">
+                    <summary>All files<svg class="icon" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
+                    <table role="table">
+                        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">File</th><th role="columnheader" scope="col">System</th><th role="columnheader" scope="col">Size</th><th role="columnheader" scope="col">Checksum</th></tr></thead>
+                        <tbody role="rowgroup">
+                            <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-installer-windows-x64.exe</a></td><td role="cell">Windows, 64-bit</td><td role="cell">84 MB</td><td role="cell"><span class="checksum" data-hash="9f2c41d07a6be85c0e3d1b7f64a2c9d85e10b3f7a4c6d2e8910fb35c7d4e6a12" data-file="openshen-installer-windows-x64.exe" data-os="windows"><button class="checksum__trigger" type="button" aria-controls="sum-4" aria-expanded="false" aria-describedby="sum-4-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-installer-windows-x64.exe</span></span></button><span class="checksum__hint" id="sum-4"><code translate="no">9f2c41d07a6be85c0e3d1b7f64a2c9d85e10b3f7a4c6d2e8910fb35c7d4e6a12</code><span id="sum-4-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
+                            <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-installer-linux-x64.AppImage</a></td><td role="cell">Linux, 64-bit</td><td role="cell">88 MB</td><td role="cell"><span class="checksum" data-hash="1b7e03c95d2f8a64e0c7b915a3d6f2804c9e17b53a8d0f62e4c1b79a05d3e8f6" data-file="openshen-installer-linux-x64.AppImage" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-5" aria-expanded="false" aria-describedby="sum-5-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-installer-linux-x64.AppImage</span></span></button><span class="checksum__hint" id="sum-5"><code translate="no">1b7e03c95d2f8a64e0c7b915a3d6f2804c9e17b53a8d0f62e4c1b79a05d3e8f6</code><span id="sum-5-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
+                            <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-installer-linux-arm64.AppImage</a></td><td role="cell">Linux, ARM 64-bit</td><td role="cell">86 MB</td><td role="cell"><span class="checksum" data-hash="e4a90b6c27d15f83a1c0e9d74b52f6083d7a1c9e5b08f246d3a7c0e19b5d2f84" data-file="openshen-installer-linux-arm64.AppImage" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-6" aria-expanded="false" aria-describedby="sum-6-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-installer-linux-arm64.AppImage</span></span></button><span class="checksum__hint" id="sum-6"><code translate="no">e4a90b6c27d15f83a1c0e9d74b52f6083d7a1c9e5b08f246d3a7c0e19b5d2f84</code><span id="sum-6-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
+                        </tbody>
+                    </table>
+                </details>
+            </article>
+
+            <div>
+                <div class="section__head"><h2>Which one do I need?</h2></div>
+                <dl class="guide">
+                    <div><dt>I want to play on my own computer.</dt><dd><a href="#installer">All-in-one installer</a></dd></div>
+                    <div><dt>I host a server for other people.</dt><dd><a href="#server">Server</a></dd></div>
+                    <div><dt>I join a server that someone else hosts.</dt><dd><a href="#launcher">Launcher</a>, or the <a href="#client">client</a> by itself</dd></div>
+                </dl>
+            </div>
+
+            <div>
+                <div class="section__head">
+                    <h2>Individual downloads</h2>
+                    <p class="muted">For people who host a server for others, or who manage their own setup.</p>
+                </div>
+                <ul class="projects" role="list">
+                    <li class="project" id="server">
+                        <svg class="project__icon" aria-hidden="true"><use href="#i-hard-drives"/></svg>
+                        <div class="project__body">
+                            <h3>Server</h3>
+                            <p class="muted">The server program by itself.</p>
+                            <div class="chips"><span class="chip">Version <span translate="no">1.0.0</span></span><span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-windows-logo"/></svg>Windows</span><span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-linux-logo"/></svg>Linux</span></div>
+                            <details class="assets" open>
+                                <summary>All files<svg class="icon" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
+                                <table role="table">
+                                    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">File</th><th role="columnheader" scope="col">System</th><th role="columnheader" scope="col">Size</th><th role="columnheader" scope="col">Checksum</th></tr></thead>
+                                    <tbody role="rowgroup">
+                                        <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-server-windows-x64.zip</a></td><td role="cell">Windows, 64-bit</td><td role="cell">41 MB</td><td role="cell"><span class="checksum" data-hash="c1a95e0b7d2f48a36c9e1d07b5f3a2864e0c9b71d5a3f8e26b4c0d97a1e377e0" data-file="openshen-server-windows-x64.zip" data-os="windows"><button class="checksum__trigger" type="button" aria-controls="sum-7" aria-expanded="false" aria-describedby="sum-7-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-server-windows-x64.zip</span></span></button><span class="checksum__hint" id="sum-7"><code translate="no">c1a95e0b7d2f48a36c9e1d07b5f3a2864e0c9b71d5a3f8e26b4c0d97a1e377e0</code><span id="sum-7-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
+                                        <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-server-linux-x64.tar.gz</a></td><td role="cell">Linux, 64-bit</td><td role="cell">39 MB</td><td role="cell"><span class="checksum" data-hash="5be27c0a94d1f6e3b8a05c7d29e4f1a6083b5d7c2e9a0f4168d3c7b5e2a0a913" data-file="openshen-server-linux-x64.tar.gz" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-8" aria-expanded="false" aria-describedby="sum-8-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-server-linux-x64.tar.gz</span></span></button><span class="checksum__hint" id="sum-8"><code translate="no">5be27c0a94d1f6e3b8a05c7d29e4f1a6083b5d7c2e9a0f4168d3c7b5e2a0a913</code><span id="sum-8-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
+                                        <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-server-linux-arm64.tar.gz</a></td><td role="cell">Linux, ARM 64-bit</td><td role="cell">38 MB</td><td role="cell"><span class="checksum" data-hash="0d47a1e8c35b9f2067d4e0a8b1c6f3d95a2e7c04b8d1f6a39e5c0b72d4a8c2fb" data-file="openshen-server-linux-arm64.tar.gz" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-9" aria-expanded="false" aria-describedby="sum-9-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-server-linux-arm64.tar.gz</span></span></button><span class="checksum__hint" id="sum-9"><code translate="no">0d47a1e8c35b9f2067d4e0a8b1c6f3d95a2e7c04b8d1f6a39e5c0b72d4a8c2fb</code><span id="sum-9-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
+                                    </tbody>
+                                </table>
+                            </details>
+                        </div>
+                        <div class="project__actions">
+                            <a class="btn btn--secondary" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg><span class="os os--windows">Download for Windows</span><span class="os os--linux">Download for Linux</span><span class="os os--arm">Download for Linux on ARM</span><span class="visually-hidden">, Server</span></a>
+                            <a class="source" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>Source on GitHub</a>
+                        </div>
+                    </li>
+                    <li class="project" id="client">
+                        <svg class="project__icon" aria-hidden="true"><use href="#i-puzzle-piece"/></svg>
+                        <div class="project__body">
+                            <h3>Client</h3>
+                            <p class="muted">The client mod (a DLL file) that the game needs to connect to Open Shen.</p>
+                            <div class="chips"><span class="chip">Version <span translate="no">1.0.0</span></span><span class="chip">DLL file, 2 MB</span><span class="checksum" data-hash="7a3e9c05d1b8f2647e0a5c3d9b16f4e82a7d0c5b3e9f1a684c2d7b0e5a39c1d4" data-file="openshen-client.dll"><button class="checksum__trigger" type="button" aria-controls="sum-10" aria-expanded="false" aria-describedby="sum-10-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-client.dll</span></span></button><span class="checksum__hint" id="sum-10"><code translate="no">7a3e9c05d1b8f2647e0a5c3d9b16f4e82a7d0c5b3e9f1a684c2d7b0e5a39c1d4</code><span id="sum-10-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></div>
+                        </div>
+                        <div class="project__actions">
+                            <a class="btn btn--secondary" href="#downloads" aria-label="Download, Client"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Download</a>
+                            <a class="source" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-gitlab-logo-simple"/></svg>Source on GitLab</a>
+                        </div>
+                    </li>
+                    <li class="project" id="launcher">
+                        <svg class="project__icon" aria-hidden="true"><use href="#i-rocket-launch"/></svg>
+                        <div class="project__body">
+                            <div class="project__title"><h3>Launcher</h3><span class="badge badge--caution"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>Pre-release</span></div>
+                            <p class="muted">Manages game versions, applies the client patch and runs the server.</p>
+                            <div class="chips"><span class="chip">Version <span translate="no">0.9.2</span></span><span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-windows-logo"/></svg>Windows</span><span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-linux-logo"/></svg>Linux</span></div>
+                            <details class="assets">
+                                <summary>All files<svg class="icon" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
+                                <table role="table">
+                                    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">File</th><th role="columnheader" scope="col">System</th><th role="columnheader" scope="col">Size</th><th role="columnheader" scope="col">Checksum</th></tr></thead>
+                                    <tbody role="rowgroup">
+                                        <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-launcher-windows-x64.exe</a></td><td role="cell">Windows, 64-bit</td><td role="cell">12 MB</td><td role="cell"><span class="checksum" data-hash="2c8f0a5e7b3d91f46a0c8e2d5b7f1a39c4e6d08b2a5f7c1e93d0b6a48e2c5f70" data-file="openshen-launcher-windows-x64.exe" data-os="windows"><button class="checksum__trigger" type="button" aria-controls="sum-11" aria-expanded="false" aria-describedby="sum-11-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-launcher-windows-x64.exe</span></span></button><span class="checksum__hint" id="sum-11"><code translate="no">2c8f0a5e7b3d91f46a0c8e2d5b7f1a39c4e6d08b2a5f7c1e93d0b6a48e2c5f70</code><span id="sum-11-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
+                                        <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-launcher-linux-x64.AppImage</a></td><td role="cell">Linux, 64-bit</td><td role="cell">14 MB</td><td role="cell"><span class="checksum" data-hash="b90d3e6a1c75f2084d9a3e7c0b5f18d62e4a9c07d3b5f1e86a2c0d94b7e3a158" data-file="openshen-launcher-linux-x64.AppImage" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-12" aria-expanded="false" aria-describedby="sum-12-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-launcher-linux-x64.AppImage</span></span></button><span class="checksum__hint" id="sum-12"><code translate="no">b90d3e6a1c75f2084d9a3e7c0b5f18d62e4a9c07d3b5f1e86a2c0d94b7e3a158</code><span id="sum-12-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
+                                        <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-launcher-linux-arm64.AppImage</a></td><td role="cell">Linux, ARM 64-bit</td><td role="cell">13 MB</td><td role="cell"><span class="checksum" data-hash="6f1a4c9e0d2b85f37a0e6c1d9b4f2a58e3c7d09a5b1f6e284c0d3a97b5e2c6a3" data-file="openshen-launcher-linux-arm64.AppImage" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-13" aria-expanded="false" aria-describedby="sum-13-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-launcher-linux-arm64.AppImage</span></span></button><span class="checksum__hint" id="sum-13"><code translate="no">6f1a4c9e0d2b85f37a0e6c1d9b4f2a58e3c7d09a5b1f6e284c0d3a97b5e2c6a3</code><span id="sum-13-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
+                                    </tbody>
+                                </table>
+                            </details>
+                        </div>
+                        <div class="project__actions">
+                            <a class="btn btn--secondary" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg><span class="os os--windows">Download for Windows</span><span class="os os--linux">Download for Linux</span><span class="os os--arm">Download for Linux on ARM</span><span class="visually-hidden">, Launcher</span></a>
+                            <a class="source" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-gitlab-logo-simple"/></svg>Source on GitLab</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="section__head"><h2>Other builds</h2></div>
+                <div class="callout"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><p>Pre-release builds can break or lose data. Use them to test, and keep a backup.</p></div>
+                <ul class="links" role="list">
+                    <li><a href="#downloads">Pre-release builds<svg class="icon" aria-hidden="true"><use href="#i-arrow-square-out"/></svg></a></li>
+                    <li><a href="#downloads">All server releases on GitHub<svg class="icon" aria-hidden="true"><use href="#i-arrow-square-out"/></svg></a></li>
+                    <li><a href="#downloads">Checksum files for every release<svg class="icon" aria-hidden="true"><use href="#i-arrow-square-out"/></svg></a></li>
+                </ul>
+            </div>
+        </div>
     </div>
-  </section>
-
-  <div class="section">
-    <div class="container stack">
-      <fieldset class="switch" hidden>
-        <legend>Show downloads for</legend>
-        <span class="switch__group">
-          <label><input type="radio" name="os" value="windows" checked><svg class="icon" aria-hidden="true"><use href="#i-windows-logo"/></svg>Windows</label>
-          <label><input type="radio" name="os" value="linux"><svg class="icon" aria-hidden="true"><use href="#i-linux-logo"/></svg>Linux</label>
-          <label><input type="radio" name="os" value="arm"><svg class="icon" aria-hidden="true"><use href="#i-linux-logo"/></svg>Linux on ARM</label>
-        </span>
-      </fieldset>
-
-      <article class="featured" id="installer" aria-labelledby="dl-installer">
-        <div class="featured__head">
-          <h2 id="dl-installer">All-in-one installer</h2>
-          <span class="badge badge--success"><svg class="icon" aria-hidden="true"><use href="#i-seal-check"/></svg>Recommended</span>
-        </div>
-        <p>Installs the server, client and launcher on your computer in one step.</p>
-        <div class="chips">
-          <span class="chip">Version <span translate="no">1.0.0</span></span>
-          <span class="chip">Released 2 December 2026</span>
-          <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-windows-logo"/></svg>Windows</span>
-          <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-linux-logo"/></svg>Linux</span>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn--lg btn--primary" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg><span class="os os--windows">Download for Windows</span><span class="os os--linux">Download for Linux</span><span class="os os--arm">Download for Linux on ARM</span><span class="visually-hidden">, All-in-one installer</span></a>
-          <a class="source" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>Source on GitHub</a>
-          <a class="source" href="#downloads">Release notes</a>
-        </div>
-        <div class="chips">
-          <span class="os os--windows"><span class="chip">EXE file, 64-bit, 84 MB</span>
-          <span class="checksum" data-hash="9f2c41d07a6be85c0e3d1b7f64a2c9d85e10b3f7a4c6d2e8910fb35c7d4e6a12" data-file="openshen-installer-windows-x64.exe" data-os="windows"><button class="checksum__trigger" type="button" aria-controls="sum-1" aria-expanded="false" aria-describedby="sum-1-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-installer-windows-x64.exe</span></span></button><span class="checksum__hint" id="sum-1"><code translate="no">9f2c41d07a6be85c0e3d1b7f64a2c9d85e10b3f7a4c6d2e8910fb35c7d4e6a12</code><span id="sum-1-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></span>
-          <span class="os os--linux"><span class="chip">AppImage file, 64-bit, 88 MB</span>
-          <span class="checksum" data-hash="1b7e03c95d2f8a64e0c7b915a3d6f2804c9e17b53a8d0f62e4c1b79a05d3e8f6" data-file="openshen-installer-linux-x64.AppImage" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-2" aria-expanded="false" aria-describedby="sum-2-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-installer-linux-x64.AppImage</span></span></button><span class="checksum__hint" id="sum-2"><code translate="no">1b7e03c95d2f8a64e0c7b915a3d6f2804c9e17b53a8d0f62e4c1b79a05d3e8f6</code><span id="sum-2-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></span>
-          <span class="os os--arm"><span class="chip">AppImage file, ARM 64-bit, 86 MB</span>
-          <span class="checksum" data-hash="e4a90b6c27d15f83a1c0e9d74b52f6083d7a1c9e5b08f246d3a7c0e19b5d2f84" data-file="openshen-installer-linux-arm64.AppImage" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-3" aria-expanded="false" aria-describedby="sum-3-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-installer-linux-arm64.AppImage</span></span></button><span class="checksum__hint" id="sum-3"><code translate="no">e4a90b6c27d15f83a1c0e9d74b52f6083d7a1c9e5b08f246d3a7c0e19b5d2f84</code><span id="sum-3-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></span>
-        </div>
-        <details class="assets">
-          <summary>All files<svg class="icon" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
-          <table role="table">
-            <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">File</th><th role="columnheader" scope="col">System</th><th role="columnheader" scope="col">Size</th><th role="columnheader" scope="col">Checksum</th></tr></thead>
-            <tbody role="rowgroup">
-              <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-installer-windows-x64.exe</a></td><td role="cell">Windows, 64-bit</td><td role="cell">84 MB</td><td role="cell"><span class="checksum" data-hash="9f2c41d07a6be85c0e3d1b7f64a2c9d85e10b3f7a4c6d2e8910fb35c7d4e6a12" data-file="openshen-installer-windows-x64.exe" data-os="windows"><button class="checksum__trigger" type="button" aria-controls="sum-4" aria-expanded="false" aria-describedby="sum-4-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-installer-windows-x64.exe</span></span></button><span class="checksum__hint" id="sum-4"><code translate="no">9f2c41d07a6be85c0e3d1b7f64a2c9d85e10b3f7a4c6d2e8910fb35c7d4e6a12</code><span id="sum-4-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
-              <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-installer-linux-x64.AppImage</a></td><td role="cell">Linux, 64-bit</td><td role="cell">88 MB</td><td role="cell"><span class="checksum" data-hash="1b7e03c95d2f8a64e0c7b915a3d6f2804c9e17b53a8d0f62e4c1b79a05d3e8f6" data-file="openshen-installer-linux-x64.AppImage" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-5" aria-expanded="false" aria-describedby="sum-5-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-installer-linux-x64.AppImage</span></span></button><span class="checksum__hint" id="sum-5"><code translate="no">1b7e03c95d2f8a64e0c7b915a3d6f2804c9e17b53a8d0f62e4c1b79a05d3e8f6</code><span id="sum-5-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
-              <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-installer-linux-arm64.AppImage</a></td><td role="cell">Linux, ARM 64-bit</td><td role="cell">86 MB</td><td role="cell"><span class="checksum" data-hash="e4a90b6c27d15f83a1c0e9d74b52f6083d7a1c9e5b08f246d3a7c0e19b5d2f84" data-file="openshen-installer-linux-arm64.AppImage" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-6" aria-expanded="false" aria-describedby="sum-6-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-installer-linux-arm64.AppImage</span></span></button><span class="checksum__hint" id="sum-6"><code translate="no">e4a90b6c27d15f83a1c0e9d74b52f6083d7a1c9e5b08f246d3a7c0e19b5d2f84</code><span id="sum-6-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
-            </tbody>
-          </table>
-        </details>
-      </article>
-
-      <div>
-        <div class="section__head"><h2>Which one do I need?</h2></div>
-        <dl class="guide">
-          <div><dt>I want to play on my own computer.</dt><dd><a href="#installer">All-in-one installer</a></dd></div>
-          <div><dt>I host a server for other people.</dt><dd><a href="#server">Server</a></dd></div>
-          <div><dt>I join a server that someone else hosts.</dt><dd><a href="#launcher">Launcher</a>, or the <a href="#client">client</a> by itself</dd></div>
-        </dl>
-      </div>
-
-      <div>
-        <div class="section__head">
-          <h2>Individual downloads</h2>
-          <p class="muted">For people who host a server for others, or who manage their own setup.</p>
-        </div>
-        <ul class="projects" role="list">
-          <li class="project" id="server">
-            <svg class="project__icon" aria-hidden="true"><use href="#i-hard-drives"/></svg>
-            <div class="project__body">
-              <h3>Server</h3>
-              <p class="muted">The server program by itself.</p>
-              <div class="chips"><span class="chip">Version <span translate="no">1.0.0</span></span><span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-windows-logo"/></svg>Windows</span><span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-linux-logo"/></svg>Linux</span></div>
-              <details class="assets" open>
-                <summary>All files<svg class="icon" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
-                <table role="table">
-                  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">File</th><th role="columnheader" scope="col">System</th><th role="columnheader" scope="col">Size</th><th role="columnheader" scope="col">Checksum</th></tr></thead>
-                  <tbody role="rowgroup">
-                    <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-server-windows-x64.zip</a></td><td role="cell">Windows, 64-bit</td><td role="cell">41 MB</td><td role="cell"><span class="checksum" data-hash="c1a95e0b7d2f48a36c9e1d07b5f3a2864e0c9b71d5a3f8e26b4c0d97a1e377e0" data-file="openshen-server-windows-x64.zip" data-os="windows"><button class="checksum__trigger" type="button" aria-controls="sum-7" aria-expanded="false" aria-describedby="sum-7-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-server-windows-x64.zip</span></span></button><span class="checksum__hint" id="sum-7"><code translate="no">c1a95e0b7d2f48a36c9e1d07b5f3a2864e0c9b71d5a3f8e26b4c0d97a1e377e0</code><span id="sum-7-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
-                    <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-server-linux-x64.tar.gz</a></td><td role="cell">Linux, 64-bit</td><td role="cell">39 MB</td><td role="cell"><span class="checksum" data-hash="5be27c0a94d1f6e3b8a05c7d29e4f1a6083b5d7c2e9a0f4168d3c7b5e2a0a913" data-file="openshen-server-linux-x64.tar.gz" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-8" aria-expanded="false" aria-describedby="sum-8-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-server-linux-x64.tar.gz</span></span></button><span class="checksum__hint" id="sum-8"><code translate="no">5be27c0a94d1f6e3b8a05c7d29e4f1a6083b5d7c2e9a0f4168d3c7b5e2a0a913</code><span id="sum-8-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
-                    <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-server-linux-arm64.tar.gz</a></td><td role="cell">Linux, ARM 64-bit</td><td role="cell">38 MB</td><td role="cell"><span class="checksum" data-hash="0d47a1e8c35b9f2067d4e0a8b1c6f3d95a2e7c04b8d1f6a39e5c0b72d4a8c2fb" data-file="openshen-server-linux-arm64.tar.gz" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-9" aria-expanded="false" aria-describedby="sum-9-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-server-linux-arm64.tar.gz</span></span></button><span class="checksum__hint" id="sum-9"><code translate="no">0d47a1e8c35b9f2067d4e0a8b1c6f3d95a2e7c04b8d1f6a39e5c0b72d4a8c2fb</code><span id="sum-9-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
-                  </tbody>
-                </table>
-              </details>
-            </div>
-            <div class="project__actions">
-              <a class="btn btn--secondary" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg><span class="os os--windows">Download for Windows</span><span class="os os--linux">Download for Linux</span><span class="os os--arm">Download for Linux on ARM</span><span class="visually-hidden">, Server</span></a>
-              <a class="source" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>Source on GitHub</a>
-            </div>
-          </li>
-          <li class="project" id="client">
-            <svg class="project__icon" aria-hidden="true"><use href="#i-puzzle-piece"/></svg>
-            <div class="project__body">
-              <h3>Client</h3>
-              <p class="muted">The client mod (a DLL file) that the game needs to connect to Open Shen.</p>
-              <div class="chips"><span class="chip">Version <span translate="no">1.0.0</span></span><span class="chip">DLL file, 2 MB</span><span class="checksum" data-hash="7a3e9c05d1b8f2647e0a5c3d9b16f4e82a7d0c5b3e9f1a684c2d7b0e5a39c1d4" data-file="openshen-client.dll"><button class="checksum__trigger" type="button" aria-controls="sum-10" aria-expanded="false" aria-describedby="sum-10-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-client.dll</span></span></button><span class="checksum__hint" id="sum-10"><code translate="no">7a3e9c05d1b8f2647e0a5c3d9b16f4e82a7d0c5b3e9f1a684c2d7b0e5a39c1d4</code><span id="sum-10-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></div>
-            </div>
-            <div class="project__actions">
-              <a class="btn btn--secondary" href="#downloads" aria-label="Download, Client"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Download</a>
-              <a class="source" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-gitlab-logo-simple"/></svg>Source on GitLab</a>
-            </div>
-          </li>
-          <li class="project" id="launcher">
-            <svg class="project__icon" aria-hidden="true"><use href="#i-rocket-launch"/></svg>
-            <div class="project__body">
-              <div class="project__title"><h3>Launcher</h3><span class="badge badge--caution"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>Pre-release</span></div>
-              <p class="muted">Manages game versions, applies the client patch and runs the server.</p>
-              <div class="chips"><span class="chip">Version <span translate="no">0.9.2</span></span><span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-windows-logo"/></svg>Windows</span><span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-linux-logo"/></svg>Linux</span></div>
-              <details class="assets">
-                <summary>All files<svg class="icon" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
-                <table role="table">
-                  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">File</th><th role="columnheader" scope="col">System</th><th role="columnheader" scope="col">Size</th><th role="columnheader" scope="col">Checksum</th></tr></thead>
-                  <tbody role="rowgroup">
-                    <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-launcher-windows-x64.exe</a></td><td role="cell">Windows, 64-bit</td><td role="cell">12 MB</td><td role="cell"><span class="checksum" data-hash="2c8f0a5e7b3d91f46a0c8e2d5b7f1a39c4e6d08b2a5f7c1e93d0b6a48e2c5f70" data-file="openshen-launcher-windows-x64.exe" data-os="windows"><button class="checksum__trigger" type="button" aria-controls="sum-11" aria-expanded="false" aria-describedby="sum-11-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-launcher-windows-x64.exe</span></span></button><span class="checksum__hint" id="sum-11"><code translate="no">2c8f0a5e7b3d91f46a0c8e2d5b7f1a39c4e6d08b2a5f7c1e93d0b6a48e2c5f70</code><span id="sum-11-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
-                    <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-launcher-linux-x64.AppImage</a></td><td role="cell">Linux, 64-bit</td><td role="cell">14 MB</td><td role="cell"><span class="checksum" data-hash="b90d3e6a1c75f2084d9a3e7c0b5f18d62e4a9c07d3b5f1e86a2c0d94b7e3a158" data-file="openshen-launcher-linux-x64.AppImage" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-12" aria-expanded="false" aria-describedby="sum-12-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-launcher-linux-x64.AppImage</span></span></button><span class="checksum__hint" id="sum-12"><code translate="no">b90d3e6a1c75f2084d9a3e7c0b5f18d62e4a9c07d3b5f1e86a2c0d94b7e3a158</code><span id="sum-12-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
-                    <tr role="row"><td role="cell"><a href="#downloads" translate="no">openshen-launcher-linux-arm64.AppImage</a></td><td role="cell">Linux, ARM 64-bit</td><td role="cell">13 MB</td><td role="cell"><span class="checksum" data-hash="6f1a4c9e0d2b85f37a0e6c1d9b4f2a58e3c7d09a5b1f6e284c0d3a97b5e2c6a3" data-file="openshen-launcher-linux-arm64.AppImage" data-os="linux"><button class="checksum__trigger" type="button" aria-controls="sum-13" aria-expanded="false" aria-describedby="sum-13-tip"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>SHA-256<span class="visually-hidden"> checksum of <span translate="no">openshen-launcher-linux-arm64.AppImage</span></span></button><span class="checksum__hint" id="sum-13"><code translate="no">6f1a4c9e0d2b85f37a0e6c1d9b4f2a58e3c7d09a5b1f6e284c0d3a97b5e2c6a3</code><span id="sum-13-tip">Click to copy the hash. Double-click to copy the check command.</span><span class="checksum__actions"><button class="btn btn--secondary btn--sm" type="button" data-copy="hash">Copy hash</button><button class="btn btn--secondary btn--sm" type="button" data-copy="command">Copy check command</button></span><span class="checksum__status"></span></span></span></td></tr>
-                  </tbody>
-                </table>
-              </details>
-            </div>
-            <div class="project__actions">
-              <a class="btn btn--secondary" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg><span class="os os--windows">Download for Windows</span><span class="os os--linux">Download for Linux</span><span class="os os--arm">Download for Linux on ARM</span><span class="visually-hidden">, Launcher</span></a>
-              <a class="source" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-gitlab-logo-simple"/></svg>Source on GitLab</a>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="section__head"><h2>Other builds</h2></div>
-        <div class="callout"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><p>Pre-release builds can break or lose data. Use them to test, and keep a backup.</p></div>
-        <ul class="links" role="list">
-          <li><a href="#downloads">Pre-release builds<svg class="icon" aria-hidden="true"><use href="#i-arrow-square-out"/></svg></a></li>
-          <li><a href="#downloads">All server releases on GitHub<svg class="icon" aria-hidden="true"><use href="#i-arrow-square-out"/></svg></a></li>
-          <li><a href="#downloads">Checksum files for every release<svg class="icon" aria-hidden="true"><use href="#i-arrow-square-out"/></svg></a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
 </main>
 
 <main class="page" id="tokens">
-  <section class="section" style="padding-block-start:calc(var(--header-h) + var(--space-7))">
-    <div class="container stack">
-      <div class="section__head"><h1>Tokens</h1><p class="lead">Semantic colours in the current theme, the type scale, and control states.</p></div>
-      <div class="swatches"><div class="swatch"><i style="background:var(--canvas)"></i><span>canvas</span></div><div class="swatch"><i style="background:var(--surface)"></i><span>surface</span></div><div class="swatch"><i style="background:var(--sunk)"></i><span>sunk</span></div><div class="swatch"><i style="background:var(--text)"></i><span>text</span></div><div class="swatch"><i style="background:var(--text-muted)"></i><span>text-muted</span></div><div class="swatch"><i style="background:var(--border)"></i><span>border</span></div><div class="swatch"><i style="background:var(--border-strong)"></i><span>border-strong</span></div><div class="swatch"><i style="background:var(--link)"></i><span>link</span></div><div class="swatch"><i style="background:var(--accent)"></i><span>accent</span></div><div class="swatch"><i style="background:var(--accent-hover)"></i><span>accent-hover</span></div><div class="swatch"><i style="background:var(--focus)"></i><span>focus</span></div><div class="swatch"><i style="background:var(--success)"></i><span>success</span></div><div class="swatch"><i style="background:var(--caution)"></i><span>caution</span></div><div class="swatch"><i style="background:var(--danger)"></i><span>danger</span></div></div>
-      <div>
-        <div class="type-row"><span class="small muted">Display, Rubik 700</span><span style="font:700 var(--text-display)/1.05 var(--font-display);letter-spacing:-0.02em">Open Shen</span></div>
-        <div class="type-row"><span class="small muted">Heading 2, Rubik 600</span><span style="font:600 var(--text-h2)/1.15 var(--font-display);letter-spacing:-0.01em">Individual downloads</span></div>
-        <div class="type-row"><span class="small muted">Heading 3, Rubik 600</span><span style="font:600 var(--text-h3)/1.3 var(--font-display)">All-in-one installer</span></div>
-        <div class="type-row"><span class="small muted">Lead, Inter 400</span><span class="lead">Most people only need the installer.</span></div>
-        <div class="type-row"><span class="small muted">Body, Inter 400</span><span>Installs the server, client and launcher on your computer in one step.</span></div>
-        <div class="type-row"><span class="small muted">Small, Inter 400</span><span class="small">Version 1.0.0 for Windows and Linux.</span></div>
-        <div class="type-row"><span class="small muted">Caption, Inter 500</span><span style="font:500 var(--text-caption)/1.4 var(--font-text)">Recommended</span></div>
-        <div class="type-row"><span class="small muted">Code</span><code style="font:var(--text-caption)/1.5 var(--font-code)">9f2c41d07a6be85c</code></div>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn--lg btn--primary" href="#tokens"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Primary large</a>
-        <a class="btn btn--primary" href="#tokens">Primary</a>
-        <a class="btn btn--lg btn--secondary" href="#tokens">Secondary large</a>
-        <a class="btn btn--secondary" href="#tokens">Secondary</a>
-        <a class="source" href="#tokens"><svg class="icon" aria-hidden="true"><use href="#i-gitlab-logo-simple"/></svg>Source on GitLab</a>
-        <span class="badge badge--success"><svg class="icon" aria-hidden="true"><use href="#i-seal-check"/></svg>Recommended</span>
-        <span class="badge badge--caution"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>Pre-release</span>
-      </div>
-    </div>
-  </section>
+    <section class="section" style="padding-block-start:calc(var(--header-h) + var(--space-7))">
+        <div class="container stack">
+            <div class="section__head"><h1>Tokens</h1><p class="lead">Semantic colours in the current theme, the type scale, and control states.</p></div>
+            <div class="swatches"><div class="swatch"><i style="background:var(--canvas)"></i><span>canvas</span></div><div class="swatch"><i style="background:var(--surface)"></i><span>surface</span></div><div class="swatch"><i style="background:var(--sunk)"></i><span>sunk</span></div><div class="swatch"><i style="background:var(--text)"></i><span>text</span></div><div class="swatch"><i style="background:var(--text-muted)"></i><span>text-muted</span></div><div class="swatch"><i style="background:var(--border)"></i><span>border</span></div><div class="swatch"><i style="background:var(--border-strong)"></i><span>border-strong</span></div><div class="swatch"><i style="background:var(--link)"></i><span>link</span></div><div class="swatch"><i style="background:var(--accent)"></i><span>accent</span></div><div class="swatch"><i style="background:var(--accent-hover)"></i><span>accent-hover</span></div><div class="swatch"><i style="background:var(--focus)"></i><span>focus</span></div><div class="swatch"><i style="background:var(--success)"></i><span>success</span></div><div class="swatch"><i style="background:var(--caution)"></i><span>caution</span></div><div class="swatch"><i style="background:var(--danger)"></i><span>danger</span></div></div>
+            <div>
+                <div class="type-row"><span class="small muted">Display, Rubik 700</span><span style="font:700 var(--text-display)/1.05 var(--font-display);letter-spacing:-0.02em">Open Shen</span></div>
+                <div class="type-row"><span class="small muted">Heading 2, Rubik 600</span><span style="font:600 var(--text-h2)/1.15 var(--font-display);letter-spacing:-0.01em">Individual downloads</span></div>
+                <div class="type-row"><span class="small muted">Heading 3, Rubik 600</span><span style="font:600 var(--text-h3)/1.3 var(--font-display)">All-in-one installer</span></div>
+                <div class="type-row"><span class="small muted">Lead, Inter 400</span><span class="lead">Most people only need the installer.</span></div>
+                <div class="type-row"><span class="small muted">Body, Inter 400</span><span>Installs the server, client and launcher on your computer in one step.</span></div>
+                <div class="type-row"><span class="small muted">Small, Inter 400</span><span class="small">Version 1.0.0 for Windows and Linux.</span></div>
+                <div class="type-row"><span class="small muted">Caption, Inter 500</span><span style="font:500 var(--text-caption)/1.4 var(--font-text)">Recommended</span></div>
+                <div class="type-row"><span class="small muted">Code</span><code style="font:var(--text-caption)/1.5 var(--font-code)">9f2c41d07a6be85c</code></div>
+            </div>
+            <div class="btn-row">
+                <a class="btn btn--lg btn--primary" href="#tokens"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>Primary large</a>
+                <a class="btn btn--primary" href="#tokens">Primary</a>
+                <a class="btn btn--lg btn--secondary" href="#tokens">Secondary large</a>
+                <a class="btn btn--secondary" href="#tokens">Secondary</a>
+                <a class="source" href="#tokens"><svg class="icon" aria-hidden="true"><use href="#i-gitlab-logo-simple"/></svg>Source on GitLab</a>
+                <span class="badge badge--success"><svg class="icon" aria-hidden="true"><use href="#i-seal-check"/></svg>Recommended</span>
+                <span class="badge badge--caution"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>Pre-release</span>
+            </div>
+        </div>
+    </section>
 </main>
 </div>
 
 <p class="visually-hidden" role="status" id="copy-status"></p>
 
 <footer class="footer">
-  <div class="container footer__grid">
-    <div>
-      <p class="wordmark" style="margin-block-end:var(--space-3)">Open Shen</p>
-      <p>Not affiliated with the game's developer or publisher.</p>
-      <p>Design preview. Copy, versions, sizes and hosts are placeholders.</p>
-      <p style="margin-block-start:var(--space-3)"><button class="btn btn--secondary" type="button" id="theme-switch">Preview only: switch theme</button></p>
+    <div class="container footer__grid">
+        <div>
+            <p class="wordmark" style="margin-block-end:var(--space-3)">Open Shen</p>
+            <p>Not affiliated with the game's developer or publisher.</p>
+            <p>Design preview. Copy, versions, sizes and hosts are placeholders.</p>
+            <p style="margin-block-start:var(--space-3)"><button class="btn btn--secondary" type="button" id="theme-switch">Preview only: switch theme</button></p>
+        </div>
+        <div><h2>Project</h2><ul role="list"><li><a href="#downloads">Downloads</a></li><li><a href="#">Release notes</a></li><li><a href="#">Source code</a></li></ul></div>
+        <div><h2>Community</h2><ul role="list"><li><a href="#">Discord</a></li><li><a href="#">Contributing</a></li><li><a href="#">Code of conduct</a></li></ul></div>
+        <div><h2>Legal</h2><ul role="list"><li><a href="#">Licence</a></li><li><a href="#">Disclaimer</a></li></ul></div>
     </div>
-    <div><h2>Project</h2><ul role="list"><li><a href="#downloads">Downloads</a></li><li><a href="#">Release notes</a></li><li><a href="#">Source code</a></li></ul></div>
-    <div><h2>Community</h2><ul role="list"><li><a href="#">Discord</a></li><li><a href="#">Contributing</a></li><li><a href="#">Code of conduct</a></li></ul></div>
-    <div><h2>Legal</h2><ul role="list"><li><a href="#">Licence</a></li><li><a href="#">Disclaimer</a></li></ul></div>
-  </div>
 </footer>
 <script>
 const current = document.querySelector('.nav a[href="#downloads"]');
 const show = () => {
-  const id = location.hash.slice(1);
-  const page = id ? document.getElementById(id)?.closest(".page") : document.getElementById("home");
-  if (page) document.body.dataset.page = page.id;
-  else document.body.dataset.page ??= "home";
-  if (!id || page?.id === id) scrollTo(0, 0);
-  else if (page) document.getElementById(id).scrollIntoView();
-  if (document.body.dataset.page === "downloads") current.setAttribute("aria-current", "page");
-  else current.removeAttribute("aria-current");
+    const id = location.hash.slice(1);
+    const page = id ? document.getElementById(id)?.closest(".page") : document.getElementById("home");
+    if (page) document.body.dataset.page = page.id;
+    else document.body.dataset.page ??= "home";
+    if (!id || page?.id === id) scrollTo(0, 0);
+    else if (page) document.getElementById(id).scrollIntoView();
+    if (document.body.dataset.page === "downloads") current.setAttribute("aria-current", "page");
+    else current.removeAttribute("aria-current");
 };
 addEventListener("hashchange", show); show();
 const ua = navigator.userAgent;
@@ -682,55 +682,55 @@ const live = document.getElementById("copy-status");
 let liveTimer;
 const announce = text => { live.textContent = ""; clearTimeout(liveTimer); liveTimer = setTimeout(() => { live.textContent = text; }, 100); };
 for (const c of document.querySelectorAll(".checksum")) {
-  const { hash, file, os } = c.dataset;
-  // The client DLL has no system of its own, so its command follows the switch.
-  const command = () => (os ?? document.body.dataset.os) === "windows" ? `(Get-FileHash "${file}" -Algorithm SHA256).Hash -eq "${hash}"` : `echo "${hash}  ${file}" | sha256sum --check`;
-  const trigger = c.querySelector(".checksum__trigger");
-  const hint = c.querySelector(".checksum__hint");
-  const status = c.querySelector(".checksum__status");
-  const copy = (text, said) => Promise.resolve().then(() => navigator.clipboard.writeText(text)).then(() => true, () => false).then(ok => {
-    status.textContent = ok ? said : "Could not copy";
-    status.toggleAttribute("data-failed", !ok);
-    announce(status.textContent);
-  });
-  const reopen = () => { delete c.dataset.closed; };
-  trigger.addEventListener("click", () => { reopen(); c.dataset.open = ""; copy(hash, "Hash copied"); });
-  trigger.addEventListener("dblclick", () => copy(command(), "Check command copied"));
-  c.querySelector("[data-copy=hash]").addEventListener("click", () => copy(hash, "Hash copied"));
-  c.querySelector("[data-copy=command]").addEventListener("click", () => copy(command(), "Check command copied"));
-  c.addEventListener("focusin", reopen);
-  c.addEventListener("focusout", e => { if (!c.contains(e.relatedTarget)) delete c.dataset.open; });
-  // A finger lifting fires pointerleave, which would close the hint right after a tap.
-  c.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") reopen(); });
-  c.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") delete c.dataset.open; });
-  const sync = () => setTimeout(() => trigger.setAttribute("aria-expanded", getComputedStyle(hint).display !== "none"));
-  for (const type of ["click", "keydown", "focusin", "focusout", "pointerenter", "pointerleave"]) c.addEventListener(type, sync);
-}
-document.addEventListener("keydown", e => {
-  if (e.key !== "Escape") return;
-  for (const c of document.querySelectorAll(".checksum")) {
+    const { hash, file, os } = c.dataset;
+    // The client DLL has no system of its own, so its command follows the switch.
+    const command = () => (os ?? document.body.dataset.os) === "windows" ? `(Get-FileHash "${file}" -Algorithm SHA256).Hash -eq "${hash}"` : `echo "${hash}  ${file}" | sha256sum --check`;
     const trigger = c.querySelector(".checksum__trigger");
     const hint = c.querySelector(".checksum__hint");
-    if (getComputedStyle(hint).display === "none") continue;
-    if (hint.contains(document.activeElement)) trigger.focus();
-    delete c.dataset.open;
-    c.dataset.closed = "";
-    trigger.setAttribute("aria-expanded", "false");
-  }
+    const status = c.querySelector(".checksum__status");
+    const copy = (text, said) => Promise.resolve().then(() => navigator.clipboard.writeText(text)).then(() => true, () => false).then(ok => {
+        status.textContent = ok ? said : "Could not copy";
+        status.toggleAttribute("data-failed", !ok);
+        announce(status.textContent);
+    });
+    const reopen = () => { delete c.dataset.closed; };
+    trigger.addEventListener("click", () => { reopen(); c.dataset.open = ""; copy(hash, "Hash copied"); });
+    trigger.addEventListener("dblclick", () => copy(command(), "Check command copied"));
+    c.querySelector("[data-copy=hash]").addEventListener("click", () => copy(hash, "Hash copied"));
+    c.querySelector("[data-copy=command]").addEventListener("click", () => copy(command(), "Check command copied"));
+    c.addEventListener("focusin", reopen);
+    c.addEventListener("focusout", e => { if (!c.contains(e.relatedTarget)) delete c.dataset.open; });
+    // A finger lifting fires pointerleave, which would close the hint right after a tap.
+    c.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") reopen(); });
+    c.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") delete c.dataset.open; });
+    const sync = () => setTimeout(() => trigger.setAttribute("aria-expanded", getComputedStyle(hint).display !== "none"));
+    for (const type of ["click", "keydown", "focusin", "focusout", "pointerenter", "pointerleave"]) c.addEventListener(type, sync);
+}
+document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    for (const c of document.querySelectorAll(".checksum")) {
+        const trigger = c.querySelector(".checksum__trigger");
+        const hint = c.querySelector(".checksum__hint");
+        if (getComputedStyle(hint).display === "none") continue;
+        if (hint.contains(document.activeElement)) trigger.focus();
+        delete c.dataset.open;
+        c.dataset.closed = "";
+        trigger.setAttribute("aria-expanded", "false");
+    }
 });
 document.addEventListener("pointerdown", e => { for (const c of document.querySelectorAll(".checksum[data-open]")) if (!c.contains(e.target)) { delete c.dataset.open; c.querySelector(".checksum__trigger").setAttribute("aria-expanded", "false"); } });
 const menuBtn = document.querySelector(".menu-btn");
 const menu = document.getElementById("menu");
 menu.addEventListener("click", e => { if (e.target.closest("a")) menu.hidePopover(); });
 menu.addEventListener("toggle", e => {
-  const open = e.newState === "open";
-  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Menu");
-  menuBtn.querySelector("use").setAttribute("href", open ? "#i-x" : "#i-list");
+    const open = e.newState === "open";
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    menuBtn.querySelector("use").setAttribute("href", open ? "#i-x" : "#i-list");
 });
 document.getElementById("theme-switch").addEventListener("click", () => {
-  const r = document.documentElement;
-  const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  r.dataset.theme = dark ? "light" : "dark";
+    const r = document.documentElement;
+    const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    r.dataset.theme = dark ? "light" : "dark";
 });
 </script>
 </body>

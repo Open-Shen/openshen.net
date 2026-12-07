@@ -1,0 +1,36 @@
+# Local run over plain HTTP on http://localhost:8080 with a mock GitHub, so no certificates,
+# network access or tokens are needed:
+#
+#   docker compose -f compose.yaml -f compose.local.yaml up --build
+#
+# MOCK_SCENARIO=empty or MOCK_SCENARIO=down shows the "no releases" and "failed" states.
+services:
+    mock-github:
+        image: openshen/api:0.1.0
+        command: ["bun", "apps/api/scripts/mock-github.ts"]
+        environment:
+            MOCK_HOST: 0.0.0.0
+            MOCK_PUBLIC_URL: http://localhost:4010
+            MOCK_SCENARIO: ${MOCK_SCENARIO:-normal}
+        ports:
+            - "4010:4010"
+        healthcheck:
+            disable: true
+
+    api:
+        depends_on:
+            - mock-github
+        environment:
+            GITHUB_API_URL: http://mock-github:4010
+            GITHUB_TOKEN: ""
+
+    web:
+        build:
+            args:
+                SITE_URL: http://localhost:8080
+        ports: !override
+            - "8080:8080"
+        volumes: !override []
+        command: >
+            sh -c "cp /etc/nginx/local/openshen.local.conf /etc/nginx/conf.d/openshen.net.conf
+            && exec nginx -g 'daemon off;'"

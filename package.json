@@ -1,0 +1,25 @@
+{
+    "name": "openshen.net",
+    "version": "0.1.0",
+    "private": true,
+    "description": "The openshen.net website: a static Next.js site, a small Elysia release API and the NGINX configuration that serves both.",
+    "license": "UNLICENSED",
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ],
+    "scripts": {
+        "dev": "bun run --filter '*' dev",
+        "dev:web": "bun run --cwd apps/web dev",
+        "dev:api": "bun run --cwd apps/api dev",
+        "build": "bun run --cwd apps/web build",
+        "start:api": "bun run --cwd apps/api start",
+        "test": "bun test packages apps/api apps/web/src",
+        "typecheck": "bun run --filter '*' typecheck",
+        "lint": "bun run --cwd apps/web lint"
+    },
+    "engines": {
+        "node": ">=20.9",
+        "bun": ">=1.2"
+    }
+}

@@ -1,0 +1,10 @@
+**/node_modules
+**/.next
+**/out
+apps/web/public/resources
+.git
+.claude
+docs
+*.log
+.env
+.env.*

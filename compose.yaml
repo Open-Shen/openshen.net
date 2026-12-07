@@ -1,0 +1,56 @@
+# openshen.net in production: NGINX (static site + TLS) in front of the release API.
+#
+#   docker compose up -d --build
+#
+# Certificates are read from /etc/letsencrypt on the host; see README.md for the first issue and
+# renewal. For a local run over plain HTTP use compose.local.yaml as well.
+name: openshen
+
+services:
+    api:
+        build:
+            context: .
+            dockerfile: deploy/api.Dockerfile
+        image: openshen/api:0.1.0
+        restart: unless-stopped
+        environment:
+            # Optional, read-only, no scopes: raises GitHub's limit to 5,000 requests an hour.
+            GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+            RELEASES_TTL_SECONDS: ${RELEASES_TTL_SECONDS:-600}
+        read_only: true
+        tmpfs:
+            - /tmp
+        security_opt:
+            - no-new-privileges:true
+
+    web:
+        build:
+            context: .
+            dockerfile: deploy/web.Dockerfile
+            args:
+                SITE_URL: ${SITE_URL:-https://openshen.net}
+        image: openshen/web:0.1.0
+        restart: unless-stopped
+        depends_on:
+            api:
+                condition: service_healthy
+        ports:
+            - "80:80"
+            - "443:443"
+        volumes:
+            - /etc/letsencrypt:/etc/letsencrypt:ro
+            - certbot-webroot:/var/www/certbot:ro
+        security_opt:
+            - no-new-privileges:true
+
+    # Certificate issue and renewal (webroot mode). Not started by `up`; run it on demand:
+    #   docker compose run --rm certbot renew && docker compose exec web nginx -s reload
+    certbot:
+        image: certbot/certbot:latest
+        profiles: ["certbot"]
+        volumes:
+            - /etc/letsencrypt:/etc/letsencrypt
+            - certbot-webroot:/var/www/certbot
+
+volumes:
+    certbot-webroot:

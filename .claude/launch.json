@@ -1,11 +1,30 @@
 {
-  "version": "0.0.1",
-  "configurations": [
-    {
-      "name": "design-preview",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "4173"],
-      "port": 4173
-    }
-  ]
+    "version": "0.0.1",
+    "configurations": [
+        {
+            "name": "design-preview",
+            "runtimeExecutable": "python3",
+            "runtimeArgs": ["-m", "http.server", "4173"],
+            "port": 4173
+        },
+        {
+            "name": "mock-github",
+            "runtimeExecutable": "bun",
+            "runtimeArgs": ["apps/api/scripts/mock-github.ts"],
+            "port": 4010
+        },
+        {
+            "name": "api",
+            "runtimeExecutable": "bun",
+            "runtimeArgs": ["--watch", "apps/api/src/index.ts"],
+            "env": { "GITHUB_API_URL": "http://127.0.0.1:4010", "GITHUB_TOKEN": "" },
+            "port": 3001
+        },
+        {
+            "name": "web",
+            "runtimeExecutable": "bun",
+            "runtimeArgs": ["run", "--cwd", "apps/web", "dev"],
+            "port": 3000
+        }
+    ]
 }

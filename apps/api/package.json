@@ -1,0 +1,21 @@
+{
+    "name": "@openshen/api",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "bun --watch src/index.ts",
+        "start": "bun src/index.ts",
+        "test": "bun test",
+        "mock:github": "bun scripts/mock-github.ts",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@openshen/projects": "workspace:*",
+        "elysia": "^1.4.32"
+    },
+    "devDependencies": {
+        "@types/bun": "latest",
+        "typescript": "^5.9.3"
+    }
+}

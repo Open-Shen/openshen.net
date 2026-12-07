@@ -1,0 +1,37 @@
+# systemd unit for the release API without Docker.
+#   sudo cp deploy/openshen-api.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now openshen-api
+# Expects the repository at /srv/openshen.net/app with `bun install --production` run in it,
+# and an optional /etc/openshen/api.env holding GITHUB_TOKEN=...
+[Unit]
+Description=openshen.net release API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=openshen
+Group=openshen
+WorkingDirectory=/srv/openshen.net/app
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=3001
+EnvironmentFile=-/etc/openshen/api.env
+ExecStart=/usr/local/bin/bun apps/api/src/index.ts
+Restart=on-failure
+RestartSec=2
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=false
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
