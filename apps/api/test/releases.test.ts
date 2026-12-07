@@ -1,9 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { projects, type Project } from "@openshen/projects";
+import { projects, type Project, type ReleasesResponse } from "@openshen/projects";
 import { createApp } from "../src/app";
 import { cachedLoader } from "../src/cache";
 import { createGitHubClient, type GitHubRelease } from "../src/github";
-import { loadReleases, parseChecksums, pickRelease, versionFromTag } from "../src/releases";
+import { createGitLabClient } from "../src/gitlab";
+import { loadReleases, parseChecksums, pickRelease, versionFromTag, type ListedRelease } from "../src/releases";
 
 const H = (c: string) => c.repeat(64);
 
@@ -62,16 +63,22 @@ describe("parseChecksums", () => {
 });
 
 describe("pickRelease", () => {
-    const list = [
-        release({ tag_name: "v2.0.0-rc.1", prerelease: true, published_at: "2026-12-05T00:00:00Z" }),
-        release({ tag_name: "v1.9.0", published_at: "2026-11-01T00:00:00Z" }),
-        release({ tag_name: "v3.0.0", draft: true, published_at: "2026-12-06T00:00:00Z" }),
-    ];
-    test("a released project skips pre-releases and drafts", () => {
-        expect(pickRelease({ ...projects.server, status: "released" }, list)?.tag_name).toBe("v1.9.0");
+    const listed = (tag: string, date: string, prerelease = false): ListedRelease => ({
+        tag,
+        published: Date.parse(date),
+        prerelease,
+        url: "",
+        files: async () => ({}),
     });
-    test("a project on pre-releases takes the newest non-draft", () => {
-        expect(pickRelease({ ...projects.launcher, status: "prerelease" }, list)?.tag_name).toBe("v2.0.0-rc.1");
+    const list = [
+        listed("v1.9.0", "2026-11-01T00:00:00Z"),
+        listed("v2.0.0-rc.1", "2026-12-05T00:00:00Z", true),
+    ];
+    test("a released project skips pre-releases", () => {
+        expect(pickRelease({ ...projects.server, status: "released" }, list)?.tag).toBe("v1.9.0");
+    });
+    test("a project on pre-releases takes the newest", () => {
+        expect(pickRelease({ ...projects.launcher, status: "prerelease" }, list)?.tag).toBe("v2.0.0-rc.1");
     });
 });
 
@@ -79,7 +86,7 @@ describe("loadReleases", () => {
     const api = "https://api.test";
     const serverRelease = release({
         tag_name: "v1.0.0",
-        html_url: "https://github.com/openshen/server/releases/tag/v1.0.0",
+        html_url: "https://github.com/KingRainbow44/Open-Shen/releases/tag/v1.0.0",
         assets: [
             {
                 id: 1,
@@ -104,13 +111,22 @@ describe("loadReleases", () => {
         ],
     });
 
-    const releasesUrl = (p: Project) => `${api}/repos/${p.releases.owner}/${p.releases.repo}/releases`;
+    const gl = "https://gl.test";
+    const clientReleases = `${gl}/api/v4/projects/ys4e%2Fopen-shen-client/releases`;
+    const releasesUrl = (p: Project) => {
+        if (!("github" in p.releases)) throw new Error(`${p.id} is not on GitHub`);
+        return `${api}/repos/${p.releases.github.owner}/${p.releases.github.repo}/releases`;
+    };
+    const clientsFor = (fetch: typeof globalThis.fetch) => ({
+        github: createGitHubClient({ apiUrl: api, timeoutMs: 1000, fetch }),
+        gitlab: createGitLabClient({ apiUrl: gl, timeoutMs: 1000, fetch }),
+    });
 
     function setup() {
         return fakeFetch({
             [releasesUrl(projects.server)]: () => json([serverRelease]),
             [releasesUrl(projects.installer)]: () => json([]),
-            [releasesUrl(projects.client)]: () => new Response("boom", { status: 500 }),
+            [clientReleases]: () => new Response("boom", { status: 500 }),
             [releasesUrl(projects.launcher)]: () =>
                 json([release({ tag_name: "v0.9.2", prerelease: true, published_at: "2026-11-18T00:00:00Z" })]),
             "https://dl.test/SHA256SUMS": () => new Response(`${H("2")}  openshen-server-linux-x64.tar.gz\n`),
@@ -119,8 +135,7 @@ describe("loadReleases", () => {
 
     test("normalises releases, hashes and per-project failures", async () => {
         const { fn } = setup();
-        const github = createGitHubClient({ apiUrl: api, timeoutMs: 1000, fetch: fn });
-        const data = await loadReleases(github, projects, () => new Date("2026-12-06T00:00:00Z"));
+        const data = await loadReleases(clientsFor(fn), projects, () => new Date("2026-12-06T00:00:00Z"));
 
         expect(data.fetchedAt).toBe("2026-12-06T00:00:00.000Z");
         expect(data.partial).toBe(true);
@@ -141,10 +156,45 @@ describe("loadReleases", () => {
         expect(data.recent.map((r) => `${r.project} ${r.version}`)).toEqual(["server 1.0.0", "launcher 0.9.2"]);
     });
 
+    test("reads the client from GitLab, with its hash and probed size", async () => {
+        const dll = "open-shen-client-patch.dll";
+        const { fn } = fakeFetch({
+            [clientReleases]: () =>
+                json([
+                    {
+                        tag_name: "v1.1.0-rc.1",
+                        released_at: "2026-12-01T00:00:00Z",
+                        created_at: "",
+                        assets: { links: [] },
+                    },
+                    {
+                        tag_name: "v1.0.0",
+                        released_at: "2026-11-25T00:00:00Z",
+                        created_at: "",
+                        _links: { self: `${gl}/ys4e/open-shen-client/-/releases/v1.0.0` },
+                        assets: {
+                            links: [
+                                { name: dll, url: `${gl}/f/${dll}` },
+                                { name: "SHA256SUMS", url: `${gl}/f/SHA256SUMS` },
+                            ],
+                        },
+                    },
+                ]),
+            [`${gl}/f/SHA256SUMS`]: () => new Response(`${H("e")}  ${dll}\n`),
+            [`${gl}/f/${dll}`]: () => new Response("x", { status: 206, headers: { "content-range": "bytes 0-0/2048" } }),
+        });
+        const data = await loadReleases(clientsFor(fn));
+        const client = data.projects.client;
+        if (client.state !== "ok") throw new Error("client should load");
+        expect(client.release.version).toBe("1.0.0");
+        expect(client.release.url).toBe(`${gl}/ys4e/open-shen-client/-/releases/v1.0.0`);
+        expect(client.release.files[dll]).toEqual({ name: dll, size: 2048, sha256: H("e"), url: `${gl}/f/${dll}` });
+        expect(data.recent.map((r) => `${r.version} ${r.prerelease}`)).toEqual(["1.1.0-rc.1 true", "1.0.0 false"]);
+    });
+
     test("throws when every project fails", async () => {
         const { fn } = fakeFetch({});
-        const github = createGitHubClient({ apiUrl: api, timeoutMs: 1000, fetch: fn });
-        await expect(loadReleases(github)).rejects.toThrow();
+        await expect(loadReleases(clientsFor(fn))).rejects.toThrow();
     });
 
     test("sends the token and reuses ETags", async () => {
@@ -246,5 +296,58 @@ describe("app", () => {
         expect(await health.json()).toEqual({ status: "ok", version: "0.1.0" });
         const missing = await app.handle(new Request("http://localhost/api/nope"));
         expect(missing.status).toBe(404);
+    });
+
+    test("GET /api/download streams a renamed file, else falls back to a redirect", async () => {
+        const dll = "open-shen-client-patch.dll";
+        const data = {
+            fetchedAt: "",
+            partial: true,
+            recent: [],
+            projects: {
+                installer: { state: "none" },
+                server: { state: "error" },
+                launcher: { state: "none" },
+                client: {
+                    state: "ok",
+                    release: {
+                        version: "1.0.0",
+                        tag: "v1.0.0",
+                        publishedAt: "",
+                        prerelease: false,
+                        url: "",
+                        files: { [dll]: { name: dll, size: 3, sha256: null, url: "https://dl.test/patch.dll" } },
+                    },
+                },
+            },
+        } satisfies ReleasesResponse;
+        let up = true;
+        const app = createApp({
+            getReleases: async () => data,
+            getStream: async () => [],
+            download: async () => (up ? new Response("dll", { headers: { "content-length": "3" } }) : new Response("", { status: 503 })),
+            version: "0.1.0",
+        });
+        const get = (path: string) => app.handle(new Request(`http://localhost/api/download/${path}`));
+
+        const ok = await get(`client/${dll}`);
+        expect(ok.status).toBe(200);
+        expect(ok.headers.get("content-disposition")).toBe('attachment; filename="Astrolabe.dll"');
+        expect(ok.headers.get("content-length")).toBe("3");
+        expect(await ok.text()).toBe("dll");
+
+        up = false;
+        const down = await get(`client/${dll}`);
+        expect(down.status).toBe(302);
+        expect(down.headers.get("location")).toBe("https://dl.test/patch.dll");
+
+        // No release loaded: the release list.
+        const none = await get("installer/openshen-installer-windows-x64.exe");
+        expect(none.status).toBe(302);
+        expect(none.headers.get("location")).toBe("https://github.com/Open-Shen/installer/releases");
+
+        // Only renamed files are proxied, so this is no open relay.
+        expect((await get("server/openshen-server-windows-x64.zip")).status).toBe(404);
+        expect((await get("toString/x")).status).toBe(404);
     });
 });

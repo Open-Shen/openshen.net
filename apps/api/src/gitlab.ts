@@ -12,6 +12,8 @@ export interface GitLabRelease {
     created_at: string;
     upcoming_release?: boolean;
     assets: { links: GitLabLink[] };
+    /** `self` is the release's web page. */
+    _links?: { self?: string };
 }
 
 export class GitLabError extends Error {

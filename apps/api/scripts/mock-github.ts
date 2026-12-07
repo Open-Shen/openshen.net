@@ -20,13 +20,12 @@ const host = process.env.MOCK_HOST ?? "127.0.0.1";
 const publicUrl = (process.env.MOCK_PUBLIC_URL ?? `http://${host}:${port}`).replace(/\/+$/, "");
 const scenario = process.env.MOCK_SCENARIO ?? "normal";
 
-const plan: Record<ProjectId, Array<{ tag: string; date: string; prerelease?: boolean }>> = {
+const plan: Partial<Record<ProjectId, Array<{ tag: string; date: string; prerelease?: boolean }>>> = {
     installer: [{ tag: "v1.0.0", date: "2026-12-02T09:00:00Z" }],
     server: [
         { tag: "v1.0.0", date: "2026-12-02T08:00:00Z" },
         { tag: "v0.9.0", date: "2026-10-10T08:00:00Z" },
     ],
-    client: [{ tag: "v1.0.0", date: "2026-11-25T08:00:00Z" }],
     launcher: [{ tag: "v0.9.2", date: "2026-11-18T08:00:00Z", prerelease: true }],
 };
 
@@ -39,8 +38,16 @@ const autopatchFiles: Record<string, string[]> = {
 };
 
 function filesOf(key: string): string[] {
-    const own = projects[key as ProjectId]?.files.map((f) => f.name) ?? [];
-    return [...own, ...(autopatchFiles[key] ?? [])];
+    const project =
+        projects[key as ProjectId] ??
+        Object.values(projects).find((p) => "gitlab" in p.releases && p.releases.gitlab === key);
+    const own = project?.files.map((f) => f.name) ?? [];
+    return [...new Set([...own, ...(autopatchFiles[key] ?? [])])];
+}
+
+function githubRepo(id: ProjectId) {
+    const r = projects[id].releases;
+    return "github" in r ? r.github : null;
 }
 
 const gitlabPlan: Record<string, Array<{ tag: string; date: string }>> = {
@@ -82,9 +89,8 @@ function fileBody(id: string, tag: string, name: string): string {
 
 function releasesFor(id: ProjectId) {
     const project = projects[id];
-    const owner = project.releases.owner;
-    const repo = project.releases.repo;
-    return plan[id].map((r, index) => ({
+    const { owner, repo } = githubRepo(id)!;
+    return (plan[id] ?? []).map((r, index) => ({
         id: index + 1,
         tag_name: r.tag,
         name: `${id} ${r.tag}`,
@@ -132,9 +138,7 @@ Bun.serve({
 
         const list = /^\/repos\/([^/]+)\/([^/]+)\/releases$/.exec(url.pathname);
         if (list) {
-            const id = projectIds.find(
-                (p) => projects[p].releases.owner === list[1] && projects[p].releases.repo === list[2],
-            );
+            const id = projectIds.find((p) => githubRepo(p)?.owner === list[1] && githubRepo(p)?.repo === list[2]);
             if (!id) return Response.json({ message: "Not Found" }, { status: 404 });
             return Response.json(scenario === "empty" ? [] : releasesFor(id), { headers: { etag: `"${id}-v1"` } });
         }

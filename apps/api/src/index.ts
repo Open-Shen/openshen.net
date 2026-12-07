@@ -23,13 +23,23 @@ const autopatch = Object.fromEntries(
         }),
     ]),
 ) as Record<StreamId, CachedLoader<AutopatchRelease[]>>;
-const releases = cachedLoader(() => loadReleases(github), {
+const releases = cachedLoader(() => loadReleases({ github, gitlab }), {
     ttlMs: (value) => (value.partial ? config.partialTtlMs : config.ttlMs),
 });
 
 const app = createApp({
     getReleases: () => releases.get(),
     getStream: (id) => autopatch[id].get(),
+    async download(url) {
+        // Times out the headers only, so a slow but steady download still finishes.
+        const abort = new AbortController();
+        const timer = setTimeout(() => abort.abort(), config.timeoutMs);
+        try {
+            return await fetch(url, { signal: abort.signal });
+        } finally {
+            clearTimeout(timer);
+        }
+    },
     version: pkg.version,
 }).listen({
     hostname: config.host,

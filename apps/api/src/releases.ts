@@ -8,8 +8,15 @@ import {
     type RecentRelease,
     type ReleaseFile,
     type ReleasesResponse,
+    type ReleaseSource,
 } from "@openshen/projects";
 import type { GitHubAsset, GitHubClient, GitHubRelease } from "./github";
+import { linkUrl, type GitLabClient, type GitLabRelease } from "./gitlab";
+
+export interface Clients {
+    github: GitHubClient;
+    gitlab: GitLabClient;
+}
 
 const HEX64 = /^[0-9a-f]{64}$/;
 export const CHECKSUM_FILE = /^(?:sha256sums|sha256sum|checksums|checksums[-_.]sha256)(?:\.txt)?$/i;
@@ -17,6 +24,11 @@ export const CHECKSUM_FILE = /^(?:sha256sums|sha256sum|checksums|checksums[-_.]s
 /** "v1.2.3" → "1.2.3". Other tags are shown as they are. */
 export function versionFromTag(tag: string): string {
     return tag.replace(/^v(?=\d)/i, "");
+}
+
+/** A `-` before any `+` build suffix marks a semver pre-release (`1.0.0-rc.1`). */
+export function looksPrerelease(version: string): boolean {
+    return version.split("+")[0]!.includes("-");
 }
 
 /**
@@ -50,13 +62,50 @@ export function publishedTime(release: GitHubRelease): number {
     return Date.parse(release.published_at ?? release.created_at);
 }
 
+/** A published release from either host, its files fetched only when asked for. */
+export interface ListedRelease {
+    tag: string;
+    published: number;
+    prerelease: boolean;
+    url: string;
+    files: () => Promise<Record<string, ReleaseFile>>;
+}
+
 /** The release the site shows for a project, following its configured status. */
-export function pickRelease(project: Project, list: GitHubRelease[]): GitHubRelease | undefined {
-    const published = list
-        .filter((r) => !r.draft)
-        .sort((a, b) => publishedTime(b) - publishedTime(a));
+export function pickRelease(project: Project, list: ListedRelease[]): ListedRelease | undefined {
+    const published = [...list].sort((a, b) => b.published - a.published);
     if (project.status === "released") return published.find((r) => !r.prerelease);
     return published[0];
+}
+
+/** Published releases of a source; drafts and upcoming releases are left out. */
+export async function listReleases(
+    clients: Clients,
+    source: ReleaseSource,
+    names: string[],
+): Promise<ListedRelease[]> {
+    if ("github" in source) {
+        const list = await clients.github.listReleases(source.github.owner, source.github.repo);
+        return list
+            .filter((r) => !r.draft)
+            .map((r) => ({
+                tag: r.tag_name,
+                published: publishedTime(r),
+                prerelease: r.prerelease,
+                url: r.html_url,
+                files: () => resolveFiles(clients.github, r, names),
+            }));
+    }
+    const list = await clients.gitlab.listReleases(source.gitlab);
+    return list
+        .filter((r) => !r.upcoming_release)
+        .map((r) => ({
+            tag: r.tag_name,
+            published: Date.parse(r.released_at ?? r.created_at),
+            prerelease: looksPrerelease(versionFromTag(r.tag_name)),
+            url: r._links?.self ?? `https://gitlab.com/${source.gitlab}/-/releases/${encodeURIComponent(r.tag_name)}`,
+            files: () => resolveGitLabFiles(clients.gitlab, source.gitlab, r, names),
+        }));
 }
 
 /** Hashes for `wanted` from a release's checksum file, or a `<file>.sha256` beside each file. */
@@ -121,23 +170,48 @@ export async function resolveFiles(
     return files;
 }
 
-export async function toProjectRelease(
-    github: GitHubClient,
-    project: Project,
-    release: GitHubRelease,
-): Promise<ProjectRelease> {
+/** The named links of a GitLab release, with hashes from its checksum links and probed sizes. */
+export async function resolveGitLabFiles(
+    gitlab: GitLabClient,
+    path: string,
+    release: GitLabRelease,
+    names: string[],
+): Promise<Record<string, ReleaseFile>> {
+    const links = release.assets.links.filter((l) => names.includes(l.name));
+    if (links.length === 0) return {};
+    const hashes = await hashesFromChecksumAssets(
+        release.assets.links,
+        (l) => gitlab.downloadText(linkUrl(l)),
+        links.map((l) => l.name),
+        `${path} ${release.tag_name}`,
+    );
+    const files: Record<string, ReleaseFile> = {};
+    await Promise.all(
+        links.map(async (l) => {
+            const url = linkUrl(l);
+            const size = await gitlab.sizeOf(url).catch((error: unknown) => {
+                console.warn(`[releases] no size for ${url}:`, error);
+                return null;
+            });
+            files[l.name] = { name: l.name, size: size ?? 0, sha256: hashes.get(l.name) ?? null, url };
+        }),
+    );
+    return files;
+}
+
+async function toProjectRelease(release: ListedRelease): Promise<ProjectRelease> {
     return {
-        version: versionFromTag(release.tag_name),
-        tag: release.tag_name,
-        publishedAt: new Date(publishedTime(release)).toISOString(),
+        version: versionFromTag(release.tag),
+        tag: release.tag,
+        publishedAt: new Date(release.published).toISOString(),
         prerelease: release.prerelease,
-        url: release.html_url,
-        files: await resolveFiles(github, release, project.files.map((f) => f.name)),
+        url: release.url,
+        files: await release.files(),
     };
 }
 
 export async function loadReleases(
-    github: GitHubClient,
+    clients: Clients,
     config: Record<ProjectId, Project> = defaultProjects,
     now: () => Date = () => new Date(),
 ): Promise<ReleasesResponse> {
@@ -146,20 +220,20 @@ export async function loadReleases(
         projectIds.map(async (id): Promise<[ProjectId, ProjectReleaseResult]> => {
             const project = config[id];
             try {
-                const list = await github.listReleases(project.releases.owner, project.releases.repo);
+                const names = project.files.map((f) => f.name);
+                const list = await listReleases(clients, project.releases, names);
                 for (const r of list) {
-                    if (r.draft) continue;
                     recentPool.push({
                         project: id,
-                        version: versionFromTag(r.tag_name),
-                        publishedAt: new Date(publishedTime(r)).toISOString(),
-                        url: r.html_url,
+                        version: versionFromTag(r.tag),
+                        publishedAt: new Date(r.published).toISOString(),
+                        url: r.url,
                         prerelease: r.prerelease,
                     });
                 }
                 const picked = pickRelease(project, list);
                 if (!picked) return [id, { state: "none" }];
-                return [id, { state: "ok", release: await toProjectRelease(github, project, picked) }];
+                return [id, { state: "ok", release: await toProjectRelease(picked) }];
             } catch (error) {
                 console.warn(`[releases] ${id}: ${error instanceof Error ? error.message : String(error)}`);
                 return [id, { state: "error" }];

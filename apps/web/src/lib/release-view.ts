@@ -1,6 +1,7 @@
 import {
     fallbackDownloadUrl,
     releaseNotesUrl,
+    renamedDownloadUrl,
     type Project,
     type ProjectFile,
     type ProjectRelease,
@@ -39,7 +40,7 @@ export function releaseFile(view: ProjectView, file: ProjectFile): ReleaseFile |
 }
 
 export function downloadUrl(project: Project, file: ProjectFile, view: ProjectView): string {
-    return releaseFile(view, file)?.url ?? fallbackDownloadUrl(project, file);
+    return renamedDownloadUrl(project, file) ?? releaseFile(view, file)?.url ?? fallbackDownloadUrl(project, file);
 }
 
 export function notesUrl(project: Project, view: ProjectView): string {

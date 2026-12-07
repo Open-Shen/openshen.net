@@ -106,7 +106,7 @@ function FileChips({ view, file }: { view: ProjectView; file: ProjectFile }) {
     return (
         <>
             <span className="chip">{fileChipText(m, locale, file, info.size)}</span>
-            {info.sha256 ? <Checksum file={file.name} hash={info.sha256} system={file.system} /> : null}
+            {info.sha256 ? <Checksum file={file.saveAs ?? file.name} hash={info.sha256} system={file.system} /> : null}
         </>
     );
 }
@@ -157,7 +157,7 @@ function FileTable({ project, view }: { project: Project; view: ProjectView }) {
                             <tr role="row" key={file.name}>
                                 <td role="cell">
                                     <a href={downloadUrl(project, file, view)} translate="no">
-                                        {file.name}
+                                        {file.saveAs ?? file.name}
                                     </a>
                                 </td>
                                 <td role="cell">{systemRow(m, file)}</td>
@@ -165,7 +165,9 @@ function FileTable({ project, view }: { project: Project; view: ProjectView }) {
                                     {view.kind === "loading" ? <Placeholder /> : info ? formatSize(locale, info.size) : null}
                                 </td>
                                 <td role="cell">
-                                    {info?.sha256 ? <Checksum file={file.name} hash={info.sha256} system={file.system} /> : null}
+                                    {info?.sha256 ? (
+                                        <Checksum file={file.saveAs ?? file.name} hash={info.sha256} system={file.system} />
+                                    ) : null}
                                 </td>
                             </tr>
                         );

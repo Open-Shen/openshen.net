@@ -4,10 +4,6 @@
  * This is the one place to change repositories, file names, release status or community links.
  * The site and the release API both read it. File names carry no version number, so download
  * links work before release details load (design plan, section 1.2 and 7.2).
- *
- * MAINTAINERS: the repository owners, the GitLab paths and the Discord invite below are
- * placeholders until the real ones are confirmed. Release status is known in advance, like the
- * file names: set `status` when a project's first release or first stable release ships.
  */
 
 export type SystemId = "windows" | "linux" | "arm";
@@ -26,9 +22,14 @@ export type IconName =
  */
 export type ReleaseStatus = "released" | "prerelease" | "unreleased";
 
+/** A GitHub repository, or a GitLab project path. */
+export type ReleaseSource = { github: { owner: string; repo: string } } | { gitlab: string };
+
 export interface ProjectFile {
-    /** File name as published on the GitHub release, without a version number. */
+    /** File name as published on the release, without a version number. */
     name: string;
+    /** Name to save the download as, if not `name`. The release API proxies it to rename it. */
+    saveAs?: string;
     /** The system this file is for, or null for a file that works everywhere (the client DLL). */
     system: SystemId | null;
     /** Short file type shown in chips: "EXE", "AppImage", "ZIP", "TAR.GZ", "DLL". */
@@ -41,13 +42,12 @@ export interface Project {
     /** Where the source code lives. The Source link's logo and label come from this. */
     sourceHost: SourceHost;
     sourceUrl: string;
-    /** Where releases are published. Releases are always on GitHub. */
-    releases: { owner: string; repo: string };
+    releases: ReleaseSource;
     status: ReleaseStatus;
     files: ProjectFile[];
 }
 
-const GITHUB_ORG = "openshen";
+const GITHUB_ORG = "Open-Shen";
 const GITLAB_GROUP = "ys4e";
 
 export const projects: Record<ProjectId, Project> = {
@@ -56,11 +56,16 @@ export const projects: Record<ProjectId, Project> = {
         icon: "package",
         sourceHost: "github",
         sourceUrl: `https://github.com/${GITHUB_ORG}/installer`,
-        releases: { owner: GITHUB_ORG, repo: "installer" },
+        releases: { github: { owner: GITHUB_ORG, repo: "installer" } },
         status: "released",
         files: [
-            { name: "openshen-installer-windows-x64.exe", system: "windows", type: "EXE" },
-            { name: "openshen-installer-linux-x64.AppImage", system: "linux", type: "AppImage" },
+            { name: "openshen-installer-windows-x64.exe", saveAs: "open-shen.exe", system: "windows", type: "EXE" },
+            {
+                name: "openshen-installer-linux-x64.AppImage",
+                saveAs: "open-shen.AppImage",
+                system: "linux",
+                type: "AppImage",
+            },
         ],
     },
     server: {
@@ -68,7 +73,7 @@ export const projects: Record<ProjectId, Project> = {
         icon: "hard-drives",
         sourceHost: "github",
         sourceUrl: "https://github.com/KingRainbow44/Open-Shen",
-        releases: { owner: "KingRainbow44", repo: "Open-Shen" },
+        releases: { github: { owner: "KingRainbow44", repo: "Open-Shen" } },
         status: "prerelease",
         files: [
             { name: "openshen-server-windows-x64.zip", system: "windows", type: "ZIP" },
@@ -81,20 +86,25 @@ export const projects: Record<ProjectId, Project> = {
         icon: "puzzle-piece",
         sourceHost: "gitlab",
         sourceUrl: `https://gitlab.com/${GITLAB_GROUP}/open-shen-client`,
-        releases: { owner: GITHUB_ORG, repo: "client" },
+        releases: { gitlab: `${GITLAB_GROUP}/open-shen-client` },
         status: "released",
-        files: [{ name: "openshen-client.dll", system: null, type: "DLL" }],
+        files: [{ name: "open-shen-client-patch.dll", saveAs: "Astrolabe.dll", system: null, type: "DLL" }],
     },
     launcher: {
         id: "launcher",
         icon: "rocket-launch",
         sourceHost: "github",
         sourceUrl: "https://github.com/ys4e/ys-compass",
-        releases: { owner: "ys4e", repo: "ys-compass" },
+        releases: { github: { owner: "ys4e", repo: "ys-compass" } },
         status: "unreleased",
         files: [
-            { name: "openshen-launcher-windows-x64.exe", system: "windows", type: "EXE" },
-            { name: "openshen-launcher-linux-x64.AppImage", system: "linux", type: "AppImage" },
+            { name: "openshen-launcher-windows-x64.exe", saveAs: "ys-compass.exe", system: "windows", type: "EXE" },
+            {
+                name: "openshen-launcher-linux-x64.AppImage",
+                saveAs: "ys-compass.AppImage",
+                system: "linux",
+                type: "AppImage",
+            },
         ],
     },
 };
@@ -106,26 +116,27 @@ export const downloadsOrder: ProjectId[] = ["server", "client", "launcher"];
 export const projectIds: ProjectId[] = ["installer", "server", "client", "launcher"];
 export const systems: SystemId[] = ["windows", "linux", "arm"];
 
-const github = (p: Project) => `https://github.com/${p.releases.owner}/${p.releases.repo}`;
+export function releasesPageUrl(project: Project): string {
+    const s = project.releases;
+    return "github" in s
+        ? `https://github.com/${s.github.owner}/${s.github.repo}/releases`
+        : `https://gitlab.com/${s.gitlab}/-/releases`;
+}
 
 export const links = {
     /** The header's, hero's and footer's "Source code" links point at the server (section 1.2). */
     sourceCode: projects.server.sourceUrl,
-    releaseNotes: `${github(projects.server)}/releases`,
+    releaseNotes: releasesPageUrl(projects.server),
     discord: "https://discord.gg/sJ7VatCYvZ",
     contributing: `${projects.server.sourceUrl}/blob/main/CONTRIBUTING.md`,
     codeOfConduct: `${projects.server.sourceUrl}/blob/main/CODE_OF_CONDUCT.md`,
 } as const;
 
-export function releasesPageUrl(project: Project): string {
-    return `${github(project)}/releases`;
-}
-
 /** The latest stable release's page, or the release list for a project on pre-releases. */
 export function releaseNotesUrl(project: Project): string {
-    return project.status === "released"
-        ? `${github(project)}/releases/latest`
-        : releasesPageUrl(project);
+    if (project.status !== "released") return releasesPageUrl(project);
+    const latest = "github" in project.releases ? "latest" : "permalink/latest";
+    return `${releasesPageUrl(project)}/${latest}`;
 }
 
 /**
@@ -133,9 +144,15 @@ export function releaseNotesUrl(project: Project): string {
  * pre-releases, so a project on pre-releases links to its release list instead (section 7.2).
  */
 export function fallbackDownloadUrl(project: Project, file: ProjectFile): string {
-    return project.status === "released"
-        ? `${github(project)}/releases/latest/download/${encodeURIComponent(file.name)}`
+    // GitLab's latest download address depends on each link's filepath, which we can't know here.
+    return project.status === "released" && "github" in project.releases
+        ? `${releasesPageUrl(project)}/latest/download/${encodeURIComponent(file.name)}`
         : releasesPageUrl(project);
+}
+
+/** Our own address for a renamed file: browsers ignore `download` on cross-origin links. */
+export function renamedDownloadUrl(project: Project, file: ProjectFile): string | null {
+    return file.saveAs ? `/api/download/${project.id}/${encodeURIComponent(file.name)}` : null;
 }
 
 /** The file a system-specific button downloads. A file with no system serves every system. */
@@ -164,7 +181,7 @@ export function projectSystems(project: Project): Array<"windows" | "linux"> {
 
 export interface ReleaseFile {
     name: string;
-    /** Bytes. */
+    /** Bytes, or 0 when the host does not say. */
     size: number;
     /** Lower-case hex SHA-256, or null when the release publishes none. */
     sha256: string | null;
@@ -176,7 +193,7 @@ export interface ProjectRelease {
     tag: string;
     publishedAt: string;
     prerelease: boolean;
-    /** The release's page on GitHub (its notes). */
+    /** The release's page (its notes). */
     url: string;
     /** Files listed in the project config that were found on the release, by file name. */
     files: Record<string, ReleaseFile>;
@@ -196,7 +213,7 @@ export interface RecentRelease {
 }
 
 export interface ReleasesResponse {
-    /** ISO time the data was fetched from GitHub. */
+    /** ISO time the release data was fetched. */
     fetchedAt: string;
     projects: Record<ProjectId, ProjectReleaseResult>;
     /** The most recent releases across all projects, newest first, at most three. */

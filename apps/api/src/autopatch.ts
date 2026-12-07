@@ -1,16 +1,12 @@
 import { Elysia } from "elysia";
-import { projects } from "@openshen/projects";
-import type { GitHubClient } from "./github";
-import { linkUrl, type GitLabClient } from "./gitlab";
-import { hashesFromChecksumAssets, publishedTime, resolveFiles, versionFromTag } from "./releases";
+import { projects, type ReleaseFile, type ReleaseSource } from "@openshen/projects";
+import { listReleases, looksPrerelease, versionFromTag, type Clients } from "./releases";
 
 export type StreamId = "bin" | "client" | "compass" | "resources";
 export const streamIds: StreamId[] = ["bin", "client", "compass", "resources"];
 
-type Source = { github: { owner: string; repo: string } } | { gitlab: string };
-
 interface Stream {
-    source: Source;
+    source: ReleaseSource;
     /** Release asset name by platform or edition. */
     assets: Record<string, string>;
 }
@@ -20,7 +16,7 @@ const ANY = "any";
 
 export const streams: Record<StreamId, Stream> = {
     bin: {
-        source: { github: projects.server.releases },
+        source: projects.server.releases,
         assets: {
             "windows-x86": "open-shen-bin-windows-x86.exe",
             "linux-x86": "open-shen-bin-linux-x86",
@@ -28,14 +24,14 @@ export const streams: Record<StreamId, Stream> = {
         },
     },
     client: {
-        source: { gitlab: "ys4e/open-shen-client" },
+        source: projects.client.releases,
         assets: {
             offline: "open-shen-client-offline.dll",
             patch: "open-shen-client-patch.dll",
         },
     },
     compass: {
-        source: { github: projects.launcher.releases },
+        source: projects.launcher.releases,
         assets: {
             "windows-x86": "ys-compass-windows-x86.exe",
             "linux-x86": "ys-compass-linux-x86",
@@ -47,19 +43,12 @@ export const streams: Record<StreamId, Stream> = {
     },
 };
 
-export interface AutopatchFile {
-    url: string;
-    /** Bytes, or 0 when the host does not say. */
-    size: number;
-    sha256: string | null;
-}
-
 export interface AutopatchRelease {
     version: string;
     prerelease: boolean;
     released: string;
     /** By asset name; only the stream's assets that the release carries. */
-    files: Record<string, AutopatchFile>;
+    files: Record<string, ReleaseFile>;
 }
 
 export interface ManifestEntry {
@@ -81,23 +70,20 @@ function isVersion(v: string): boolean {
     return VERSION.test(v) && v !== "latest";
 }
 
-/** A `-` before any `+` build suffix marks a semver pre-release (`1.0.0-rc.1`). */
-function looksPrerelease(version: string): boolean {
-    return version.split("+")[0]!.includes("-");
-}
-
-export interface Clients {
-    github: GitHubClient;
-    gitlab: GitLabClient;
-}
-
 /** A stream's releases from GitHub or GitLab, newest first. Nothing is kept beyond the caller's cache. */
 export async function loadStream(clients: Clients, stream: Stream): Promise<AutopatchRelease[]> {
-    const names = Object.values(stream.assets);
-    const out =
-        "github" in stream.source
-            ? await loadGitHub(clients.github, stream.source.github, names)
-            : await loadGitLab(clients.gitlab, stream.source.gitlab, names);
+    const list = await listReleases(clients, stream.source, Object.values(stream.assets));
+    const out = await Promise.all(
+        list.map(async (r): Promise<AutopatchRelease> => {
+            const version = versionFromTag(r.tag);
+            return {
+                version,
+                prerelease: r.prerelease || looksPrerelease(version),
+                released: new Date(r.published).toISOString(),
+                files: await r.files(),
+            };
+        }),
+    );
     const seen = new Set<string>();
     return out
         .filter((r) => isVersion(r.version))
@@ -112,64 +98,6 @@ function versionOrder(a: string, b: string): number {
     } catch {
         return 0;
     }
-}
-
-async function loadGitHub(
-    github: GitHubClient,
-    repo: { owner: string; repo: string },
-    names: string[],
-): Promise<AutopatchRelease[]> {
-    const list = (await github.listReleases(repo.owner, repo.repo)).filter((r) => !r.draft);
-    return Promise.all(
-        list.map(async (r) => {
-            const version = versionFromTag(r.tag_name);
-            return {
-                version,
-                prerelease: r.prerelease || looksPrerelease(version),
-                released: new Date(publishedTime(r)).toISOString(),
-                files: await resolveFiles(github, r, names),
-            };
-        }),
-    );
-}
-
-async function loadGitLab(gitlab: GitLabClient, path: string, names: string[]): Promise<AutopatchRelease[]> {
-    const list = (await gitlab.listReleases(path)).filter((r) => !r.upcoming_release);
-    return Promise.all(
-        list.map(async (r) => {
-            const version = versionFromTag(r.tag_name);
-            const links = r.assets.links.filter((l) => names.includes(l.name));
-            const hashes = links.length
-                ? await hashesFromChecksumAssets(
-                      r.assets.links,
-                      (l) => gitlab.downloadText(linkUrl(l)),
-                      links.map((l) => l.name),
-                      `${path} ${r.tag_name}`,
-                  )
-                : new Map<string, string>();
-            const files: Record<string, AutopatchFile> = {};
-            await Promise.all(
-                links.map(async (l) => {
-                    const url = linkUrl(l);
-                    const sha256 = hashes.get(l.name) ?? null;
-                    // Unhashed files never reach a manifest, so skip the size probe.
-                    const size = sha256
-                        ? await gitlab.sizeOf(url).catch((error: unknown) => {
-                              console.warn(`[autopatch] no size for ${url}:`, error);
-                              return null;
-                          })
-                        : null;
-                    files[l.name] = { url, size: size ?? 0, sha256 };
-                }),
-            );
-            return {
-                version,
-                prerelease: looksPrerelease(version),
-                released: new Date(r.released_at ?? r.created_at).toISOString(),
-                files,
-            };
-        }),
-    );
 }
 
 /** Versions that carry `asset` with a published hash and a known size. Null if there are none. */

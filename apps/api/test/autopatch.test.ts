@@ -106,11 +106,13 @@ describe("loadStream from GitLab", () => {
 
         expect(out.map((r) => r.version)).toEqual(["1.0.0"]);
         expect(out[0]?.files["open-shen-client-offline.dll"]).toEqual({
+            name: "open-shen-client-offline.dll",
             url: "https://gl.test/f/v1.0.0/offline.dll",
             size: 2048,
             sha256: H("c"),
         });
         expect(out[0]?.files["open-shen-client-patch.dll"]).toEqual({
+            name: "open-shen-client-patch.dll",
             url: "https://gl.test/d/v1.0.0/patch.dll",
             size: 5,
             sha256: H("d"),
@@ -124,20 +126,20 @@ const sample: AutopatchRelease[] = [
         version: "0.5.0-rc.1",
         prerelease: true,
         released: "2026-12-05T00:00:00.000Z",
-        files: { "open-shen-bin-linux-x86": { url: "https://dl.test/rc", size: 30, sha256: H("e") } },
+        files: { "open-shen-bin-linux-x86": { name: "open-shen-bin-linux-x86", url: "https://dl.test/rc", size: 30, sha256: H("e") } },
     },
     {
         version: "0.4.1",
         prerelease: false,
         released: "2026-12-01T00:00:00.000Z",
         // No hash published: hidden from the manifest, still downloadable.
-        files: { "open-shen-bin-linux-x86": { url: "https://dl.test/041", size: 20, sha256: null } },
+        files: { "open-shen-bin-linux-x86": { name: "open-shen-bin-linux-x86", url: "https://dl.test/041", size: 20, sha256: null } },
     },
     {
         version: "0.4.0",
         prerelease: false,
         released: "2026-11-30T18:00:00.000Z",
-        files: { "open-shen-bin-linux-x86": { url: "https://dl.test/040", size: 10, sha256: H("f") } },
+        files: { "open-shen-bin-linux-x86": { name: "open-shen-bin-linux-x86", url: "https://dl.test/040", size: 10, sha256: H("f") } },
     },
 ];
 

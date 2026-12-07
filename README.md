@@ -42,15 +42,15 @@ speakers before launch.
 ## Before going live: values to confirm
 
 Everything below is a placeholder in
-[`packages/projects/src/index.ts`](packages/projects/src/index.ts) or the copy files, and is
-marked there.
+[`packages/projects/src/index.ts`](packages/projects/src/index.ts) or the copy files.
 
-- The GitHub owner and repository of each project (`releases`), and each project's source URL
-  (`sourceUrl`, `sourceHost`). The defaults assume a `openshen` GitHub organisation and a
-  `openshen` GitLab group.
+- Where each project publishes releases (`releases`: a GitHub repository or a GitLab path), and
+  each project's source URL (`sourceUrl`, `sourceHost`). Org repositories live under the
+  `Open-Shen` GitHub organisation, public mirrors under the `ys4e` GitLab group.
 - Each project's `status`: `released`, `prerelease` or `unreleased`. It is known in advance, like
   the file names, so buttons work before release details load.
-- The release file names (`files`). They must match the assets on the GitHub releases exactly.
+- The release file names (`files`). They must match the release assets exactly. `saveAs` renames
+  a download; the API streams those files itself, since browsers ignore cross-origin renames.
 - The contributing guide, code of conduct and "Other builds" links (`links`).
 
 Release hashes come from GitHub's asset `digest` field. For older assets without one, the API reads
