@@ -24,8 +24,8 @@ section numbers.
 | `apps/web` | The site. Next.js 16 (App Router), built as a static export to `apps/web/out`. No Node server runs in production. |
 | `apps/api` | The release API. Elysia on Bun. Fetches the four projects' releases from GitHub and serves one normalised JSON document at `GET /api/releases`. It also answers the installer's update API: `autopatch.openshen.net` serves the spec's paths at its root, which NGINX rewrites onto `/api/autopatch/`, with manifests built from GitHub and GitLab releases and 302 redirects to the release assets. |
 | `packages/projects` | The single source of truth for the four projects: repositories, file names, release status and community links. Shared by the site and the API. |
-| `nginx` | NGINX configuration: TLS, language negotiation, caching, security headers, the localised 404, the API proxy. |
-| `deploy` | Dockerfiles, the Compose upstream and a systemd unit for running the API without Docker. |
+| `nginx` | NGINX configuration: language negotiation, caching, security headers, the localised 404, the API proxy. |
+| `deploy` | Dockerfiles for the two images. |
 | `resources` | Design assets: vendored fonts, the band scenes, icon licence and the social preview image. |
 
 Pages are static, so they load instantly and can be cached by anyone. Release details (versions,
@@ -118,9 +118,10 @@ node scripts/render-social-image.mjs
 
 ## Deployment
 
-### With Docker Compose
-
-Two images: `openshen/api` (Bun) and `openshen/web` (NGINX with the static site baked in).
+Two images: `openshen/api` (Bun) and `openshen/web` (NGINX with the static site baked in), both
+defined in `compose.yaml`. Production runs on [Coolify](https://coolify.io), whose proxy terminates
+TLS, issues and renews certificates, and redirects HTTP to HTTPS. NGINX listens on plain HTTP
+port 80 inside the stack and publishes no ports of its own.
 
 Try the whole stack locally over plain HTTP, with the GitHub mock, at http://localhost:8080:
 
@@ -128,39 +129,22 @@ Try the whole stack locally over plain HTTP, with the GitHub mock, at http://loc
 docker compose -f compose.yaml -f compose.local.yaml up --build
 ```
 
-In production, copy `.env.example` to `.env` and fill it in. Then issue the first certificate
-before NGINX starts, since its HTTPS server needs one (port 80 must be free):
+### On Coolify
 
-```bash
-docker run --rm -p 80:80 -v /etc/letsencrypt:/etc/letsencrypt certbot/certbot certonly --standalone -d openshen.net -d www.openshen.net -d autopatch.openshen.net
-```
+1. Point DNS for `openshen.net`, `www.openshen.net` and `autopatch.openshen.net` at the Coolify
+   server.
+2. Create a resource from this repository with the **Docker Compose** build pack and
+   `/compose.yaml` as the compose file.
+3. Give the `web` service the domains
+   `https://openshen.net,https://www.openshen.net,https://autopatch.openshen.net`. Leave `api`
+   without a domain; only `web` reaches it.
+4. Set the environment variables from `.env.example` in the resource's Environment Variables.
+   `SITE_URL` is a build argument, so change it before deploying, not after.
+5. Deploy. NGINX sends `www` to the apex and maps `autopatch.` onto the API.
 
-DNS for `autopatch.openshen.net` must point at the host. An existing certificate is expanded with
-`--expand`, for example `certbot certonly --webroot -w /var/www/certbot --cert-name openshen.net --expand -d openshen.net -d www.openshen.net -d autopatch.openshen.net`.
-
-```bash
-docker compose up -d --build
-```
-
-Renew from a daily cron job. Renewal uses webroot mode through the running NGINX:
-
-```bash
-docker compose run --rm certbot renew --webroot -w /var/www/certbot && docker compose exec web nginx -s reload
-```
-
-### Without Docker
-
-1. Build the site with `bun install && bun run build` and copy `apps/web/out/` to
-   `/srv/openshen.net/web/`.
-2. Copy `nginx/nginx.conf` to `/etc/nginx/nginx.conf`, `nginx/conf.d/*` to `/etc/nginx/conf.d/`
-   and `nginx/snippets/*` to `/etc/nginx/snippets/`. On distributions whose NGINX runs as
-   `www-data`, change the `user` line. If the host has IPv6, add the `[::]` listens noted at the
-   top of `conf.d/openshen.net.conf`. Create `/var/www/certbot` and issue a certificate with
-   `certbot certonly --webroot -w /var/www/certbot -d openshen.net -d www.openshen.net -d autopatch.openshen.net`.
-3. Put the repository at `/srv/openshen.net/app`, run `bun install --production` there, and
-   install `deploy/openshen-api.service` as a systemd unit. The API listens on 127.0.0.1:3001,
-   which is what `nginx/conf.d/01-upstream.conf` expects.
-4. `nginx -t && systemctl reload nginx`.
+The site sits behind Cloudflare. Use SSL/TLS mode **Full (strict)**, since Coolify's certificates
+are real. NGINX logs the visitor's address from `CF-Connecting-IP`, so only let Cloudflare's
+addresses reach ports 80 and 443 on the server; anyone else could set that header themselves.
 
 ### Configuration
 

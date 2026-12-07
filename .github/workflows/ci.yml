@@ -36,5 +36,4 @@ jobs:
                 run: |
                     docker network create ci
                     docker run -d --name api --network ci openshen/api:ci
-                    docker run --rm --network ci openshen/web:ci sh -c \
-                        "cp /etc/nginx/local/openshen.local.conf /etc/nginx/conf.d/openshen.net.conf && nginx -t"
+                    docker run --rm --network ci openshen/web:ci nginx -t

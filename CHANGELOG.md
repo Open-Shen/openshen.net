@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Serving (`nginx`, `deploy`)
+
+- Deploys on Coolify: its proxy handles TLS and certificates, so certbot, the TLS snippet and
+  the published ports are gone. NGINX serves plain HTTP on port 80 and takes the visitor's
+  address from Cloudflare's `CF-Connecting-IP`.
+- One NGINX site configuration for production and local runs.
+- Removed the bare-metal setup: the systemd unit and the localhost upstream.
+
 ## 0.1.0 (2026-12-06)
 
 First production version of openshen.net, built from `docs/design-plan.md`.

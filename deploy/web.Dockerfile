@@ -20,12 +20,9 @@ RUN cd apps/web && bun run build
 
 FROM nginx:1.29-alpine
 RUN rm -f /etc/nginx/conf.d/default.conf \
- && mkdir -p /var/www/certbot /var/cache/nginx/openshen_api
+ && mkdir -p /var/cache/nginx/openshen_api
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY nginx/conf.d/ /etc/nginx/conf.d/
 COPY nginx/snippets/ /etc/nginx/snippets/
-COPY nginx/local/ /etc/nginx/local/
-# In Compose the API is the `api` service, not localhost.
-COPY deploy/nginx-upstream.conf /etc/nginx/conf.d/01-upstream.conf
 COPY --from=build /app/apps/web/out /srv/openshen.net/web
-EXPOSE 80 443
+EXPOSE 80

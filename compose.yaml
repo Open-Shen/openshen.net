@@ -1,9 +1,6 @@
-# openshen.net in production: NGINX (static site + TLS) in front of the release API.
-#
-#   docker compose up -d --build
-#
-# Certificates are read from /etc/letsencrypt on the host; see README.md for the first issue and
-# renewal. For a local run over plain HTTP use compose.local.yaml as well.
+# openshen.net in production on Coolify: NGINX (static site) in front of the release API.
+# Coolify's proxy handles TLS; give the `web` service its domains in Coolify (see README.md).
+# For a local run over plain HTTP use compose.local.yaml as well.
 name: openshen
 
 services:
@@ -34,23 +31,7 @@ services:
         depends_on:
             api:
                 condition: service_healthy
-        ports:
-            - "80:80"
-            - "443:443"
-        volumes:
-            - /etc/letsencrypt:/etc/letsencrypt:ro
-            - certbot-webroot:/var/www/certbot:ro
+        expose:
+            - "80"
         security_opt:
             - no-new-privileges:true
-
-    # Certificate issue and renewal (webroot mode). Not started by `up`; run it on demand:
-    #   docker compose run --rm certbot renew && docker compose exec web nginx -s reload
-    certbot:
-        image: certbot/certbot:latest
-        profiles: ["certbot"]
-        volumes:
-            - /etc/letsencrypt:/etc/letsencrypt
-            - certbot-webroot:/var/www/certbot
-
-volumes:
-    certbot-webroot:

@@ -1,5 +1,5 @@
-# Local run over plain HTTP on http://localhost:8080 with a mock GitHub, so no certificates,
-# network access or tokens are needed:
+# Local run over plain HTTP on http://localhost:8080 with a mock GitHub, so no network access or
+# tokens are needed:
 #
 #   docker compose -f compose.yaml -f compose.local.yaml up --build
 #
@@ -29,9 +29,5 @@ services:
         build:
             args:
                 SITE_URL: http://localhost:8080
-        ports: !override
-            - "8080:8080"
-        volumes: !override []
-        command: >
-            sh -c "cp /etc/nginx/local/openshen.local.conf /etc/nginx/conf.d/openshen.net.conf
-            && exec nginx -g 'daemon off;'"
+        ports:
+            - "8080:80"
