@@ -1,12 +1,14 @@
 import { Elysia } from "elysia";
 import type { ReleasesResponse } from "@openshen/projects";
+import { autopatchRoutes, type AutopatchRelease, type StreamId } from "./autopatch";
 
 export interface AppOptions {
     getReleases: () => Promise<ReleasesResponse>;
+    getStream: (id: StreamId) => Promise<AutopatchRelease[]>;
     version: string;
 }
 
-export function createApp({ getReleases, version }: AppOptions) {
+export function createApp({ getReleases, getStream, version }: AppOptions) {
     return new Elysia({ prefix: "/api" })
         .onAfterHandle(({ set }) => {
             set.headers["x-content-type-options"] = "nosniff";
@@ -30,6 +32,7 @@ export function createApp({ getReleases, version }: AppOptions) {
                 return { error: "Release details are unavailable." };
             }
         })
+        .use(autopatchRoutes(getStream))
         .onError(({ code, set }) => {
             if (code === "NOT_FOUND") {
                 set.status = 404;

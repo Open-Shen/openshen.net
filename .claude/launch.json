@@ -17,7 +17,7 @@
             "name": "api",
             "runtimeExecutable": "bun",
             "runtimeArgs": ["--watch", "apps/api/src/index.ts"],
-            "env": { "GITHUB_API_URL": "http://127.0.0.1:4010", "GITHUB_TOKEN": "" },
+            "env": { "GITHUB_API_URL": "http://127.0.0.1:4010", "GITLAB_API_URL": "http://127.0.0.1:4010", "GITHUB_TOKEN": "" },
             "port": 3001
         },
         {

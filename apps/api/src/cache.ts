@@ -7,6 +7,8 @@ export interface CachedLoader<T> {
 export interface CacheOptions<T> {
     /** How long a value stays fresh. */
     ttlMs: number | ((value: T) => number);
+    /** Serve a stale value at once and reload in the background. */
+    staleWhileRevalidate?: boolean;
     now?: () => number;
 }
 
@@ -45,6 +47,11 @@ export function cachedLoader<T>(load: () => Promise<T>, options: CacheOptions<T>
     return {
         get() {
             if (current && now() - current.loadedAt < current.ttl) return Promise.resolve(current.value);
+            if (current && options.staleWhileRevalidate) {
+                // reload() already logs a failure.
+                reload().catch(() => {});
+                return Promise.resolve(current.value);
+            }
             return reload();
         },
         peek() {

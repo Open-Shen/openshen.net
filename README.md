@@ -15,13 +15,14 @@ section numbers.
                  │ /_next/static/   → hashed build files, cached for a year  │
                  │ /resources/      → fonts, scenes, licences                │
                  │ /api/            → release API (60 s micro-cache) ────────┼──▶ Elysia on Bun ──▶ GitHub REST API
+ installer ────▶ │ autopatch.…/     → /api/autopatch/ (installer updates)    │
                  └───────────────────────────────────────────────────────────┘     (10 min cache)
 ```
 
 | Path | What it is |
 | --- | --- |
 | `apps/web` | The site. Next.js 16 (App Router), built as a static export to `apps/web/out`. No Node server runs in production. |
-| `apps/api` | The release API. Elysia on Bun. Fetches the four projects' releases from GitHub and serves one normalised JSON document at `GET /api/releases`. |
+| `apps/api` | The release API. Elysia on Bun. Fetches the four projects' releases from GitHub and serves one normalised JSON document at `GET /api/releases`. It also answers the installer's update API: `autopatch.openshen.net` serves the spec's paths at its root, which NGINX rewrites onto `/api/autopatch/`, with manifests built from GitHub and GitLab releases and 302 redirects to the release assets. |
 | `packages/projects` | The single source of truth for the four projects: repositories, file names, release status and community links. Shared by the site and the API. |
 | `nginx` | NGINX configuration: TLS, language negotiation, caching, security headers, the localised 404, the API proxy. |
 | `deploy` | Dockerfiles, the Compose upstream and a systemd unit for running the API without Docker. |
@@ -71,7 +72,7 @@ bun run --cwd apps/api mock:github
 ```
 
 ```bash
-GITHUB_API_URL=http://127.0.0.1:4010 bun run dev:api
+GITHUB_API_URL=http://127.0.0.1:4010 GITLAB_API_URL=http://127.0.0.1:4010 bun run dev:api
 ```
 
 ```bash
@@ -131,8 +132,11 @@ In production, copy `.env.example` to `.env` and fill it in. Then issue the firs
 before NGINX starts, since its HTTPS server needs one (port 80 must be free):
 
 ```bash
-docker run --rm -p 80:80 -v /etc/letsencrypt:/etc/letsencrypt certbot/certbot certonly --standalone -d openshen.net -d www.openshen.net
+docker run --rm -p 80:80 -v /etc/letsencrypt:/etc/letsencrypt certbot/certbot certonly --standalone -d openshen.net -d www.openshen.net -d autopatch.openshen.net
 ```
+
+DNS for `autopatch.openshen.net` must point at the host. An existing certificate is expanded with
+`--expand`, for example `certbot certonly --webroot -w /var/www/certbot --cert-name openshen.net --expand -d openshen.net -d www.openshen.net -d autopatch.openshen.net`.
 
 ```bash
 docker compose up -d --build
@@ -152,7 +156,7 @@ docker compose run --rm certbot renew --webroot -w /var/www/certbot && docker co
    and `nginx/snippets/*` to `/etc/nginx/snippets/`. On distributions whose NGINX runs as
    `www-data`, change the `user` line. If the host has IPv6, add the `[::]` listens noted at the
    top of `conf.d/openshen.net.conf`. Create `/var/www/certbot` and issue a certificate with
-   `certbot certonly --webroot -w /var/www/certbot -d openshen.net -d www.openshen.net`.
+   `certbot certonly --webroot -w /var/www/certbot -d openshen.net -d www.openshen.net -d autopatch.openshen.net`.
 3. Put the repository at `/srv/openshen.net/app`, run `bun install --production` there, and
    install `deploy/openshen-api.service` as a systemd unit. The API listens on 127.0.0.1:3001,
    which is what `nginx/conf.d/01-upstream.conf` expects.
@@ -165,11 +169,12 @@ The release API reads these environment variables:
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `HOST`, `PORT` | `127.0.0.1`, `3001` | Where the API listens. |
-| `GITHUB_TOKEN` | none | Optional read-only token. Without it GitHub allows 60 requests an hour; the API needs about 4 every 10 minutes, and conditional requests that answer 304 are free. |
+| `GITHUB_TOKEN` | none | Optional read-only token. Without it GitHub allows 60 requests an hour; the API needs about 6 every `RELEASES_TTL_SECONDS` (4 repositories for the site, plus the server and launcher again for autopatch's bin and compass streams), and conditional requests that answer 304 are free. |
 | `GITHUB_API_URL` | `https://api.github.com` | Point at the mock for local work. |
+| `GITLAB_API_URL` | `https://gitlab.com` | Where autopatch's client and resources streams are read. Point at the mock for local work. |
 | `RELEASES_TTL_SECONDS` | `600` | How long a good result is served before asking GitHub again. |
 | `RELEASES_PARTIAL_TTL_SECONDS` | `60` | The same, when one project failed to load. |
-| `GITHUB_TIMEOUT_MS` | `8000` | Timeout of each GitHub request. |
+| `GITHUB_TIMEOUT_MS` | `8000` | Timeout of each GitHub request. Also applies to GitLab. |
 
 If GitHub fails, the API keeps serving the last good result. It answers 502 only if it has never
 loaded one; the site then shows "Could not load release details." and the buttons keep working.

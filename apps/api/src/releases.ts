@@ -12,7 +12,7 @@ import {
 import type { GitHubAsset, GitHubClient, GitHubRelease } from "./github";
 
 const HEX64 = /^[0-9a-f]{64}$/;
-const CHECKSUM_FILE = /^(?:sha256sums|sha256sum|checksums|checksums[-_.]sha256)(?:\.txt)?$/i;
+export const CHECKSUM_FILE = /^(?:sha256sums|sha256sum|checksums|checksums[-_.]sha256)(?:\.txt)?$/i;
 
 /** "v1.2.3" → "1.2.3". Other tags are shown as they are. */
 export function versionFromTag(tag: string): string {
@@ -46,7 +46,7 @@ function digestHex(asset: GitHubAsset): string | null {
     return HEX64.test(hex) ? hex : null;
 }
 
-function publishedTime(release: GitHubRelease): number {
+export function publishedTime(release: GitHubRelease): number {
     return Date.parse(release.published_at ?? release.created_at);
 }
 
@@ -59,27 +59,29 @@ export function pickRelease(project: Project, list: GitHubRelease[]): GitHubRele
     return published[0];
 }
 
-async function hashesFromChecksumAssets(
-    github: GitHubClient,
-    release: GitHubRelease,
+/** Hashes for `wanted` from a release's checksum file, or a `<file>.sha256` beside each file. */
+export async function hashesFromChecksumAssets<A extends { name: string }>(
+    assets: A[],
+    download: (asset: A) => Promise<string>,
     wanted: string[],
+    where: string,
 ): Promise<Map<string, string>> {
     const found = new Map<string, string>();
-    const sums = release.assets.find((a) => CHECKSUM_FILE.test(a.name));
+    const sums = assets.find((a) => CHECKSUM_FILE.test(a.name));
     if (sums) {
         try {
-            for (const [name, hash] of parseChecksums(await github.downloadText(sums))) found.set(name, hash);
+            for (const [name, hash] of parseChecksums(await download(sums))) found.set(name, hash);
         } catch (error) {
-            console.warn(`[releases] could not read ${sums.name} of ${release.html_url}:`, error);
+            console.warn(`[releases] could not read ${sums.name} of ${where}:`, error);
         }
     }
     // One "<file>.sha256" per file, as some build tools publish.
     for (const name of wanted) {
         if (found.has(name)) continue;
-        const single = release.assets.find((a) => a.name === `${name}.sha256`);
+        const single = assets.find((a) => a.name === `${name}.sha256`);
         if (!single) continue;
         try {
-            const hex = (await github.downloadText(single)).trim().split(/\s+/)[0]?.toLowerCase();
+            const hex = (await download(single)).trim().split(/\s+/)[0]?.toLowerCase();
             if (hex && HEX64.test(hex)) found.set(name, hex);
         } catch (error) {
             console.warn(`[releases] could not read ${single.name}:`, error);
@@ -88,35 +90,49 @@ async function hashesFromChecksumAssets(
     return found;
 }
 
-export async function toProjectRelease(
+/** The named files of a GitHub release that were uploaded, with their hashes where published. */
+export async function resolveFiles(
     github: GitHubClient,
-    project: Project,
     release: GitHubRelease,
-): Promise<ProjectRelease> {
+    names: string[],
+): Promise<Record<string, ReleaseFile>> {
     const files: Record<string, ReleaseFile> = {};
     const missingHash: string[] = [];
-    for (const file of project.files) {
-        const asset = release.assets.find((a) => a.name === file.name && (a.state ?? "uploaded") === "uploaded");
+    for (const name of names) {
+        const asset = release.assets.find((a) => a.name === name && (a.state ?? "uploaded") === "uploaded");
         if (!asset) continue;
         const sha256 = digestHex(asset);
-        if (!sha256) missingHash.push(file.name);
-        files[file.name] = { name: file.name, size: asset.size, sha256, url: asset.browser_download_url };
+        if (!sha256) missingHash.push(name);
+        files[name] = { name, size: asset.size, sha256, url: asset.browser_download_url };
     }
     if (missingHash.length > 0) {
-        const hashes = await hashesFromChecksumAssets(github, release, missingHash);
+        const hashes = await hashesFromChecksumAssets(
+            release.assets,
+            (a) => github.downloadText(a),
+            missingHash,
+            release.html_url,
+        );
         for (const name of missingHash) {
             const entry = files[name];
             const hash = hashes.get(name);
             if (entry && hash) entry.sha256 = hash;
         }
     }
+    return files;
+}
+
+export async function toProjectRelease(
+    github: GitHubClient,
+    project: Project,
+    release: GitHubRelease,
+): Promise<ProjectRelease> {
     return {
         version: versionFromTag(release.tag_name),
         tag: release.tag_name,
         publishedAt: new Date(publishedTime(release)).toISOString(),
         prerelease: release.prerelease,
         url: release.html_url,
-        files,
+        files: await resolveFiles(github, release, project.files.map((f) => f.name)),
     };
 }
 
