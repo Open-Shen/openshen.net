@@ -7,7 +7,7 @@ set -u
 export GITHUB_TOKEN GITLAB_TOKEN GIT_TERMINAL_PROMPT=0
 
 # Space-separated `<github owner/repo>=<gitlab group/project>` pairs.
-MIRRORS=${MIRRORS:-"Open-Shen/client=ys4e/open-shen-client Open-Shen/protocol=ys4e/open-shen-protocol Open-Shen/resources=ys4e/open-shen-resources"}
+MIRRORS=${MIRRORS:-"Open-Shen/client=ys4e/open-shen-client Open-Shen/protocol=ys4e/open-shen-protocol Open-Shen/resources=ys4e/open-shen-resources Open-Shen/tools=ys4e/open-shen-tools"}
 # ys4e/open-shen is public and Open Shen's history tracks resources/keys: check first.
 if [ "${MIRROR_OPEN_SHEN:-false}" = true ]; then
     MIRRORS="$MIRRORS Magix-Archive/Open-Shen=ys4e/open-shen"
