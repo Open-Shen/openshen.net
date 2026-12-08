@@ -114,7 +114,9 @@ export const bundleOrder: ProjectId[] = ["launcher", "client", "server"];
 /** Order of the project rows on the downloads page (section 7.2). */
 export const downloadsOrder: ProjectId[] = ["server", "client", "launcher"];
 export const projectIds: ProjectId[] = ["installer", "server", "client", "launcher"];
-export const systems: SystemId[] = ["windows", "linux", "arm"];
+/** The system switch's choices. ARM builds only show in "All files". */
+export const systems = ["windows", "linux"] as const;
+export type SwitchSystem = (typeof systems)[number];
 
 export function releasesPageUrl(project: Project): string {
     const s = project.releases;

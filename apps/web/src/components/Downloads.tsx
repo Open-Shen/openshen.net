@@ -9,7 +9,7 @@ import {
     systems,
     type Project,
     type ProjectFile,
-    type SystemId,
+    type SwitchSystem,
 } from "@openshen/projects";
 import { fmt, formatDate, formatSize, rich } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages/en";
@@ -20,16 +20,12 @@ import { Icon } from "./Icon";
 import { useSite } from "./SiteContext";
 import { Placeholder, PrereleaseBadge, RecommendedBadge, SourceLink } from "./ui";
 
-function downloadLabel(m: Messages, system: SystemId): string {
-    if (system === "linux") return m.downloads.downloadForLinux;
-    if (system === "arm") return m.downloads.downloadForArm;
-    return m.downloads.downloadForWindows;
+function downloadLabel(m: Messages, system: SwitchSystem): string {
+    return system === "linux" ? m.downloads.downloadForLinux : m.downloads.downloadForWindows;
 }
 
-function systemLabel(m: Messages, system: SystemId): string {
-    if (system === "linux") return m.downloads.systemLinux;
-    if (system === "arm") return m.downloads.systemArm;
-    return m.downloads.systemWindows;
+function systemLabel(m: Messages, system: SwitchSystem): string {
+    return system === "linux" ? m.downloads.systemLinux : m.downloads.systemWindows;
 }
 
 function systemRow(m: Messages, file: ProjectFile): string {

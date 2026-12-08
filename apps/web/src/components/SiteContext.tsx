@@ -1,6 +1,6 @@
 "use client";
 
-import type { SystemId } from "@openshen/projects";
+import type { SwitchSystem } from "@openshen/projects";
 import {
     createContext,
     use,
@@ -23,8 +23,8 @@ interface Site {
     locale: Locale;
     m: Messages;
     /** The system switch's choice. Windows until script runs (section 6.16, "Scripts off"). */
-    system: SystemId;
-    setSystem: (system: SystemId) => void;
+    system: SwitchSystem;
+    setSystem: (system: SwitchSystem) => void;
     /** True once script has run on the page. */
     scripted: boolean;
     releases: ReleasesState;
@@ -78,9 +78,9 @@ export function SiteProvider({
         () => detectSystem(navigator.userAgent),
         () => "windows" as const,
     );
-    const [choice, setChoice] = useState<SystemId | null>(null);
+    const [choice, setChoice] = useState<SwitchSystem | null>(null);
     const system = choice ?? detected;
-    const setSystem = useCallback((next: SystemId) => setChoice(next), []);
+    const setSystem = useCallback((next: SwitchSystem) => setChoice(next), []);
     const [releases, setReleases] = useState<ReleasesState>({ state: "loading" });
     const [status, setStatus] = useState("");
     const timer = useRef<ReturnType<typeof setTimeout>>(undefined);

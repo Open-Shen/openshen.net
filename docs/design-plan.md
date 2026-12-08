@@ -486,7 +486,7 @@ style, so no second pack is needed.
 | Source on GitHub | `github-logo` |
 | Source on GitLab | `gitlab-logo-simple` |
 | Discord | `discord-logo` |
-| Windows, Linux, Linux on ARM | `windows-logo`, `linux-logo`, `linux-logo` |
+| Windows, Linux | `windows-logo`, `linux-logo` |
 | All-in-one installer | `package` |
 | Server | `hard-drives` |
 | Client | `puzzle-piece` |
@@ -835,11 +835,11 @@ The installer on the downloads page.
 
 ### 6.16 System switch
 
-"Show downloads for", at the top of the downloads page: one choice of Windows, Linux or Linux on
-ARM that sets every system-specific label and link on the page.
+"Show downloads for", at the top of the downloads page: one choice of Windows or Linux that sets
+every system-specific label and link on the page. ARM builds are listed only in "All files".
 
-- Anatomy: a `fieldset` with the legend "Show downloads for" and three radio options: Windows
-  (`windows-logo`), Linux (`linux-logo`), Linux on ARM (`linux-logo`). The legend sits at the
+- Anatomy: a `fieldset` with the legend "Show downloads for" and two radio options: Windows
+  (`windows-logo`) and Linux (`linux-logo`). The legend sits at the
   inline-start of the options, 1rem from them, Inter 500 1rem. The fieldset has no border,
   margin or padding.
 - Options are joined into one segmented control: each is at least 2.75rem tall, 1rem inline
@@ -847,14 +847,14 @@ ARM that sets every system-specific label and link on the page.
   that overlaps its neighbour's by 1px. The outer corners take the control radius.
 - The real radio input covers its option (`position: absolute; inset: 0; opacity: 0`), so the
   whole option is the target.
-- Below 40rem the options become one full-width row of three equal columns under the legend:
+- Below 40rem the options become one full-width row of two equal columns under the legend:
   centred labels, 0.5rem inline padding, no icons. Each stays 2.75rem tall.
-- Starting choice: from the user agent. Linux (not Android) with `aarch64` or `arm` picks Linux
-  on ARM; other Linux picks Linux; everything else (Windows, Windows on ARM, macOS, phones,
+- Starting choice: from the user agent. Linux (not Android, on any architecture) picks Linux;
+  everything else (Windows, Windows on ARM, macOS, phones,
   unknown) picks Windows. Detection is a guess, so the switch is always shown and the reader's
   choice wins. The choice is not remembered.
 - What it changes: the labels and links of the featured button and of every system-specific
-  project button ("Download for Windows", "Download for Linux", "Download for Linux on ARM"), and
+  project button ("Download for Windows", "Download for Linux"), and
   the featured file chip and its checksum. "All files" tables always list every file. The
   client's button never changes.
 
@@ -941,7 +941,7 @@ line is Inter 500, hidden while empty.
   - Windows (PowerShell): `(Get-FileHash "<file>" -Algorithm SHA256).Hash -eq "<hash>"`
   - Linux: `echo "<hash>  <file>" | sha256sum --check`
 - A file with no system (the client) takes its command from the system switch: PowerShell for
-  Windows, `sha256sum` for Linux and Linux on ARM.
+  Windows, `sha256sum` for Linux.
 
 | Input | Result |
 | --- | --- |
@@ -1180,7 +1180,7 @@ wide
 │  Downloads                                               ◯   ▲▲            │ page title band
 │  Most people only need the installer.                 ▲▲███▲▲███▲          │ hero scene
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Show downloads for  [● Windows | ○ Linux | ○ Linux on ARM]                │ system switch
+│  Show downloads for  [● Windows | ○ Linux]                                 │ system switch
 │                                                                            │
 │   All-in-one installer  [Recommended]                                      │
 │   Installs the server, client and launcher on your computer in one step.   │ featured
@@ -1273,7 +1273,7 @@ States the design must cover:
 | State | What the reader sees |
 | --- | --- |
 | System detected | The switch starts on the detected system (section 6.16) and every system-specific button reads and links to match. |
-| Reader picks another system | Buttons relabel ("Download for Windows", "Download for Linux", "Download for Linux on ARM") and link to that system's file. The featured file chip and checksum change to that file. Nothing else moves. |
+| Reader picks another system | Buttons relabel ("Download for Windows", "Download for Linux") and link to that system's file. The featured file chip and checksum change to that file. Nothing else moves. |
 | Scripts off | The system switch is hidden and every button reads "Download for Windows". The "All files" tables list the rest. |
 | Project has one file for every system (the client) | Button reads "Download", with no system name, whatever the switch says. |
 | Release details still loading | File names, systems, links, and whether a project is unreleased or its latest release is a pre-release are known in advance; versions, dates, sizes and hashes are not. Each unknown chip is a placeholder bar: `--border` fill, control radius, 1em tall, 6rem wide, no animation. Size cells hold the same bar; checksum controls are not shown. Buttons already work: they point at `https://github.com/<owner>/<repo>/releases/latest/download/<file>`. Nothing shifts when the details arrive. |

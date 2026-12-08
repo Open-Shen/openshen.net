@@ -5,8 +5,8 @@ describe("detectSystem", () => {
     test.each([
         ["Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140", "windows"],
         ["Mozilla/5.0 (X11; Linux x86_64) Firefox/140", "linux"],
-        ["Mozilla/5.0 (X11; Linux aarch64) Chrome/140", "arm"],
-        ["Mozilla/5.0 (X11; Linux armv7l) Chrome/140", "arm"],
+        ["Mozilla/5.0 (X11; Linux aarch64) Chrome/140", "linux"],
+        ["Mozilla/5.0 (X11; Linux armv7l) Chrome/140", "linux"],
         ["Mozilla/5.0 (Linux; Android 15; Pixel) Chrome/140", "windows"],
         ["Mozilla/5.0 (Macintosh; Intel Mac OS X 15_0) Safari/605", "windows"],
     ])("%s → %s", (ua, expected) => {
