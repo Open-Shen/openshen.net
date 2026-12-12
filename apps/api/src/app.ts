@@ -11,11 +11,20 @@ export interface AppOptions {
     /** Fetches a release file for the renaming proxy. */
     download?: (url: string) => Promise<Response>;
     version: string;
+    /** The demo server's server.json body, for the client patch and YS Compass. */
+    getServerJson?: () => Promise<string>;
     /** The account pages' backend. Left out, the release API runs alone. */
     account?: AccountRouteOptions & { fetch?: Fetch };
 }
 
-export function createApp({ getReleases, getStream, download = (url) => fetch(url), version, account }: AppOptions) {
+export function createApp({
+    getReleases,
+    getStream,
+    download = (url) => fetch(url),
+    version,
+    getServerJson,
+    account,
+}: AppOptions) {
     const app = new Elysia({ prefix: "/api" })
         .onAfterHandle(({ set }) => {
             set.headers["x-content-type-options"] = "nosniff";
@@ -74,6 +83,22 @@ export function createApp({ getReleases, getStream, download = (url) => fetch(ur
             const length = upstream.headers.get("content-length");
             if (length && !upstream.headers.has("content-encoding")) headers["content-length"] = length;
             return new Response(upstream.body, { headers });
+        })
+        .get("/server-json", async ({ set }) => {
+            set.headers["cache-control"] = "no-store";
+            if (!getServerJson) {
+                set.status = 404;
+                return { error: "Not found." };
+            }
+            try {
+                return new Response(await getServerJson(), {
+                    headers: { "content-type": "application/json", "cache-control": "no-store" },
+                });
+            } catch (error) {
+                console.error("[server.json] no data to serve:", error);
+                set.status = 502;
+                return { error: "server.json is unavailable." };
+            }
         })
         .use(autopatchRoutes(getStream));
     if (account) app.use(accountRoutes(account)).use(discordRoutes(account));

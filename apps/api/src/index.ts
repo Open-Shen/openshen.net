@@ -8,6 +8,7 @@ import { createGitLabClient } from "./gitlab";
 import { createMailer } from "./mail";
 import { loadReleases } from "./releases";
 import { createSdk } from "./sdk";
+import { serverJsonLoader } from "./server-json";
 
 const config = loadConfig();
 const github = createGitHubClient({
@@ -29,6 +30,8 @@ const releases = cachedLoader(() => loadReleases({ github, gitlab }), {
     ttlMs: (value) => (value.partial ? config.partialTtlMs : config.ttlMs),
 });
 
+const serverJson = serverJsonLoader(config.serverJsonUrl, config.timeoutMs);
+
 const app = createApp({
     getReleases: () => releases.get(),
     getStream: (id) => autopatch[id].get(),
@@ -43,6 +46,7 @@ const app = createApp({
         }
     },
     version: pkg.version,
+    getServerJson: () => serverJson.get(),
     account: {
         settings: config.account,
         sdk: createSdk(config.account),

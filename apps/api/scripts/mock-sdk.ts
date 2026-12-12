@@ -71,6 +71,10 @@ const badPassword = (p: string) => p.length < 8 || p.length > 128;
 
 async function handle(req: Request): Promise<Response> {
     const url = new URL(req.url);
+    if (url.pathname === "/server.json") {
+        const origin = `http://${host}:${port}`;
+        return Response.json({ sdkServer: origin, dispatchServer: origin, dispatchKey: "mock" });
+    }
     const path = url.pathname.replace(/^\/api\/v1/, "");
     const body = (req.method === "POST" ? await req.json().catch(() => ({})) : {}) as Record<string, any>;
     const bearer = req.headers.get("authorization")?.replace(/^Bearer /, "");

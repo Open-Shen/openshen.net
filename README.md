@@ -79,10 +79,9 @@ social buttons will open. The pages are static; the API service answers `/api/ac
   Cloudflare, every player shares this API's budget.
 
 `GET /` and `GET /server.json` with the User-Agent `open-shen-client` (the client patch) or
-`ys-compass/…` (YS Compass) answer `deploy/server.json` with status 200, which points clients at
-the demo server. Its keys are the community set from Open Shen's `resources/keys/`; regenerate it
-from the demo server's own `/server.json` if that runs a private set. Everyone else gets the
-website.
+`ys-compass/…` (YS Compass) answer the demo server's own server.json (`SERVER_JSON_URL`) with
+status 200. The API fetches it live and keeps it 30 seconds, since its keys can rotate. Everyone
+else gets the website.
 
 ## Development
 

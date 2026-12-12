@@ -23,6 +23,7 @@ services:
             TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
             RESEND_API_KEY: ${RESEND_API_KEY:-}
             MAIL_FROM: ${MAIL_FROM:-}
+            SERVER_JSON_URL: ${SERVER_JSON_URL:-https://sdk.openshen.net/server.json}
         read_only: true
         tmpfs:
             - /tmp

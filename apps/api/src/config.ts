@@ -12,6 +12,8 @@ export interface Config {
     /** Timeout for each request to GitHub. */
     timeoutMs: number;
     account: AccountSettings;
+    /** What game clients get at `/` and `/server.json`, proxied live. */
+    serverJsonUrl: string;
 }
 
 export interface AccountSettings {
@@ -49,6 +51,7 @@ export function loadConfig(): Config {
         partialTtlMs: int("RELEASES_PARTIAL_TTL_SECONDS", 60) * 1000,
         timeoutMs: int("GITHUB_TIMEOUT_MS", 8000),
         account: loadAccountSettings(),
+        serverJsonUrl: process.env.SERVER_JSON_URL || "https://sdk.openshen.net/server.json",
     };
 }
 
