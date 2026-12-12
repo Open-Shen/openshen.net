@@ -170,16 +170,17 @@ docker compose -f compose.yaml -f compose.local.yaml up --build
 
 ### On Coolify
 
-1. Point DNS for `openshen.net`, `www.openshen.net` and `autopatch.openshen.net` at the Coolify
-   server.
+1. Point DNS for `openshen.net`, `www.openshen.net`, `autopatch.openshen.net` and
+   `one.openshen.net` at the Coolify server.
 2. Create a resource from this repository with the **Docker Compose** build pack and
    `/compose.yaml` as the compose file.
 3. Give the `web` service the domains
-   `https://openshen.net,https://www.openshen.net,https://autopatch.openshen.net`. Leave `api`
+   `https://openshen.net,https://www.openshen.net,https://autopatch.openshen.net,https://one.openshen.net`. Leave `api`
    without a domain; only `web` reaches it.
 4. Set the environment variables from `.env.example` in the resource's Environment Variables.
    `SITE_URL` is a build argument, so change it before deploying, not after.
-5. Deploy. NGINX sends `www` to the apex and maps `autopatch.` onto the API.
+5. Deploy. NGINX sends `www` to the apex, maps `autopatch.` onto the API, and sends `one.` to the
+   installer for the visitor's system (Windows, or Linux x86-64), else to the downloads page.
 
 The site sits behind Cloudflare. Use SSL/TLS mode **Full (strict)**, since Coolify's certificates
 are real. NGINX logs the visitor's address from `CF-Connecting-IP`, so only let Cloudflare's
