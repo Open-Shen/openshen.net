@@ -96,15 +96,11 @@ export const projects: Record<ProjectId, Project> = {
         sourceHost: "github",
         sourceUrl: `https://github.com/${GITHUB_ORG}/ys-compass`,
         releases: { github: { owner: GITHUB_ORG, repo: "ys-compass" } },
-        status: "unreleased",
+        status: "released",
         files: [
-            { name: "openshen-launcher-windows-x64.exe", saveAs: "ys-compass.exe", system: "windows", type: "EXE" },
-            {
-                name: "openshen-launcher-linux-x64.AppImage",
-                saveAs: "ys-compass.AppImage",
-                system: "linux",
-                type: "AppImage",
-            },
+            { name: "ys-compass-windows-x86.exe", saveAs: "ys-compass.exe", system: "windows", type: "EXE" },
+            { name: "ys-compass-linux-x86.AppImage", saveAs: "ys-compass.AppImage", system: "linux", type: "AppImage" },
+            { name: "ys-compass-linux-x86", saveAs: "ys-compass", system: "linux", type: "Binary" },
         ],
     },
 };

@@ -135,7 +135,8 @@ describe("loadReleases", () => {
 
     test("normalises releases, hashes and per-project failures", async () => {
         const { fn } = setup();
-        const data = await loadReleases(clientsFor(fn), projects, () => new Date("2026-12-06T00:00:00Z"));
+        const list = { ...projects, launcher: { ...projects.launcher, status: "prerelease" as const } };
+        const data = await loadReleases(clientsFor(fn), list, () => new Date("2026-12-06T00:00:00Z"));
 
         expect(data.fetchedAt).toBe("2026-12-06T00:00:00.000Z");
         expect(data.partial).toBe(true);
