@@ -216,6 +216,12 @@ const zhHant: Messages = {
         verified: "已驗證",
         unverified: "未驗證",
         signOut: "登出",
+        usernameHeading: "使用者名稱",
+        usernameChooseHeading: "選擇你的使用者名稱",
+        usernameChooseText:
+            "透過 Discord 登入時，你的帳號被命名為 {username}。請選一個自己的使用者名稱：用密碼登入遊戲時輸入的就是它。",
+        changeUsername: "變更使用者名稱",
+        usernameChanged: "使用者名稱已變更。",
         passwordHeading: "密碼",
         setPasswordText: "你目前只能用 Discord 登入。設定密碼後，也可以用使用者名稱登入。",
         changePassword: "變更密碼",

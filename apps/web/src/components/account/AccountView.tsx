@@ -105,11 +105,16 @@ export function AccountView() {
     }
 
     const { account, identities } = loaded;
+    // Social sign-up names the account `<provider>-<random>` until the player picks one.
+    const autoNamed = Array.isArray(identities) && identities.some((i) => account.username.startsWith(`${i.provider}-`));
     return (
         <div className="account">
             {banner?.kind === "success" && <Notice kind="success">{banner.text}</Notice>}
             {banner?.kind === "error" && <ErrorNotice error={banner.error} />}
-            <Summary account={account} />
+            {/* Summary moves instead, so a pick doesn't remount the panel and drop its notice. */}
+            {!autoNamed && <Summary account={account} />}
+            <UsernamePanel account={account} autoNamed={autoNamed} onChanged={load} />
+            {autoNamed && <Summary account={account} />}
             <PasswordPanel account={account} onChanged={load} />
             {config?.mail && <EmailPanel account={account} />}
             <IdentitiesPanel account={account} identities={identities} config={config} onChanged={load} />
@@ -179,6 +184,61 @@ function Summary({ account }: { account: Account }) {
             {account.deletion && (
                 <Notice kind="info">{fmt(a.deletedNow, { date: formatDateTime(locale, account.deletion.purge_after_ms) })}</Notice>
             )}
+        </section>
+    );
+}
+
+function UsernamePanel({
+    account,
+    autoNamed,
+    onChanged,
+}: {
+    account: Account;
+    autoNamed: boolean;
+    onChanged: () => Promise<void>;
+}) {
+    const { m } = useSite();
+    const a = m.account;
+    const { busy, error, run } = useSubmit();
+    const [done, setDone] = useState(false);
+
+    function submit(event: React.FormEvent<HTMLFormElement>) {
+        const { username = "" } = formValues(event);
+        setDone(false);
+        void run(async () => {
+            const result = await accountApi("account/username", { body: { username: username.trim() } });
+            if (!result.ok) return result.error;
+            setDone(true);
+            await onChanged();
+            return null;
+        });
+    }
+
+    return (
+        <section className="panel" aria-labelledby="username-h">
+            <h2 className="panel__title" id="username-h">
+                {autoNamed ? a.usernameChooseHeading : a.usernameHeading}
+            </h2>
+            {autoNamed && <p className="muted">{fmt(a.usernameChooseText, { username: account.username })}</p>}
+            {done && <Notice kind="success">{a.usernameChanged}</Notice>}
+            <ErrorNotice error={error} />
+            <form className="form" onSubmit={submit}>
+                <Field
+                    label={a.username}
+                    hint={a.usernameHint}
+                    name="username"
+                    autoComplete="username"
+                    defaultValue={autoNamed ? "" : account.username}
+                    required
+                    minLength={3}
+                    maxLength={64}
+                    autoCapitalize="none"
+                    spellCheck={false}
+                />
+                <div className="btn-row">
+                    <Submit busy={busy}>{a.changeUsername}</Submit>
+                </div>
+            </form>
         </section>
     );
 }

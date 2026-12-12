@@ -364,3 +364,17 @@ describe("discord sign-in", () => {
         expect(res.headers.get("location")).toBe("/en/game-login/?error=oauth_cancelled");
     });
 });
+
+describe("username", () => {
+    test("a rename goes to the service as a PATCH with the session", async () => {
+        const h = harness({ [`PATCH ${SDK}/account/username`]: () => Response.json({ username: "kobe" }) });
+        const res = await h.send("/api/account/username", {
+            method: "POST",
+            headers: { cookie: "os_session=s", "content-type": "application/json", origin: SITE },
+            body: JSON.stringify({ username: "kobe" }),
+        });
+        expect(res.status).toBe(200);
+        expect(JSON.parse(String(h.calls[0]!.init?.body))).toEqual({ username: "kobe" });
+        expect(new Headers(h.calls[0]!.init?.headers).get("authorization")).toBe("Bearer s");
+    });
+});

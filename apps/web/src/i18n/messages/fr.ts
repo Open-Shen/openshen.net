@@ -223,6 +223,12 @@ const fr: Messages = {
         verified: "Vérifié",
         unverified: "Non vérifié",
         signOut: "Se déconnecter",
+        usernameHeading: "Nom d'utilisateur",
+        usernameChooseHeading: "Choisissez votre nom d'utilisateur",
+        usernameChooseText:
+            "La connexion avec Discord a nommé votre compte {username}. Choisissez votre propre nom : c'est celui que vous saisissez pour vous connecter au jeu avec un mot de passe.",
+        changeUsername: "Changer le nom d'utilisateur",
+        usernameChanged: "Nom d'utilisateur changé.",
         passwordHeading: "Mot de passe",
         setPasswordText:
             "Vous vous connectez uniquement avec Discord. Définissez un mot de passe pour pouvoir aussi vous connecter avec votre nom d'utilisateur.",

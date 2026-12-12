@@ -220,6 +220,12 @@ const ru: Messages = {
         verified: "Подтверждена",
         unverified: "Не подтверждена",
         signOut: "Выйти",
+        usernameHeading: "Имя пользователя",
+        usernameChooseHeading: "Выберите имя пользователя",
+        usernameChooseText:
+            "При входе через Discord вашему аккаунту дано имя {username}. Выберите своё: его вы вводите, чтобы войти в игру с паролем.",
+        changeUsername: "Сменить имя пользователя",
+        usernameChanged: "Имя пользователя изменено.",
         passwordHeading: "Пароль",
         setPasswordText:
             "Вы входите только через Discord. Задайте пароль, чтобы входить и по имени пользователя.",

@@ -221,6 +221,12 @@ const pt: Messages = {
         verified: "Confirmado",
         unverified: "Não confirmado",
         signOut: "Sair",
+        usernameHeading: "Nome de usuário",
+        usernameChooseHeading: "Escolha seu nome de usuário",
+        usernameChooseText:
+            "Ao entrar com o Discord, sua conta recebeu o nome {username}. Escolha um nome seu: é com ele que você entra no jogo usando uma senha.",
+        changeUsername: "Alterar nome de usuário",
+        usernameChanged: "Nome de usuário alterado.",
         passwordHeading: "Senha",
         setPasswordText:
             "Você entra só com o Discord. Defina uma senha para também entrar com seu nome de usuário.",

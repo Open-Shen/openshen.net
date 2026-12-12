@@ -220,6 +220,12 @@ const ja: Messages = {
         verified: "確認済み",
         unverified: "未確認",
         signOut: "サインアウト",
+        usernameHeading: "ユーザー名",
+        usernameChooseHeading: "ユーザー名を決めてください",
+        usernameChooseText:
+            "Discord でサインインしたため、アカウント名が {username} になっています。自分の名前を選んでください。パスワードでゲームにサインインするときに入力する名前です。",
+        changeUsername: "ユーザー名を変更",
+        usernameChanged: "ユーザー名を変更しました。",
         passwordHeading: "パスワード",
         setPasswordText:
             "現在は Discord でのみサインインできます。パスワードを設定すると、ユーザー名でもサインインできるようになります。",

@@ -220,6 +220,12 @@ const it: Messages = {
         verified: "Verificata",
         unverified: "Non verificata",
         signOut: "Esci",
+        usernameHeading: "Nome utente",
+        usernameChooseHeading: "Scegli il tuo nome utente",
+        usernameChooseText:
+            "Accedendo con Discord, il tuo account ha ricevuto il nome {username}. Scegline uno tuo: è quello che digiti per accedere al gioco con una password.",
+        changeUsername: "Cambia nome utente",
+        usernameChanged: "Nome utente cambiato.",
         passwordHeading: "Password",
         setPasswordText:
             "Accedi solo con Discord. Imposta una password per accedere anche con il tuo nome utente.",

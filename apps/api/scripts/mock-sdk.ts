@@ -76,7 +76,7 @@ async function handle(req: Request): Promise<Response> {
         return Response.json({ sdkServer: origin, dispatchServer: origin, dispatchKey: "mock" });
     }
     const path = url.pathname.replace(/^\/api\/v1/, "");
-    const body = (req.method === "POST" ? await req.json().catch(() => ({})) : {}) as Record<string, any>;
+    const body = (req.method === "POST" || req.method === "PATCH" ? await req.json().catch(() => ({})) : {}) as Record<string, any>;
     const bearer = req.headers.get("authorization")?.replace(/^Bearer /, "");
     const me = accounts.find((a) => a.id === sessions.get(bearer ?? ""));
     const keyOk = req.headers.get("x-api-key") === KEY;
@@ -160,6 +160,13 @@ async function handle(req: Request): Promise<Response> {
             const t = token();
             sessions.set(t, me.id);
             return Response.json({ session: { token: t, expires_at_ms: Date.now() + 7 * 86_400_000 } });
+        }
+        case "PATCH /account/username": {
+            if (!/^[\w.@+-]{3,64}$/.test(body.username ?? "")) return fail(400, "invalid_username", { reason: "bad characters" });
+            const taken = find(body.username);
+            if (taken && taken !== me) return fail(409, "username_taken");
+            me.username = body.username;
+            return Response.json(view(me));
         }
         case "POST /account/delete": {
             if (me.password !== "" && me.password !== body.current_password) return fail(403, "wrong_password");

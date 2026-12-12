@@ -4,7 +4,7 @@ import type { AccountSettings } from "./config";
 export type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
 
 export interface SdkCall {
-    method?: "GET" | "POST" | "DELETE";
+    method?: "GET" | "POST" | "PATCH" | "DELETE";
     body?: unknown;
     /** The player's web session, from our cookie. */
     session?: string;

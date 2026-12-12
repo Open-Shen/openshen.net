@@ -220,6 +220,12 @@ const vi: Messages = {
         verified: "Đã xác minh",
         unverified: "Chưa xác minh",
         signOut: "Đăng xuất",
+        usernameHeading: "Tên người dùng",
+        usernameChooseHeading: "Chọn tên người dùng của bạn",
+        usernameChooseText:
+            "Khi đăng nhập bằng Discord, tài khoản của bạn được đặt tên là {username}. Hãy chọn một tên của riêng bạn: đây là tên bạn nhập để đăng nhập vào game bằng mật khẩu.",
+        changeUsername: "Đổi tên người dùng",
+        usernameChanged: "Đã đổi tên người dùng.",
         passwordHeading: "Mật khẩu",
         setPasswordText:
             "Bạn chỉ đăng nhập bằng Discord. Hãy đặt mật khẩu để có thể đăng nhập bằng tên người dùng nữa.",

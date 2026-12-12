@@ -220,6 +220,12 @@ const es: Messages = {
         verified: "Verificado",
         unverified: "Sin verificar",
         signOut: "Cerrar sesión",
+        usernameHeading: "Nombre de usuario",
+        usernameChooseHeading: "Elige tu nombre de usuario",
+        usernameChooseText:
+            "Al iniciar sesión con Discord, tu cuenta recibió el nombre {username}. Elige uno propio: es el que escribes para iniciar sesión en el juego con contraseña.",
+        changeUsername: "Cambiar nombre de usuario",
+        usernameChanged: "Nombre de usuario cambiado.",
         passwordHeading: "Contraseña",
         setPasswordText:
             "Solo inicias sesión con Discord. Establece una contraseña para poder iniciar sesión también con tu nombre de usuario.",

@@ -216,6 +216,12 @@ const zhHans: Messages = {
         verified: "已验证",
         unverified: "未验证",
         signOut: "退出登录",
+        usernameHeading: "用户名",
+        usernameChooseHeading: "选择你的用户名",
+        usernameChooseText:
+            "通过 Discord 登录时，你的账号被命名为 {username}。请选一个自己的用户名：用密码登录游戏时输入的就是它。",
+        changeUsername: "修改用户名",
+        usernameChanged: "用户名已修改。",
         passwordHeading: "密码",
         setPasswordText: "你目前只能用 Discord 登录。设置密码后，也可以用用户名登录。",
         changePassword: "修改密码",

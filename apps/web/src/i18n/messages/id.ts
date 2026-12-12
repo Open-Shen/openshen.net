@@ -221,6 +221,12 @@ const id: Messages = {
         verified: "Terverifikasi",
         unverified: "Belum diverifikasi",
         signOut: "Keluar",
+        usernameHeading: "Nama pengguna",
+        usernameChooseHeading: "Pilih nama pengguna Anda",
+        usernameChooseText:
+            "Masuk dengan Discord memberi akun Anda nama {username}. Pilih nama Anda sendiri: nama inilah yang Anda ketik untuk masuk ke gim dengan kata sandi.",
+        changeUsername: "Ubah nama pengguna",
+        usernameChanged: "Nama pengguna diubah.",
         passwordHeading: "Kata sandi",
         setPasswordText:
             "Anda hanya masuk dengan Discord. Buat kata sandi agar bisa masuk juga dengan nama pengguna Anda.",

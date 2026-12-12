@@ -164,6 +164,20 @@ export function accountRoutes({ settings, sdk, sendMail, now = Date.now }: Accou
             set.headers["set-cookie"] = sessionCookie(settings, result.data.session, now());
             return { changed: true };
         })
+        .post("/username", async ({ body, request, set }) => {
+            const session = readCookie(request, SESSION_COOKIE);
+            if (!session) return fail(set, 401, { code: "invalid_session" });
+            const username = str(body, "username");
+            if (username === undefined) return bad(set);
+            const result = await sdk("/account/username", {
+                method: "PATCH",
+                session,
+                body: { username },
+                forwardedFor: clientIp(request),
+            });
+            if (!result.ok) return relay(set, result);
+            return { username };
+        })
         .post("/delete", async ({ body, request, set }) => {
             const session = readCookie(request, SESSION_COOKIE);
             if (!session) return fail(set, 401, { code: "invalid_session" });

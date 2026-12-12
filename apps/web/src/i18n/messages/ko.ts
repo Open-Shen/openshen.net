@@ -219,6 +219,12 @@ const ko: Messages = {
         verified: "인증됨",
         unverified: "인증되지 않음",
         signOut: "로그아웃",
+        usernameHeading: "사용자 이름",
+        usernameChooseHeading: "사용자 이름 정하기",
+        usernameChooseText:
+            "Discord로 로그인하여 계정 이름이 {username}(으)로 지정되었습니다. 직접 이름을 정하세요. 비밀번호로 게임에 로그인할 때 입력하는 이름입니다.",
+        changeUsername: "사용자 이름 변경",
+        usernameChanged: "사용자 이름을 변경했습니다.",
         passwordHeading: "비밀번호",
         setPasswordText: "지금은 Discord로만 로그인합니다. 비밀번호를 설정하면 사용자 이름으로도 로그인할 수 있습니다.",
         changePassword: "비밀번호 변경",

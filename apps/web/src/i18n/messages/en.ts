@@ -225,6 +225,12 @@ const en = {
         verified: "Verified",
         unverified: "Not verified",
         signOut: "Sign out",
+        usernameHeading: "Username",
+        usernameChooseHeading: "Choose your username",
+        usernameChooseText:
+            "Signing in with Discord named your account {username}. Pick a name of your own: it's the one you type to sign in to the game with a password.",
+        changeUsername: "Change username",
+        usernameChanged: "Username changed.",
         passwordHeading: "Password",
         setPasswordText: "You sign in with Discord only. Set a password to also sign in with your username.",
         changePassword: "Change password",

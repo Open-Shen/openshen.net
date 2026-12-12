@@ -219,6 +219,12 @@ const th: Messages = {
         verified: "ยืนยันแล้ว",
         unverified: "ยังไม่ยืนยัน",
         signOut: "ออกจากระบบ",
+        usernameHeading: "ชื่อผู้ใช้",
+        usernameChooseHeading: "เลือกชื่อผู้ใช้ของคุณ",
+        usernameChooseText:
+            "การเข้าสู่ระบบด้วย Discord ตั้งชื่อบัญชีของคุณเป็น {username} เลือกชื่อของคุณเอง ชื่อนี้คือชื่อที่คุณพิมพ์เพื่อเข้าสู่ระบบในเกมด้วยรหัสผ่าน",
+        changeUsername: "เปลี่ยนชื่อผู้ใช้",
+        usernameChanged: "เปลี่ยนชื่อผู้ใช้แล้ว",
         passwordHeading: "รหัสผ่าน",
         setPasswordText: "คุณเข้าสู่ระบบด้วย Discord เท่านั้น ตั้งรหัสผ่านเพื่อให้เข้าสู่ระบบด้วยชื่อผู้ใช้ได้ด้วย",
         changePassword: "เปลี่ยนรหัสผ่าน",

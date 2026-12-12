@@ -221,6 +221,12 @@ const tr: Messages = {
         verified: "Doğrulandı",
         unverified: "Doğrulanmadı",
         signOut: "Çıkış yap",
+        usernameHeading: "Kullanıcı adı",
+        usernameChooseHeading: "Kullanıcı adınızı seçin",
+        usernameChooseText:
+            "Discord ile giriş yaptığınız için hesabınıza {username} adı verildi. Kendi adınızı seçin: oyuna şifreyle giriş yaparken yazdığınız ad budur.",
+        changeUsername: "Kullanıcı adını değiştir",
+        usernameChanged: "Kullanıcı adı değiştirildi.",
         passwordHeading: "Şifre",
         setPasswordText:
             "Yalnızca Discord ile giriş yapıyorsunuz. Kullanıcı adınızla da giriş yapmak için bir şifre belirleyin.",

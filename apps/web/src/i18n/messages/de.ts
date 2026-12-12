@@ -220,6 +220,12 @@ const de: Messages = {
         verified: "Bestätigt",
         unverified: "Nicht bestätigt",
         signOut: "Abmelden",
+        usernameHeading: "Benutzername",
+        usernameChooseHeading: "Wähle deinen Benutzernamen",
+        usernameChooseText:
+            "Die Anmeldung mit Discord hat dein Konto {username} genannt. Wähle einen eigenen Namen: Mit ihm meldest du dich mit einem Passwort im Spiel an.",
+        changeUsername: "Benutzernamen ändern",
+        usernameChanged: "Benutzername geändert.",
         passwordHeading: "Passwort",
         setPasswordText:
             "Du meldest dich nur mit Discord an. Lege ein Passwort fest, um dich auch mit deinem Benutzernamen anzumelden.",
