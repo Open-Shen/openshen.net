@@ -170,12 +170,6 @@ export function GameLogin() {
                 </>
             ) : (
                 <>
-                    {config?.discord && (
-                        <>
-                            <DiscordButton href={discordUrl(locale, "game")} label={a.continueWithDiscord} />
-                            <Or />
-                        </>
-                    )}
                     <form className="form" onSubmit={signIn}>
                         <Field label={a.identifier} name="identifier" autoComplete="username" required maxLength={254} autoFocus={acted} />
                         <Field label={a.password} name="password" type="password" autoComplete="current-password" required />
@@ -183,6 +177,12 @@ export function GameLogin() {
                             <Submit busy={busy}>{a.signInSubmit}</Submit>
                         </div>
                     </form>
+                    {config?.discord && (
+                        <>
+                            <Or />
+                            <DiscordButton href={discordUrl(locale, "game")} label={a.continueWithDiscord} />
+                        </>
+                    )}
                 </>
             )}
         </div>

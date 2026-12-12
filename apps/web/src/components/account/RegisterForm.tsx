@@ -47,12 +47,6 @@ export function RegisterForm() {
         <div className="account-form">
             <ErrorNotice error={error} />
             {captchaMissing && <Notice kind="error">{a.captchaMissing}</Notice>}
-            {config?.discord && (
-                <>
-                    <DiscordButton href={discordUrl(locale, "signin")} label={a.continueWithDiscord} />
-                    <Or />
-                </>
-            )}
             <form className="form" onSubmit={submit}>
                 <Field
                     label={a.username}
@@ -81,6 +75,12 @@ export function RegisterForm() {
                     <Submit busy={busy}>{a.registerSubmit}</Submit>
                 </div>
             </form>
+            {config?.discord && (
+                <>
+                    <Or />
+                    <DiscordButton href={discordUrl(locale, "signin")} label={a.continueWithDiscord} />
+                </>
+            )}
             <p className="muted">{rich(a.haveAccount, { link: <Link href={`/${locale}/login/`}>{a.signInLink}</Link> })}</p>
         </div>
     );

@@ -78,12 +78,6 @@ export function LoginForm() {
         <div className="account-form">
             {signedOut && <Notice kind="info">{a.signedOut}</Notice>}
             <ErrorNotice error={error} />
-            {config?.discord && (
-                <>
-                    <DiscordButton href={discordUrl(locale, "signin")} label={a.continueWithDiscord} />
-                    <Or />
-                </>
-            )}
             <form className="form" onSubmit={submit}>
                 <Field label={a.identifier} name="identifier" autoComplete="username" required maxLength={254} />
                 <Field label={a.password} name="password" type="password" autoComplete="current-password" required />
@@ -92,6 +86,12 @@ export function LoginForm() {
                     {config?.mail && <Link href={`/${locale}/forgot-password/`}>{a.forgotLink}</Link>}
                 </div>
             </form>
+            {config?.discord && (
+                <>
+                    <Or />
+                    <DiscordButton href={discordUrl(locale, "signin")} label={a.continueWithDiscord} />
+                </>
+            )}
             <p className="muted">{rich(a.noAccount, { link: <Link href={`/${locale}/register/`}>{a.createOne}</Link> })}</p>
         </div>
     );

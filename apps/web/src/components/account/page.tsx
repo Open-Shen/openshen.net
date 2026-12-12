@@ -29,7 +29,7 @@ export function accountPage(path: string, title: keyof Copy, lead: keyof Copy, b
         async Page({ params }: Props) {
             const m = getMessages(await localeOf(params));
             return (
-                <TextPage title={m.account.meta[title]} lead={m.account.meta[lead]}>
+                <TextPage title={m.account.meta[title]} lead={m.account.meta[lead]} centered={path !== "/account/"}>
                     <ClientOnly>{body}</ClientOnly>
                 </TextPage>
             );

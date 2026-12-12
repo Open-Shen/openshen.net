@@ -489,6 +489,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .account, .account-form { display: grid; gap: var(--space-5); }
 .form { display: grid; gap: var(--space-4); }
 .field { display: grid; gap: var(--space-1); }
+.field[hidden] { display: none; }
 .field label, .field__label { font-weight: 500; }
 .field input {
     min-block-size: 2.75rem; padding: 0.5rem 0.75rem; inline-size: 100%;
@@ -516,6 +517,13 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .btn--danger { background: var(--danger); color: var(--canvas); border-color: var(--danger); }
 .btn--danger:hover { background: color-mix(in srgb, var(--danger) 85%, var(--text)); }
 .btn--discord { --discord: #5865f2; background: var(--discord); color: #fff; justify-self: start; }
+.centered .band__content { margin-inline: auto; text-align: center; }
+.centered .text-page { margin-inline: auto; max-inline-size: 26rem; }
+.centered .text-page > p, .centered .account-form > p:not(.or), .centered .account-form > a:not(.btn) { text-align: center; justify-self: center; }
+.centered .btn-row { flex-direction: column; align-items: stretch; text-align: center; }
+.centered .btn-row > :not(.btn) { align-self: center; }
+.centered .btn--discord { justify-self: stretch; }
+.centered .turnstile { display: grid; justify-content: center; }
 .btn--discord:hover { background: color-mix(in srgb, var(--discord) 85%, #000); }
 .badge--danger { color: var(--danger); }
 .panel__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }

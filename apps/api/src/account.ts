@@ -81,7 +81,9 @@ export function accountRoutes({ settings, sdk, sendMail, now = Date.now }: Accou
     }
 
     async function deliver(kind: MailKind, page: string, locale: string, issued: OneTimeToken) {
-        const link = `${settings.siteUrl}/${locale}/${page}/#${issued.token}`;
+        // The change page names the new address, and the fragment never reaches a server log.
+        const email = kind === "change-email" ? `:${encodeURIComponent(issued.email)}` : "";
+        const link = `${settings.siteUrl}/${locale}/${page}/#${issued.token}${email}`;
         const sent = await sendMail!({ kind, to: issued.email, link, expiresAtMs: issued.expires_at_ms });
         if (sent) console.info(`[account] ${kind} mail for account ${issued.account_id}`);
         return sent;

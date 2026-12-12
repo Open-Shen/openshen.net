@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { fmt } from "@/i18n/format";
-import { accountApi, tokenFromHash } from "@/lib/account";
+import { accountApi, linkFromHash } from "@/lib/account";
 import { useSite } from "../SiteContext";
 import {
     ErrorNotice,
@@ -51,20 +51,37 @@ export function ForgotForm() {
 }
 
 
-/** The redeem pages: reset password, verify email and change email. */
+/** The redeem pages: reset asks for a password, verify and change redeem as soon as they load. */
 export function RedeemForm({ kind }: { kind: "reset" | "verify" | "change" }) {
     const { m, locale } = useSite();
     const a = m.account;
-    const [token] = useState(tokenFromHash);
+    const [link] = useState(linkFromHash);
     const { busy, error, run } = useSubmit();
-    useCleanAddress();
     const [done, setDone] = useState(false);
+    const started = useRef(false);
+    useCleanAddress();
 
     const path = { reset: "account/password-reset", verify: "account/email/verify", change: "account/email/change" }[kind];
-    const submitLabel = { reset: a.resetSubmit, verify: a.verifySubmit, change: a.changeEmailSubmit }[kind];
-    const doneText = { reset: a.resetDone, verify: a.verifyDone, change: a.changeEmailDone }[kind];
 
-    if (token === null) {
+    const redeem = useCallback(
+        (body: Record<string, string>) =>
+            run(async () => {
+                const result = await accountApi(path, { body });
+                if (!result.ok) return result.error;
+                setDone(true);
+                return null;
+            }),
+        [path, run],
+    );
+
+    useEffect(() => {
+        // Strict mode runs effects twice in development, and a token only redeems once.
+        if (kind === "reset" || !link || started.current) return;
+        started.current = true;
+        void Promise.resolve().then(() => redeem({ token: link.token }));
+    }, [kind, link, redeem]);
+
+    if (link === null) {
         return (
             <div className="account-form">
                 <Notice kind="error">{a.missingToken}</Notice>
@@ -73,52 +90,55 @@ export function RedeemForm({ kind }: { kind: "reset" | "verify" | "change" }) {
         );
     }
     if (done) {
+        // Older change links are a bare token, so there's no address to show.
+        const changed = link.email ? fmt(a.changeEmailDone, { email: link.email }) : a.verifyDone;
+        const text = { reset: a.resetDone, verify: a.verifyDone, change: changed }[kind];
         return (
             <div className="account-form">
-                <Notice kind="success">{doneText}</Notice>
-                <p>
-                    <Link
-                        className="btn btn--secondary"
-                        href={kind === "reset" ? `/${locale}/login/` : `/${locale}/account/`}
-                        ref={focusOnMount}
-                    >
-                        {kind === "reset" ? a.signInLink : a.toAccount}
-                    </Link>
-                </p>
+                <Notice kind="success">{text}</Notice>
+                <Link className="btn btn--primary" href={`/${locale}/login/`} ref={focusOnMount}>
+                    {a.signInLink}
+                </Link>
+            </div>
+        );
+    }
+    if (kind !== "reset") {
+        return (
+            <div className="account-form" aria-busy={busy}>
+                {!error && <p className="muted">{a.loading}</p>}
+                <ErrorNotice error={error} />
+                {error?.code === "invalid_token" && <Link href={`/${locale}/login/`}>{a.signInLink}</Link>}
+                {error && error.code !== "invalid_token" && (
+                    <button type="button" className="btn btn--primary" onClick={() => void redeem({ token: link.token })}>
+                        {a.retry}
+                    </button>
+                )}
             </div>
         );
     }
 
     function submit(event: React.FormEvent<HTMLFormElement>) {
         const { new_password = "" } = formValues(event);
-        void run(async () => {
-            const body = kind === "reset" ? { token, new_password } : { token };
-            const result = await accountApi(path, { body });
-            if (!result.ok) return result.error;
-            setDone(true);
-            return null;
-        });
+        void redeem({ token: link!.token, new_password });
     }
 
     return (
         <div className="account-form">
             <ErrorNotice error={error} />
-            {error?.code === "invalid_token" && kind === "reset" && <Link href={`/${locale}/forgot-password/`}>{a.newLink}</Link>}
+            {error?.code === "invalid_token" && <Link href={`/${locale}/forgot-password/`}>{a.newLink}</Link>}
             <form className="form" onSubmit={submit}>
-                {kind === "reset" && (
-                    <Field
-                        label={a.newPassword}
-                        hint={a.passwordHint}
-                        name="new_password"
-                        type="password"
-                        autoComplete="new-password"
-                        required
-                        minLength={8}
-                        maxLength={128}
-                    />
-                )}
+                <Field
+                    label={a.newPassword}
+                    hint={a.passwordHint}
+                    name="new_password"
+                    type="password"
+                    autoComplete="new-password"
+                    required
+                    minLength={8}
+                    maxLength={128}
+                />
                 <div className="btn-row">
-                    <Submit busy={busy}>{submitLabel}</Submit>
+                    <Submit busy={busy}>{a.resetSubmit}</Submit>
                 </div>
             </form>
         </div>

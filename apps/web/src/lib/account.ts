@@ -69,13 +69,18 @@ export function isKnownCode(code: string | null): code is AccountErrorCode {
     return code !== null && knownCodes.has(code);
 }
 
-/** The single-use token from a mail link: it rides in the fragment so no server ever logs it. */
-export function tokenFromHash(): string | null {
+/** Mail links carry `#<token>`, or `#<token>:<new address>` for an email change. */
+export function linkFromHash(hash = window.location.hash): { token: string; email: string } | null {
+    const [raw = "", rawEmail = ""] = hash.slice(1).split(":");
+    const token = decode(raw).trim();
+    return token ? { token, email: decode(rawEmail) } : null;
+}
+
+function decode(part: string): string {
     try {
-        const token = decodeURIComponent(window.location.hash.slice(1)).trim();
-        return token ? token : null;
+        return decodeURIComponent(part);
     } catch {
-        return null;
+        return "";
     }
 }
 

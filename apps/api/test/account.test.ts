@@ -193,6 +193,20 @@ describe("account routes", () => {
         expect(h.mails[0]!.link).toBe(`${SITE}/ja/reset-password/#tok`);
     });
 
+    test("an email change link carries the new address after the token", async () => {
+        const h = harness({
+            [`POST ${SDK}/email/change-tokens`]: () =>
+                Response.json({ account_id: 1, email: "new+x@example.com", token: "tok", expires_at_ms: 9e12 }, { status: 201 }),
+        });
+        const res = await h.send("/api/account/email/change-request", {
+            method: "POST",
+            headers: { cookie: "os_session=s" },
+            json: { new_email: "new+x@example.com", locale: "en" },
+        });
+        expect(res.status).toBe(202);
+        expect(h.mails[0]!.link).toBe(`${SITE}/en/change-email/#tok:new%2Bx%40example.com`);
+    });
+
     test("mail flows are off without a mailer, and the config says so", async () => {
         const h = harness({});
         const config = await (await h.send("/api/account/config")).json();

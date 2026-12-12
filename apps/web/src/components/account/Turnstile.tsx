@@ -49,9 +49,13 @@ export function Turnstile({
     const widget = useRef<{ api: TurnstileApi; id: string } | null>(null);
     const callback = useRef(onToken);
     const [failed, setFailed] = useState(false);
+    const [verified, setVerified] = useState(false);
 
     useEffect(() => {
-        callback.current = onToken;
+        callback.current = (token) => {
+            setVerified(token !== null);
+            onToken(token);
+        };
     }, [onToken]);
 
     useEffect(() => {
@@ -84,8 +88,7 @@ export function Turnstile({
     }, [resetKey]);
 
     return (
-        <div className="field">
-            <span className="field__label">{m.account.captchaLabel}</span>
+        <div className="field" hidden={verified}>
             <div ref={box} className="turnstile" />
             {failed && <p className="field__hint field__hint--error">{m.account.captchaUnavailable}</p>}
         </div>
