@@ -57,6 +57,28 @@ Release hashes come from GitHub's asset `digest` field. For older assets without
 a `SHA256SUMS` (or `checksums.txt`) asset in the same release, or a `<file>.sha256` asset beside
 each file. Without any of these the checksum control is not shown for that file.
 
+## Accounts
+
+The site is also the account website of the Open Shen public demo server (`sdk.openshen.net`,
+`dispatch.openshen.net`): `/{lang}/login/`, `/register/`, `/account/`, `/forgot-password/`,
+`/reset-password/`, `/verify-email/`, `/change-email/` and `/login/game/`, the landing the game's
+social buttons will open. The pages are static; the API service answers `/api/account/` and
+`/api/auth/discord`, and calls the account service's `/api/v1` from the server.
+
+- The web session lives in an `HttpOnly` cookie scoped to `/api/`; the browser never sees it, and
+  never calls the account service itself.
+- `SDK_API_KEY`, the Discord secret and the Resend key stay in the API service's environment
+  (`.env.example` lists them all). Discord and the email flows switch off without their keys, and
+  the pages hide them.
+- Reset and verification links carry their token in the URL fragment, so it never reaches a server
+  log. Each address gets at most three mails an hour.
+- The API forwards the request's `X-Forwarded-For`. The account service limits per address, so its
+  `[sdk.http] trusted_proxies` must include this deployment, or every player shares one budget.
+
+`GET /` and `GET /server.json` with the User-Agent `open-shen-client` (the client patch) or
+`ys-compass/…` (YS Compass) answer `deploy/server.json` with status 200, which points clients at
+the demo server. Everyone else gets the website.
+
 ## Development
 
 Requirements: [Bun](https://bun.sh) 1.2 or later and Node.js 20.9 or later (Next.js runs on Node).
@@ -83,6 +105,17 @@ bun run dev:web
 Open http://localhost:3000. The dev server sends `/` to `/en/` and proxies `/api/` to the API on
 port 3001 (`API_URL` changes that). Edit fonts and scenes in `/resources`; they are copied into
 `apps/web/public/resources` on every `dev` and `build`.
+
+For the account pages, run the account service mock as well and point the API at it.
+`MAIL_DRY_RUN=1` prints reset and verification links to the API's log instead of mailing them:
+
+```bash
+bun run --cwd apps/api mock:sdk
+```
+
+```bash
+SITE_URL=http://localhost:3000 SDK_API_URL=http://127.0.0.1:4020/api/v1 SDK_API_KEY=mock-key MAIL_DRY_RUN=1 bun run dev:api
+```
 
 To show the other release states, restart the mock with `MOCK_SCENARIO=empty` (no releases) or
 `MOCK_SCENARIO=down` (GitHub failing).
