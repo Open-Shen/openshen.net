@@ -36,6 +36,13 @@ previous() {
     sed -n "s/^$1=//p" "$dir/.env" 2>/dev/null || true
 }
 
+# Kept from the last run, since the databases already hold the old passwords.
+secret() {
+    value=$(previous "$1")
+    [ -n "$value" ] || value=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')
+    echo "$value"
+}
+
 docker_ok() {
     if docker info >/dev/null 2>&1; then
         DOCKER=docker
@@ -117,8 +124,8 @@ main() {
     dir=$(cd "$REPLY" && pwd)
     work=$dir/.download
     mkdir -p "$work"
-    IMAGE=${OPEN_SHEN_IMAGE:-$(previous OPEN_SHEN_IMAGE)}
-    [ -n "$IMAGE" ] || IMAGE=ghcr.io/kingrainbow44/open-shen:latest
+    registry=${OPEN_SHEN_REGISTRY:-$(previous OPEN_SHEN_REGISTRY)}
+    tag=${OPEN_SHEN_TAG:-$(previous OPEN_SHEN_TAG)}
 
     host=${OPEN_SHEN_HOST:-$(previous PUBLIC_HOST)}
     [ -n "$host" ] || host=$(ip route get 1.1.1.1 2>/dev/null | sed -n 's/.* src \([^ ]*\).*/\1/p')
@@ -166,21 +173,29 @@ main() {
         mv "$work/pack/$version" "$dir/pack/$version"
     fi
 
-    token=$(previous ADMIN_TOKEN)
-    [ -n "$token" ] || token=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')
+    subnet=${OPEN_SHEN_SUBNET:-$(previous OPEN_SHEN_SUBNET)}
+    admin_token=$(secret ADMIN_TOKEN)
+    nats_token=$(secret NATS_TOKEN)
+    accounts_db_password=$(secret ACCOUNTS_DB_PASSWORD)
+    region_db_password=$(secret REGION_DB_PASSWORD)
 
     # Rewritten on every run; open-shen.toml is yours and only written once.
     (
         umask 077
         cat >"$dir/.env" <<EOF
-OPEN_SHEN_IMAGE=$IMAGE
+OPEN_SHEN_REGISTRY=${registry:-ghcr.io/kingrainbow44}
+OPEN_SHEN_TAG=${tag:-latest}
 PACK_VERSION=$version
 GAME_VERSION=$(echo "$version" | cut -d. -f1,2)
 PUBLIC_HOST=$host
 HTTP_PORT=$http_port
 GAME_PORT=$game_port
 AUTO_CREATE=$auto_create
-ADMIN_TOKEN=$token
+OPEN_SHEN_SUBNET=${subnet:-172.30.0.0/16}
+ADMIN_TOKEN=$admin_token
+NATS_TOKEN=$nats_token
+ACCOUNTS_DB_PASSWORD=$accounts_db_password
+REGION_DB_PASSWORD=$region_db_password
 EOF
     )
     chmod 600 "$dir/.env"
@@ -191,39 +206,227 @@ EOF
 # Written by https://one.openshen.net; settings live in .env and open-shen.toml.
 name: open-shen
 
-services:
+networks:
     open-shen:
-        image: ${OPEN_SHEN_IMAGE}
-        command: ["open-shen"]
+        ipam: { config: [{ subnet: "${OPEN_SHEN_SUBNET}" }] }
+    # Postgres stays off the network the servers share with Caddy and NATS.
+    accounts: {}
+    region: {}
+
+x-server: &server
+    restart: unless-stopped
+    stop_grace_period: 100s
+    networks: [open-shen]
+    volumes: ["./open-shen.toml:/etc/open-shen/open-shen.toml:ro"]
+    environment: &env
+        OPEN_SHEN__BROKER__KIND: nats
+        OPEN_SHEN__BROKER__NATS__URLS: '["nats://nats:4222"]'
+        OPEN_SHEN__BROKER__NATS__TOKEN: ${NATS_TOKEN}
+        RUST_LOG: ${RUST_LOG:-info}
+
+x-health: &health
+    interval: 10s
+    timeout: 5s
+    retries: 3
+    start_period: 30s
+
+x-after-node: &after-node
+    node: { condition: service_healthy }
+
+services:
+    nats:
+        image: nats:2.15-alpine
         restart: unless-stopped
-        stop_grace_period: 100s
-        ports: ["${HTTP_PORT}:8080", "${GAME_PORT}:22102/udp"]
+        command: ["-c", "/etc/nats/nats.conf"]
+        environment: { NATS_TOKEN: "${NATS_TOKEN}" }
+        volumes: ["./nats.conf:/etc/nats/nats.conf:ro"]
+        networks: [open-shen]
+        healthcheck: { <<: *health, test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8222/healthz"] }
+
+    accounts-db:
+        image: postgres:18-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: accounts
+            POSTGRES_USER: open_shen
+            POSTGRES_PASSWORD: ${ACCOUNTS_DB_PASSWORD}
+        # Postgres 18 keeps its data in a versioned folder below this mount, not at it.
+        volumes: ["accounts-pg:/var/lib/postgresql"]
+        networks: [accounts]
+        healthcheck: { <<: *health, test: ["CMD", "pg_isready", "-U", "open_shen", "-d", "accounts"] }
+
+    region-db:
+        image: postgres:18-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: region
+            POSTGRES_USER: open_shen
+            POSTGRES_PASSWORD: ${REGION_DB_PASSWORD}
+        volumes: ["region-pg:/var/lib/postgresql"]
+        networks: [region]
+        healthcheck: { <<: *health, test: ["CMD", "pg_isready", "-U", "open_shen", "-d", "region"] }
+
+    sdk:
+        <<: *server
+        image: ${OPEN_SHEN_REGISTRY}/open-shen/sdk:${OPEN_SHEN_TAG}
+        networks: [open-shen, accounts]
         volumes:
             - ./open-shen.toml:/etc/open-shen/open-shen.toml:ro
             - ./pack/${PACK_VERSION}:/pack:ro
-            - data:/data
         environment:
-            OPEN_SHEN__GATE__ADVERTISE_HOST: ${PUBLIC_HOST}
-            OPEN_SHEN__GATE__ADVERTISE_PORT: ${GAME_PORT}
+            <<: *env
+            OPEN_SHEN__SDK__DATABASE__URL: postgres://open_shen:${ACCOUNTS_DB_PASSWORD}@accounts-db/accounts
             # The client asks sdk for a gate before it logs in.
             OPEN_SHEN__SDK__GATE_ADDRESS: ${PUBLIC_HOST}:${GAME_PORT}
             OPEN_SHEN__SDK__AUTO_CREATE: ${AUTO_CREATE}
+            # Caddy is the only proxy on this network.
+            OPEN_SHEN__SDK__HTTP__TRUSTED_PROXIES: '["${OPEN_SHEN_SUBNET}"]'
+        depends_on:
+            nats: { condition: service_healthy }
+            accounts-db: { condition: service_healthy }
+        healthcheck: { <<: *health, test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"] }
+
+    dispatch:
+        <<: *server
+        image: ${OPEN_SHEN_REGISTRY}/open-shen/dispatch:${OPEN_SHEN_TAG}
+        environment:
+            <<: *env
             OPEN_SHEN__DISPATCH__PUBLIC_URL: http://${PUBLIC_HOST}:${HTTP_PORT}
             OPEN_SHEN__DISPATCH__REGIONS__MAIN__ACCEPT_VERSIONS: '["${GAME_VERSION}"]'
-            # Loopback inside the container: docker compose exec open-shen open-shen-cli
-            OPEN_SHEN__ADMIN__LISTEN: 127.0.0.1:22400
-            OPEN_SHEN__ADMIN__TOKENS: '[{ name = "ops", token_env = "OPEN_SHEN_ADMIN_TOKEN", permissions = "*" }]'
+            OPEN_SHEN__DISPATCH__HTTP__TRUSTED_PROXIES: '["${OPEN_SHEN_SUBNET}"]'
+        depends_on:
+            nats: { condition: service_healthy }
+        healthcheck: { <<: *health, test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8081/healthz"] }
+
+    node:
+        <<: *server
+        image: ${OPEN_SHEN_REGISTRY}/open-shen/node:${OPEN_SHEN_TAG}
+        depends_on:
+            nats: { condition: service_healthy }
+        healthcheck: { <<: *health, test: ["CMD", "open-shen-node", "--health"] }
+
+    dbgate:
+        <<: *server
+        image: ${OPEN_SHEN_REGISTRY}/open-shen/dbgate:${OPEN_SHEN_TAG}
+        networks: [open-shen, region]
+        environment:
+            <<: *env
+            OPEN_SHEN__DBGATE__DATABASE__URL: postgres://open_shen:${REGION_DB_PASSWORD}@region-db/region
+        depends_on:
+            <<: *after-node
+            region-db: { condition: service_healthy }
+        healthcheck: { <<: *health, test: ["CMD", "open-shen-dbgate", "--health"] }
+
+    game:
+        <<: *server
+        image: ${OPEN_SHEN_REGISTRY}/open-shen/game:${OPEN_SHEN_TAG}
+        # Merge keys don't reach into lists, so the config mount is repeated.
+        volumes:
+            - ./open-shen.toml:/etc/open-shen/open-shen.toml:ro
+            - ./pack/${PACK_VERSION}:/pack:ro
+        environment:
+            <<: *env
+            OPEN_SHEN__GAME__TUNNEL__LISTEN: tcp:0.0.0.0:22301
+            OPEN_SHEN__GAME__TUNNEL__ADVERTISE: tcp:game:22301
+        depends_on:
+            <<: *after-node
+            dbgate: { condition: service_healthy }
+        # The game answers its ping only once the pack is loaded.
+        healthcheck: { <<: *health, test: ["CMD", "open-shen-game", "--health"], start_period: 120s }
+
+    gate:
+        <<: *server
+        image: ${OPEN_SHEN_REGISTRY}/open-shen/gate:${OPEN_SHEN_TAG}
+        ports: ["${GAME_PORT}:22102/udp"]
+        environment:
+            <<: *env
+            OPEN_SHEN__GATE__ADVERTISE_HOST: ${PUBLIC_HOST}
+            OPEN_SHEN__GATE__ADVERTISE_PORT: ${GAME_PORT}
+        depends_on:
+            <<: *after-node
+            game: { condition: service_healthy }
+        healthcheck: { <<: *health, test: ["CMD", "open-shen-gate", "--health"] }
+
+    multi:
+        <<: *server
+        image: ${OPEN_SHEN_REGISTRY}/open-shen/multi:${OPEN_SHEN_TAG}
+        # Multi reads its mail and social caps from the pack's const table.
+        volumes:
+            - ./open-shen.toml:/etc/open-shen/open-shen.toml:ro
+            - ./pack/${PACK_VERSION}:/pack:ro
+        depends_on:
+            <<: *after-node
+            dbgate: { condition: service_healthy }
+        healthcheck: { <<: *health, test: ["CMD", "open-shen-multi", "--health"] }
+
+    admin:
+        <<: *server
+        image: ${OPEN_SHEN_REGISTRY}/open-shen/admin:${OPEN_SHEN_TAG}
+        volumes:
+            - ./open-shen.toml:/etc/open-shen/open-shen.toml:ro
+            - admin-tls:/admin-tls
+        environment:
+            <<: *env
+            OPEN_SHEN__ADMIN__LISTEN: 0.0.0.0:22400
+            OPEN_SHEN__ADMIN__TLS__DIR: /admin-tls
+            OPEN_SHEN__ADMIN__TOKENS: '[{ name = "ops", token_env = "ADMIN_TOKEN", permissions = "*" }]'
+            ADMIN_TOKEN: ${ADMIN_TOKEN}
+        depends_on: *after-node
+        healthcheck: { <<: *health, test: ["CMD", "open-shen-admin", "--health"] }
+
+    # Never started by up: docker compose run --rm cli <args>
+    cli:
+        image: ${OPEN_SHEN_REGISTRY}/open-shen/cli:${OPEN_SHEN_TAG}
+        profiles: ["tools"]
+        networks: [open-shen]
+        volumes: ["admin-tls:/admin-tls:ro"]
+        environment:
+            OPEN_SHEN_ADMIN_ENDPOINT: https://admin:22400
+            OPEN_SHEN_ADMIN_CA: /admin-tls/cert.pem
             OPEN_SHEN_ADMIN_TOKEN: ${ADMIN_TOKEN}
-            RUST_LOG: ${RUST_LOG:-info}
-        healthcheck:
-            test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]
-            interval: 10s
-            timeout: 5s
-            retries: 3
-            start_period: 120s
+        # Healthy, not just started: admin writes cert.pem before it serves.
+        depends_on: { admin: { condition: service_healthy } }
+
+    proxy:
+        image: caddy:2.11-alpine
+        restart: unless-stopped
+        ports: ["${HTTP_PORT}:80"]
+        volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
+        networks: [open-shen]
+        depends_on:
+            sdk: { condition: service_healthy }
+            dispatch: { condition: service_healthy }
 
 volumes:
-    data: {}
+    accounts-pg: {}
+    region-pg: {}
+    admin-tls: {}
+EOF
+
+    # NATS reads the token from its env; max_payload is the broker's 10 MiB.
+    cat >"$dir/nats.conf" <<'EOF'
+port: 4222
+http_port: 8222
+max_payload: 10MB
+authorization {
+    token: $NATS_TOKEN
+}
+EOF
+
+    cat >"$dir/Caddyfile" <<'EOF'
+{
+    servers {
+        # Caddy 2.11 drops request headers holding an underscore unless they're listed here.
+        expected_underscore_headers x-rpc-device_id
+    }
+}
+
+:80 {
+    request_header -CF-Connecting-IP
+    @dispatch path /query_region_list /query_cur_region /query_cur_region/* /query_security_file
+    reverse_proxy @dispatch dispatch:8081
+    reverse_proxy sdk:8080
+}
 EOF
 
     if [ ! -f "$dir/open-shen.toml" ]; then
@@ -238,12 +441,14 @@ path = "/pack"
 
 [sdk]
 regions = ["main"]
+# The mall's crystal and Welkin tiers come from the pack.
+pack_path = "/pack"
 
 [sdk.http]
 listen = "0.0.0.0:8080"
 
-[sdk.database]
-url = "sqlite:///data/accounts.db"
+[dispatch.http]
+listen = "0.0.0.0:8081"
 
 [dispatch.regions.main]
 title = "Open Shen"
@@ -255,18 +460,16 @@ listen = "0.0.0.0:22102"
 
 [multi]
 services = ["mail", "social", "offline", "activity", "blueprint", "mp", "match", "gcg"]
-
-[dbgate.database]
-url = "sqlite:///data/region-main.db"
-
-[game]
 EOF
     fi
 
     say "Starting Open Shen (the first start loads the resources, give it a minute)"
-    $DOCKER compose -f "$dir/compose.yaml" pull --quiet ||
-        $DOCKER image inspect "$IMAGE" >/dev/null 2>&1 ||
-        die "couldn't download the server image $IMAGE"
+    if ! $DOCKER compose -f "$dir/compose.yaml" pull --quiet; then
+        for image in $($DOCKER compose -f "$dir/compose.yaml" config --images); do
+            $DOCKER image inspect "$image" >/dev/null 2>&1 || $DOCKER pull -q "$image" >/dev/null ||
+                die "couldn't download the server image $image"
+        done
+    fi
     $DOCKER compose -f "$dir/compose.yaml" up -d --wait ||
         die "Open Shen didn't come up; see: $DOCKER compose -f $dir/compose.yaml logs"
     rm -rf "$work"

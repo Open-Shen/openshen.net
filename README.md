@@ -182,10 +182,11 @@ docker compose -f compose.yaml -f compose.local.yaml up --build
 5. Deploy. NGINX sends `www` to the apex, maps `autopatch.` onto the API, and sends `one.` to the
    installer for the visitor's system (Windows, or Linux x86-64), else to the downloads page.
    `curl` and `wget` get `deploy/install.sh` instead, which sets up a server in Docker:
-   `curl -fsSL https://one.openshen.net | sh`. It asks its questions on the terminal, or takes
-   the defaults when there is none (or `OPEN_SHEN_YES=1`). `OPEN_SHEN_DIR`, `OPEN_SHEN_HOST`,
-   `OPEN_SHEN_HTTP_PORT` and `OPEN_SHEN_GAME_PORT` preset the answers, and `OPEN_SHEN_IMAGE`
-   picks the image.
+   `curl -fsSL https://one.openshen.net | sh`. It writes a Compose stack with one container per
+   server, asks its questions on the terminal, or takes the defaults when there is none (or
+   `OPEN_SHEN_YES=1`). `OPEN_SHEN_DIR`, `OPEN_SHEN_HOST`, `OPEN_SHEN_HTTP_PORT` and
+   `OPEN_SHEN_GAME_PORT` preset the answers; `OPEN_SHEN_REGISTRY` and `OPEN_SHEN_TAG` pick the
+   images (`<registry>/open-shen-<server>:<tag>`).
 
 The site sits behind Cloudflare. Use SSL/TLS mode **Full (strict)**, since Coolify's certificates
 are real. NGINX logs the visitor's address from `CF-Connecting-IP`, so only let Cloudflare's
