@@ -37,6 +37,7 @@ function view(a: Row) {
         email: a.email,
         email_verified: a.verified,
         has_password: a.password !== "",
+        username_chosen: !a.username.startsWith("discord-"),
         created_at_ms: a.created,
         ban: process.env.MOCK_BANNED ? { permanent: false, until_ms: Date.now() + 86_400_000, reason: "Testing bans" } : null,
         deletion: a.deletedAt ? { deleted_at_ms: a.deletedAt, purge_after_ms: a.deletedAt + GRACE_MS } : null,
@@ -165,7 +166,7 @@ async function handle(req: Request): Promise<Response> {
             if (!/^[\w.@+-]{3,64}$/.test(body.username ?? "")) return fail(400, "invalid_username", { reason: "bad characters" });
             const taken = find(body.username);
             if (taken && taken !== me) return fail(409, "username_taken");
-            me.username = body.username;
+            me.username = body.username.toLowerCase();
             return Response.json(view(me));
         }
         case "POST /account/delete": {

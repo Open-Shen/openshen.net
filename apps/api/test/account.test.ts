@@ -13,6 +13,7 @@ const account = {
     email: "t@example.com",
     email_verified: false,
     has_password: true,
+    username_chosen: true,
     created_at_ms: 1,
     ban: null,
     deletion: null,

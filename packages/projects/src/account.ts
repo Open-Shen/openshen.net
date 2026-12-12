@@ -76,6 +76,7 @@ export interface Account {
     email: string | null;
     email_verified: boolean;
     has_password: boolean;
+    username_chosen: boolean;
     created_at_ms: number;
     ban: Ban | null;
     deletion: Deletion | null;

@@ -105,8 +105,7 @@ export function AccountView() {
     }
 
     const { account, identities } = loaded;
-    // Social sign-up names the account `<provider>-<random>` until the player picks one.
-    const autoNamed = Array.isArray(identities) && identities.some((i) => account.username.startsWith(`${i.provider}-`));
+    const autoNamed = account.username_chosen === false;
     return (
         <div className="account">
             {banner?.kind === "success" && <Notice kind="success">{banner.text}</Notice>}
