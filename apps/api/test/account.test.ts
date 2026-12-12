@@ -268,6 +268,22 @@ describe("account routes", () => {
     });
 });
 
+describe("game sign-in tickets", () => {
+    test("a ticket needs the session and the key, and only the ticket comes back", async () => {
+        const h = harness({
+            [`POST ${SDK}/game-login/tickets`]: () => Response.json({ ticket: "tkt", expires_at_ms: 2 }, { status: 201 }),
+        });
+        const none = await h.send("/api/account/game-ticket", { method: "POST" });
+        expect(none.status).toBe(401);
+        expect(h.calls).toHaveLength(0);
+        const res = await h.send("/api/account/game-ticket", { method: "POST", headers: { cookie: "os_session=s" } });
+        expect(await res.json()).toEqual({ ticket: "tkt" });
+        const headers = new Headers(h.calls[0]!.init?.headers);
+        expect(headers.get("x-api-key")).toBe("secret-key");
+        expect(headers.get("authorization")).toBe("Bearer s");
+    });
+});
+
 describe("discord sign-in", () => {
     const discordOk = {
         "POST https://discord.com/api/oauth2/token": () => Response.json({ access_token: "dat" }),
@@ -345,6 +361,6 @@ describe("discord sign-in", () => {
         const h = harness(discordOk);
         const { cookie, state } = await start(h, "mode=game&locale=en");
         const res = await h.send(`/api/auth/discord/callback?error=access_denied&state=${state}`, { headers: { cookie } });
-        expect(res.headers.get("location")).toBe("/en/login/game/?error=oauth_cancelled");
+        expect(res.headers.get("location")).toBe("/en/game-login/?error=oauth_cancelled");
     });
 });

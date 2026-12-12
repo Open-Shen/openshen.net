@@ -83,6 +83,26 @@ export function providerName(m: Messages, provider: string): string {
     return provider === "discord" ? m.account.providerDiscord : provider;
 }
 
+/** The game's local listener: exactly `http://127.0.0.1:<port>/callback/`, anything else is refused. */
+export function gameCallback(raw: string | null): string | null {
+    const match = /^http:\/\/127\.0\.0\.1:([1-9][0-9]{0,4})\/callback\/$/.exec(raw ?? "");
+    return match && Number(match[1]) <= 65535 ? raw : null;
+}
+
+/** Hands the ticket to the game; false if the game turned it down. */
+export async function deliverTicket(url: string): Promise<boolean> {
+    let res: Response;
+    try {
+        // No timeout: it waits on the local-network prompt, and a retry would spend the ticket twice.
+        res = await fetch(url, { mode: "cors", cache: "no-store" });
+    } catch {
+        // The browser wouldn't let us reach the game, so we go there instead.
+        window.location.assign(url);
+        return true;
+    }
+    return res.ok;
+}
+
 export function discordUrl(locale: Locale, mode: "signin" | "link" | "game", reactivate = false): string {
     const query = new URLSearchParams({ mode, locale });
     if (reactivate) query.set("reactivate", "1");

@@ -81,7 +81,7 @@ async function handle(req: Request): Promise<Response> {
     const me = accounts.find((a) => a.id === sessions.get(bearer ?? ""));
     const keyOk = req.headers.get("x-api-key") === KEY;
     const route = `${req.method} ${path}`;
-    const needsKey = ["/password-reset/tokens", "/email/verification-tokens", "/email/change-tokens", "/social/sign-in", "/social/link"];
+    const needsKey = ["/game-login/tickets", "/password-reset/tokens", "/email/verification-tokens", "/email/change-tokens", "/social/sign-in", "/social/link"];
     if (needsKey.includes(path) && !keyOk) return fail(401, "invalid_api_key");
 
     switch (route) {
@@ -145,6 +145,8 @@ async function handle(req: Request): Promise<Response> {
 
     if (!me) return fail(401, "invalid_session");
     switch (route) {
+        case "POST /game-login/tickets":
+            return Response.json({ ticket: `ticket-${me.id}-${token().slice(0, 8)}`, expires_at_ms: Date.now() + 120_000 }, { status: 201 });
         case "GET /account":
             return Response.json(view(me));
         case "POST /logout":

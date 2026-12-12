@@ -208,6 +208,18 @@ export function accountRoutes({ settings, sdk, sendMail, now = Date.now }: Accou
             set.status = 204;
             return "";
         })
+        .post("/game-ticket", async ({ request, set }) => {
+            const session = readCookie(request, SESSION_COOKIE);
+            if (!session) return fail(set, 401, { code: "invalid_session" });
+            // ponytail: shape assumed until the service's ticket route lands; adjust to its spec.
+            const result = await sdk<{ ticket: string }>("/game-login/tickets", {
+                key: true,
+                session,
+                forwardedFor: clientIp(request),
+            });
+            if (!result.ok) return relay(set, result);
+            return { ticket: result.data.ticket };
+        })
         .post("/password-reset/request", async ({ body, request, set }) => {
             if (!sendMail) return fail(set, 404, { code: "not_configured" });
             const email = str(body, "email")?.trim();

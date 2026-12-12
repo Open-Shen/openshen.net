@@ -28,13 +28,13 @@ function safeLocale(value: unknown): string {
 /** Where each mode starts from, so an error lands back on the page that sent the player. */
 function startPage(mode: Mode, locale: string): string {
     if (mode === "link") return `/${locale}/account/`;
-    if (mode === "game") return `/${locale}/login/game/`;
+    if (mode === "game") return `/${locale}/game-login/`;
     return `/${locale}/login/`;
 }
 
 function successPage(mode: Mode, locale: string): string {
     if (mode === "link") return `/${locale}/account/?linked=discord`;
-    if (mode === "game") return `/${locale}/login/game/done/`;
+    if (mode === "game") return `/${locale}/game-login/?continue=1`;
     return `/${locale}/account/`;
 }
 

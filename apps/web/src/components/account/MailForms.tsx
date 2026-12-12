@@ -1,13 +1,11 @@
 "use client";
 
-import type { AccountErrorCode } from "@openshen/projects";
 import Link from "next/link";
 import { useState } from "react";
 import { fmt } from "@/i18n/format";
-import { accountApi, discordUrl, isKnownCode, tokenFromHash } from "@/lib/account";
+import { accountApi, tokenFromHash } from "@/lib/account";
 import { useSite } from "../SiteContext";
 import {
-    DiscordButton,
     ErrorNotice,
     Field,
     Notice,
@@ -123,27 +121,6 @@ export function RedeemForm({ kind }: { kind: "reset" | "verify" | "change" }) {
                     <Submit busy={busy}>{submitLabel}</Submit>
                 </div>
             </form>
-        </div>
-    );
-}
-
-/** Where the game's social buttons land. The hand-back to the client isn't wired up yet. */
-export function GameLogin() {
-    const { m, locale } = useSite();
-    const config = useAccountConfig();
-    const [error] = useState<AccountErrorCode | null>(() => {
-        const code = new URLSearchParams(window.location.search).get("error");
-        return isKnownCode(code) ? code : null;
-    });
-    useCleanAddress();
-    return (
-        <div className="account-form">
-            {error && <ErrorNotice error={{ code: error }} />}
-            {config?.discord === false ? (
-                <Notice kind="info">{m.account.errors.not_configured}</Notice>
-            ) : (
-                <DiscordButton href={discordUrl(locale, "game")} label={m.account.gameButton} />
-            )}
         </div>
     );
 }

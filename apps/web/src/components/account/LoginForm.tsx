@@ -4,37 +4,29 @@ import type { AccountError } from "@openshen/projects";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { fmt, rich } from "@/i18n/format";
-import { accountApi, discordUrl, formatDateTime, isKnownCode } from "@/lib/account";
+import { rich } from "@/i18n/format";
+import { accountApi, discordUrl } from "@/lib/account";
 import { useSite } from "../SiteContext";
 import {
+    DeletedPanel,
     DiscordButton,
     ErrorNotice,
     Field,
     Notice,
     Or,
     Submit,
-    focusOnMount,
     formValues,
+    landingError,
     useAccountConfig,
     useCleanAddress,
     useSubmit,
+    type Deleted,
 } from "./Form";
-
-/** A deleted account found at sign-in: how it signed in decides how it comes back. */
-type Deleted = { purgeAfterMs: number | null; via: "password" | "discord"; identifier?: string; password?: string };
 
 /** The Discord callback and sign-out land here with what happened in the query. */
 function readLanding(): { error: AccountError | null; deleted: Deleted | null; signedOut: boolean } {
     const query = new URLSearchParams(window.location.search);
-    const code = query.get("error");
-    const purge = Number(query.get("purge_after_ms")) || null;
-    const signedOut = query.has("signed_out");
-    if (!isKnownCode(code)) return { error: null, deleted: null, signedOut };
-    if (code === "account_deleted" && query.get("via") === "discord") {
-        return { error: null, deleted: { purgeAfterMs: purge, via: "discord" }, signedOut };
-    }
-    return { error: { code, details: purge ? { purge_after_ms: purge } : undefined }, deleted: null, signedOut };
+    return { ...landingError(query), signedOut: query.has("signed_out") };
 }
 
 export function LoginForm() {
@@ -80,28 +72,7 @@ export function LoginForm() {
         });
     }
 
-    if (deleted) {
-        return (
-            <div className="account-form">
-                <div className="panel">
-                    <h2 className="panel__title" tabIndex={-1} ref={focusOnMount}>
-                        {a.deletedHeading}
-                    </h2>
-                    <p>{deleted.purgeAfterMs ? fmt(a.deletedText, { date: formatDateTime(locale, deleted.purgeAfterMs) }) : m.account.errors.deletedSoon}</p>
-                    <ErrorNotice error={error} />
-                    <div className="btn-row">
-                        {deleted.via === "discord" ? (
-                            <DiscordButton href={discordUrl(locale, "signin", true)} label={a.reactivateDiscord} />
-                        ) : (
-                            <button type="button" className="btn btn--primary" onClick={reactivate} disabled={busy} aria-busy={busy}>
-                                {busy ? a.working : a.reactivate}
-                            </button>
-                        )}
-                    </div>
-                </div>
-            </div>
-        );
-    }
+    if (deleted) return <DeletedPanel deleted={deleted} mode="signin" busy={busy} error={error} onReactivate={reactivate} />;
 
     return (
         <div className="account-form">

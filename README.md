@@ -61,8 +61,9 @@ each file. Without any of these the checksum control is not shown for that file.
 
 The site is also the account website of the Open Shen public demo server (`sdk.openshen.net`,
 `dispatch.openshen.net`): `/{lang}/login/`, `/register/`, `/account/`, `/forgot-password/`,
-`/reset-password/`, `/verify-email/`, `/change-email/` and `/login/game/`, the landing the game's
-social buttons will open. The pages are static; the API service answers `/api/account/` and
+`/reset-password/`, `/verify-email/`, `/change-email/` and `/game-login/`. The game's social
+sign-in buttons reach that last one through the account service's redirect: it signs the player in,
+asks the service for a one-time ticket and hands it to the game's listener on `127.0.0.1`. The pages are static; the API service answers `/api/account/` and
 `/api/auth/discord`, and calls the account service's `/api/v1` from the server.
 
 - The web session lives in an `HttpOnly` cookie scoped to `/api/`; the browser never sees it, and

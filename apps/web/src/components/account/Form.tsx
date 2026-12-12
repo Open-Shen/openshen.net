@@ -3,7 +3,8 @@
 import type { AccountConfig, AccountError } from "@openshen/projects";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode } from "react";
-import { accountApi, errorText } from "@/lib/account";
+import { fmt } from "@/i18n/format";
+import { accountApi, discordUrl, errorText, formatDateTime, isKnownCode } from "@/lib/account";
 import { Icon } from "../Icon";
 import { useSite } from "../SiteContext";
 
@@ -47,6 +48,57 @@ export function Notice({ kind, children }: { kind: "error" | "success" | "info";
 
 /** A ref for whatever replaces a form, so focus doesn't fall back to the page. */
 export const focusOnMount = (element: HTMLElement | null) => element?.focus();
+
+/** A deleted account found at sign-in: how it signed in decides how it comes back. */
+export type Deleted = { purgeAfterMs: number | null; via: "password" | "discord"; identifier?: string; password?: string };
+
+/** The Discord callback lands with what happened in the query. */
+export function landingError(query: URLSearchParams): { error: AccountError | null; deleted: Deleted | null } {
+    const code = query.get("error");
+    const purge = Number(query.get("purge_after_ms")) || null;
+    if (!isKnownCode(code)) return { error: null, deleted: null };
+    if (code === "account_deleted" && query.get("via") === "discord") {
+        return { error: null, deleted: { purgeAfterMs: purge, via: "discord" } };
+    }
+    return { error: { code, details: purge ? { purge_after_ms: purge } : undefined }, deleted: null };
+}
+
+export function DeletedPanel({
+    deleted,
+    mode,
+    busy,
+    error,
+    onReactivate,
+}: {
+    deleted: Deleted;
+    mode: "signin" | "game";
+    busy: boolean;
+    error: AccountError | null;
+    onReactivate: () => void;
+}) {
+    const { m, locale } = useSite();
+    const a = m.account;
+    return (
+        <div className="account-form">
+            <div className="panel">
+                <h2 className="panel__title" tabIndex={-1} ref={focusOnMount}>
+                    {a.deletedHeading}
+                </h2>
+                <p>{deleted.purgeAfterMs ? fmt(a.deletedText, { date: formatDateTime(locale, deleted.purgeAfterMs) }) : a.errors.deletedSoon}</p>
+                <ErrorNotice error={error} />
+                <div className="btn-row">
+                    {deleted.via === "discord" ? (
+                        <DiscordButton href={discordUrl(locale, mode, true)} label={a.reactivateDiscord} />
+                    ) : (
+                        <button type="button" className="btn btn--primary" onClick={onReactivate} disabled={busy} aria-busy={busy}>
+                            {busy ? a.working : a.reactivate}
+                        </button>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+}
 
 export function ErrorNotice({ error }: { error: AccountError | null }) {
     const { m, locale } = useSite();
