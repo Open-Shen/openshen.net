@@ -5,7 +5,9 @@ import { cachedLoader, type CachedLoader } from "./cache";
 import { loadConfig } from "./config";
 import { createGitHubClient } from "./github";
 import { createGitLabClient } from "./gitlab";
+import { createMailer } from "./mail";
 import { loadReleases } from "./releases";
+import { createSdk } from "./sdk";
 
 const config = loadConfig();
 const github = createGitHubClient({
@@ -41,6 +43,11 @@ const app = createApp({
         }
     },
     version: pkg.version,
+    account: {
+        settings: config.account,
+        sdk: createSdk(config.account),
+        sendMail: createMailer(config.account),
+    },
 }).listen({
     hostname: config.host,
     port: config.port,
@@ -49,6 +56,12 @@ const app = createApp({
 console.log(
     `[api] openshen.net release API ${pkg.version} on http://${config.host}:${config.port}` +
         (config.githubToken ? " (GitHub token set)" : " (no GitHub token: 60 requests an hour)"),
+);
+console.log(
+    `[api] accounts on ${config.account.sdkUrl}: ` +
+        `api key ${config.account.sdkApiKey ? "set" : "missing"}, ` +
+        `discord ${config.account.discord ? "on" : "off"}, mail ${config.account.mail ? "on" : config.account.mailDryRun ? "dry run" : "off"}, ` +
+        `turnstile ${config.account.turnstileSiteKey ? "on" : "off"}`,
 );
 
 // Warm the cache so the first visitor does not wait for GitHub.

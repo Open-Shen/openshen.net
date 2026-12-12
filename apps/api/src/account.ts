@@ -1,0 +1,265 @@
+import { Elysia } from "elysia";
+import type { Account, AccountConfig, AccountError, Identity } from "@openshen/projects";
+import type { AccountSettings } from "./config";
+import { createLimiter, type MailKind, type SendMail } from "./mail";
+import { cookie, readCookie, type Sdk, type SdkResult } from "./sdk";
+
+export const SESSION_COOKIE = "os_session";
+
+type SetLike = { status?: number | string; headers: Record<string, unknown> };
+type Session = { token: string; expires_at_ms: number };
+type OneTimeToken = { account_id: number; email: string; token: string; expires_at_ms: number };
+
+export interface AccountRouteOptions {
+    settings: AccountSettings;
+    sdk: Sdk;
+    sendMail?: SendMail;
+    now?: () => number;
+}
+
+export function str(body: unknown, key: string): string | undefined {
+    const value = typeof body === "object" && body !== null ? (body as Record<string, unknown>)[key] : undefined;
+    return typeof value === "string" ? value : undefined;
+}
+
+/** Mail links land on the page language the player used; anything odd falls back to English. */
+export function localeOf(body: unknown): string {
+    const locale = str(body, "locale");
+    return locale && /^[a-z]{2}(?:-[a-z]{4})?$/.test(locale) ? locale : "en";
+}
+
+export function fail(set: SetLike, status: number, error: AccountError, retryAfter?: string | null) {
+    set.status = status;
+    if (retryAfter) set.headers["retry-after"] = retryAfter;
+    return error;
+}
+
+export function sessionCookie(settings: AccountSettings, session: Session | null, now: number): string {
+    const secure = settings.siteUrl.startsWith("https:");
+    if (!session) return cookie(SESSION_COOKIE, "", { path: "/api/", maxAge: 0, secure });
+    return cookie(SESSION_COOKIE, session.token, {
+        path: "/api/",
+        maxAge: (session.expires_at_ms - now) / 1000,
+        secure,
+    });
+}
+
+const bad = (set: SetLike) => fail(set, 400, { code: "bad_request" });
+
+export function accountRoutes({ settings, sdk, sendMail, now = Date.now }: AccountRouteOptions) {
+    // Per address stops mail bombing one inbox; the global cap bounds what a botnet costs us.
+    const perAddress = createLimiter(3, 60 * 60_000);
+    const global = createLimiter(200, 60 * 60_000);
+    const config: AccountConfig = {
+        discord: settings.discord !== undefined,
+        mail: sendMail !== undefined,
+        turnstileSiteKey: settings.turnstileSiteKey ?? null,
+    };
+
+    /** Passes the service's refusal on as is, and drops our cookie once the session is dead. */
+    function relay(set: SetLike, result: Extract<SdkResult<unknown>, { ok: false }>) {
+        if (result.error.code === "invalid_session") set.headers["set-cookie"] = sessionCookie(settings, null, now());
+        return fail(set, result.status, result.error, result.retryAfter);
+    }
+
+    function signedIn(set: SetLike, result: SdkResult<{ account: Account; session: Session }>) {
+        if (!result.ok) return relay(set, result);
+        set.status = result.status;
+        set.headers["set-cookie"] = sessionCookie(settings, result.data.session, now());
+        return { account: result.data.account };
+    }
+
+    function limited(set: SetLike, address: string) {
+        const wait = Math.max(global.take("all", now()), perAddress.take(address.trim().toLowerCase(), now()));
+        return wait > 0 ? fail(set, 429, { code: "rate_limited", details: { retry_after_secs: wait } }, String(wait)) : null;
+    }
+
+    async function mail(set: SetLike, kind: MailKind, page: string, locale: string, issued: OneTimeToken) {
+        const link = `${settings.siteUrl}/${locale}/${page}/#${issued.token}`;
+        const sent = await sendMail!({ kind, to: issued.email, link, expiresAtMs: issued.expires_at_ms });
+        if (!sent) return fail(set, 503, { code: "unavailable" });
+        console.info(`[account] ${kind} mail for account ${issued.account_id}`);
+        set.status = 202;
+        return { email: issued.email };
+    }
+
+    return new Elysia({ prefix: "/account" })
+        .onBeforeHandle(({ request, set }) => {
+            set.headers["cache-control"] = "no-store";
+            // SameSite=Lax still lets a sibling subdomain post with our cookie; the origin check doesn't.
+            const origin = request.headers.get("origin");
+            if (request.method !== "GET" && request.method !== "HEAD" && origin && origin !== settings.siteUrl) {
+                return fail(set, 403, { code: "bad_origin" });
+            }
+        })
+        .onError(({ code, set }) => {
+            if (code === "PARSE") return fail(set, 400, { code: "bad_request" });
+        })
+        .get("/config", () => config)
+        .get("/me", async ({ request, set }) => {
+            const session = readCookie(request, SESSION_COOKIE);
+            if (!session) return fail(set, 401, { code: "invalid_session" });
+            const result = await sdk<Account>("/account", { method: "GET", session });
+            return result.ok ? { account: result.data } : relay(set, result);
+        })
+        .post("/register", async ({ body, request, set }) => {
+            const username = str(body, "username");
+            const password = str(body, "password");
+            const email = str(body, "email")?.trim();
+            const captcha = str(body, "captcha");
+            if (username === undefined || password === undefined) return bad(set);
+            const request_ = { username, password, ...(email ? { email } : {}), ...(captcha ? { captcha } : {}) };
+            const forwardedFor = request.headers.get("x-forwarded-for");
+            return signedIn(set, await sdk("/register", { body: request_, forwardedFor }));
+        })
+        .post("/login", async ({ body, request, set }) => {
+            const identifier = str(body, "identifier");
+            const password = str(body, "password");
+            if (identifier === undefined || password === undefined) return bad(set);
+            const forwardedFor = request.headers.get("x-forwarded-for");
+            return signedIn(set, await sdk("/login", { body: { identifier, password }, forwardedFor }));
+        })
+        .post("/reactivate", async ({ body, request, set }) => {
+            const identifier = str(body, "identifier");
+            const password = str(body, "password");
+            if (identifier === undefined || password === undefined) return bad(set);
+            const forwardedFor = request.headers.get("x-forwarded-for");
+            return signedIn(set, await sdk("/account/reactivate", { body: { identifier, password }, forwardedFor }));
+        })
+        .post("/logout", async ({ request, set }) => {
+            const session = readCookie(request, SESSION_COOKIE);
+            set.headers["set-cookie"] = sessionCookie(settings, null, now());
+            // Signing out works even if the service is down: the cookie is gone either way.
+            if (session) await sdk("/logout", { session, forwardedFor: request.headers.get("x-forwarded-for") });
+            set.status = 204;
+            return "";
+        })
+        .post("/password", async ({ body, request, set }) => {
+            const session = readCookie(request, SESSION_COOKIE);
+            if (!session) return fail(set, 401, { code: "invalid_session" });
+            const newPassword = str(body, "new_password");
+            const current = str(body, "current_password");
+            if (newPassword === undefined) return bad(set);
+            const result = await sdk<{ session: Session }>("/account/password", {
+                session,
+                body: { new_password: newPassword, ...(current !== undefined ? { current_password: current } : {}) },
+                forwardedFor: request.headers.get("x-forwarded-for"),
+            });
+            if (!result.ok) return relay(set, result);
+            // A change ends every web session, ours included, and hands back a fresh one.
+            set.headers["set-cookie"] = sessionCookie(settings, result.data.session, now());
+            return { changed: true };
+        })
+        .post("/delete", async ({ body, request, set }) => {
+            const session = readCookie(request, SESSION_COOKIE);
+            if (!session) return fail(set, 401, { code: "invalid_session" });
+            const current = str(body, "current_password");
+            const result = await sdk<Account>("/account/delete", {
+                session,
+                body: current !== undefined ? { current_password: current } : {},
+                forwardedFor: request.headers.get("x-forwarded-for"),
+            });
+            if (!result.ok) return relay(set, result);
+            set.headers["set-cookie"] = sessionCookie(settings, null, now());
+            set.status = 202;
+            return { account: result.data };
+        })
+        .get("/identities", async ({ request, set }) => {
+            const session = readCookie(request, SESSION_COOKIE);
+            if (!session) return fail(set, 401, { code: "invalid_session" });
+            const result = await sdk<{ identities: Identity[] }>("/account/identities", {
+                method: "GET",
+                session,
+                forwardedFor: request.headers.get("x-forwarded-for"),
+            });
+            return result.ok ? result.data : relay(set, result);
+        })
+        .delete("/identities/:provider/:subject", async ({ params, request, set }) => {
+            const session = readCookie(request, SESSION_COOKIE);
+            if (!session) return fail(set, 401, { code: "invalid_session" });
+            const path = `/account/identities/${encodeURIComponent(params.provider)}/${encodeURIComponent(params.subject)}`;
+            const result = await sdk(path, {
+                method: "DELETE",
+                session,
+                forwardedFor: request.headers.get("x-forwarded-for"),
+            });
+            if (!result.ok) return relay(set, result);
+            set.status = 204;
+            return "";
+        })
+        .post("/password-reset/request", async ({ body, set }) => {
+            if (!sendMail) return fail(set, 404, { code: "not_configured" });
+            const email = str(body, "email")?.trim();
+            if (!email) return bad(set);
+            const blocked = limited(set, email);
+            if (blocked) return blocked;
+            const result = await sdk<OneTimeToken>("/password-reset/tokens", { key: true, body: { email } });
+            if (!result.ok) {
+                // Same answer for a stranger's address as for a real one, so nobody can probe.
+                const silent = result.error.code === "account_not_found" || result.error.code === "account_deleted";
+                if (!silent) return fail(set, result.status, result.error, result.retryAfter);
+                set.status = 202;
+                return { email };
+            }
+            const sent = await mail(set, "password-reset", "reset-password", localeOf(body), result.data);
+            return "code" in sent ? sent : { email };
+        })
+        .post("/password-reset", async ({ body, request, set }) => {
+            const token = str(body, "token");
+            const newPassword = str(body, "new_password");
+            if (!token || newPassword === undefined) return bad(set);
+            const result = await sdk("/password-reset", {
+                body: { token, new_password: newPassword },
+                forwardedFor: request.headers.get("x-forwarded-for"),
+            });
+            if (!result.ok) return relay(set, result);
+            set.status = 204;
+            return "";
+        })
+        .post("/email/verification", async ({ body, request, set }) => {
+            if (!sendMail) return fail(set, 404, { code: "not_configured" });
+            const session = readCookie(request, SESSION_COOKIE);
+            if (!session) return fail(set, 401, { code: "invalid_session" });
+            const me = await sdk<Account>("/account", { method: "GET", session });
+            if (!me.ok) return relay(set, me);
+            if (!me.data.email) return fail(set, 409, { code: "no_email" });
+            const blocked = limited(set, me.data.email);
+            if (blocked) return blocked;
+            const result = await sdk<OneTimeToken>("/email/verification-tokens", { key: true, session });
+            if (!result.ok) return relay(set, result);
+            return mail(set, "verify-email", "verify-email", localeOf(body), result.data);
+        })
+        .post("/email/verify", async ({ body, request, set }) => {
+            const token = str(body, "token");
+            if (!token) return bad(set);
+            const result = await sdk("/email/verify", { body: { token }, forwardedFor: request.headers.get("x-forwarded-for") });
+            if (!result.ok) return relay(set, result);
+            set.status = 204;
+            return "";
+        })
+        .post("/email/change-request", async ({ body, request, set }) => {
+            if (!sendMail) return fail(set, 404, { code: "not_configured" });
+            const session = readCookie(request, SESSION_COOKIE);
+            if (!session) return fail(set, 401, { code: "invalid_session" });
+            const newEmail = str(body, "new_email")?.trim();
+            const current = str(body, "current_password");
+            if (!newEmail) return bad(set);
+            const blocked = limited(set, newEmail);
+            if (blocked) return blocked;
+            const result = await sdk<OneTimeToken>("/email/change-tokens", {
+                key: true,
+                session,
+                body: { new_email: newEmail, ...(current !== undefined ? { current_password: current } : {}) },
+            });
+            if (!result.ok) return relay(set, result);
+            return mail(set, "change-email", "change-email", localeOf(body), result.data);
+        })
+        .post("/email/change", async ({ body, request, set }) => {
+            const token = str(body, "token");
+            if (!token) return bad(set);
+            const result = await sdk("/email/change", { body: { token }, forwardedFor: request.headers.get("x-forwarded-for") });
+            if (!result.ok) return relay(set, result);
+            set.status = 204;
+            return "";
+        });
+}

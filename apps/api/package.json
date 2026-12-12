@@ -8,6 +8,7 @@
         "start": "bun src/index.ts",
         "test": "bun test",
         "mock:github": "bun scripts/mock-github.ts",
+        "mock:sdk": "bun scripts/mock-sdk.ts",
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {

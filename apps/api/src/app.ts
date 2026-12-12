@@ -1,6 +1,9 @@
 import { Elysia } from "elysia";
 import { projects, releasesPageUrl, type ProjectId, type ReleasesResponse } from "@openshen/projects";
+import { accountRoutes, type AccountRouteOptions } from "./account";
 import { autopatchRoutes, type AutopatchRelease, type StreamId } from "./autopatch";
+import { discordRoutes } from "./discord";
+import type { Fetch } from "./sdk";
 
 export interface AppOptions {
     getReleases: () => Promise<ReleasesResponse>;
@@ -8,10 +11,12 @@ export interface AppOptions {
     /** Fetches a release file for the renaming proxy. */
     download?: (url: string) => Promise<Response>;
     version: string;
+    /** The account pages' backend. Left out, the release API runs alone. */
+    account?: AccountRouteOptions & { fetch?: Fetch };
 }
 
-export function createApp({ getReleases, getStream, download = (url) => fetch(url), version }: AppOptions) {
-    return new Elysia({ prefix: "/api" })
+export function createApp({ getReleases, getStream, download = (url) => fetch(url), version, account }: AppOptions) {
+    const app = new Elysia({ prefix: "/api" })
         .onAfterHandle(({ set }) => {
             set.headers["x-content-type-options"] = "nosniff";
         })
@@ -70,12 +75,13 @@ export function createApp({ getReleases, getStream, download = (url) => fetch(ur
             if (length && !upstream.headers.has("content-encoding")) headers["content-length"] = length;
             return new Response(upstream.body, { headers });
         })
-        .use(autopatchRoutes(getStream))
-        .onError(({ code, set }) => {
-            if (code === "NOT_FOUND") {
-                set.status = 404;
-                set.headers["cache-control"] = "no-store";
-                return { error: "Not found." };
-            }
-        });
+        .use(autopatchRoutes(getStream));
+    if (account) app.use(accountRoutes(account)).use(discordRoutes(account));
+    return app.onError(({ code, set }) => {
+        if (code === "NOT_FOUND") {
+            set.status = 404;
+            set.headers["cache-control"] = "no-store";
+            return { error: "Not found." };
+        }
+    });
 }

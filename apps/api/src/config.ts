@@ -11,6 +11,23 @@ export interface Config {
     partialTtlMs: number;
     /** Timeout for each request to GitHub. */
     timeoutMs: number;
+    account: AccountSettings;
+}
+
+export interface AccountSettings {
+    /** The site's own origin: OAuth redirects, mail links and the request origin check use it. */
+    siteUrl: string;
+    /** The account service's `/api/v1` base. */
+    sdkUrl: string;
+    /** Never sent to the browser. Without it, Discord and mail flows are off. */
+    sdkApiKey: string | undefined;
+    discord: { clientId: string; clientSecret: string } | undefined;
+    turnstileSiteKey: string | undefined;
+    /** Resend's HTTP API. Without it, password reset and email flows are hidden. */
+    mail: { resendApiKey: string; from: string } | undefined;
+    /** Development only: prints mail links instead of sending them. */
+    mailDryRun: boolean;
+    timeoutMs: number;
 }
 
 function int(name: string, fallback: number): number {
@@ -31,5 +48,29 @@ export function loadConfig(): Config {
         ttlMs: int("RELEASES_TTL_SECONDS", 600) * 1000,
         partialTtlMs: int("RELEASES_PARTIAL_TTL_SECONDS", 60) * 1000,
         timeoutMs: int("GITHUB_TIMEOUT_MS", 8000),
+        account: loadAccountSettings(),
+    };
+}
+
+function env(name: string): string | undefined {
+    return process.env[name] || undefined;
+}
+
+export function loadAccountSettings(): AccountSettings {
+    const sdkApiKey = env("SDK_API_KEY");
+    const clientId = env("DISCORD_CLIENT_ID");
+    const clientSecret = env("DISCORD_CLIENT_SECRET");
+    const resendApiKey = env("RESEND_API_KEY");
+    const from = env("MAIL_FROM");
+    return {
+        siteUrl: new URL(env("SITE_URL") ?? "https://openshen.net").origin,
+        sdkUrl: (env("SDK_API_URL") ?? "https://sdk.openshen.net/api/v1").replace(/\/+$/, ""),
+        sdkApiKey,
+        // Both of these need the key: social sign-in and token issue are api-key routes.
+        discord: sdkApiKey && clientId && clientSecret ? { clientId, clientSecret } : undefined,
+        turnstileSiteKey: env("TURNSTILE_SITE_KEY"),
+        mail: sdkApiKey && resendApiKey && from ? { resendApiKey, from } : undefined,
+        mailDryRun: Boolean(sdkApiKey) && env("MAIL_DRY_RUN") === "1",
+        timeoutMs: int("SDK_TIMEOUT_MS", 12000),
     };
 }
