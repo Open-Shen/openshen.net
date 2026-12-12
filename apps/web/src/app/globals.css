@@ -518,6 +518,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .btn--danger:hover { background: color-mix(in srgb, var(--danger) 85%, var(--text)); }
 .btn--discord { --discord: #5865f2; background: var(--discord); color: #fff; justify-self: start; }
 .centered .band__content { margin-inline: auto; text-align: center; }
+.centered .section { padding-block-start: var(--space-5); }
 .centered .text-page { margin-inline: auto; max-inline-size: 26rem; }
 .centered .text-page > p, .centered .account-form > p:not(.or), .centered .account-form > a:not(.btn) { text-align: center; justify-self: center; }
 .centered .btn-row { flex-direction: column; align-items: stretch; text-align: center; }
