@@ -264,7 +264,8 @@ const es: Messages = {
         gameDone: "Sesión iniciada. Vuelve al juego.",
         gameRejected:
             "No se pudo iniciar sesión: el juego rechazó la solicitud. Vuelve a iniciar sesión desde el juego.",
-        gameLocalNetwork: "Si tu navegador pide acceso a dispositivos de tu red local, permítelo.",
+        gameLocalNetwork:
+            "Si tu navegador pide acceso a dispositivos de tu red local, permítelo para que el juego pueda recibir el inicio de sesión.",
         retry: "Reintentar",
         errors: {
             bad_request: "No se pudo completar la solicitud: un valor no es válido.",

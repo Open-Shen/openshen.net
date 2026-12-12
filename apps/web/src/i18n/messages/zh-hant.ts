@@ -260,7 +260,7 @@ const zhHant: Messages = {
         gameSending: "正在登入遊戲…",
         gameDone: "已登入。請返回遊戲。",
         gameRejected: "無法登入：遊戲拒絕了請求。請從遊戲中重新登入。",
-        gameLocalNetwork: "如果瀏覽器要求存取你區域網路中的裝置，請允許。",
+        gameLocalNetwork: "如果瀏覽器要求存取你區域網路中的裝置，請允許，以便遊戲接收登入資訊。",
         retry: "重試",
         errors: {
             bad_request: "無法完成請求：有值無效。",

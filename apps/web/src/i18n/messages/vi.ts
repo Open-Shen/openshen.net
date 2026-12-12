@@ -263,7 +263,8 @@ const vi: Messages = {
         gameSending: "Đang đăng nhập vào game…",
         gameDone: "Đã đăng nhập. Hãy quay lại game.",
         gameRejected: "Không thể đăng nhập: game đã từ chối yêu cầu. Hãy đăng nhập lại từ game.",
-        gameLocalNetwork: "Nếu trình duyệt hỏi quyền truy cập các thiết bị trong mạng cục bộ, hãy cho phép.",
+        gameLocalNetwork:
+            "Nếu trình duyệt hỏi quyền truy cập các thiết bị trong mạng cục bộ, hãy cho phép để trò chơi có thể nhận thông tin đăng nhập.",
         retry: "Thử lại",
         errors: {
             bad_request: "Không thể hoàn tất yêu cầu: có giá trị không hợp lệ.",

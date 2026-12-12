@@ -266,7 +266,8 @@ const fr: Messages = {
         gameSending: "Connexion au jeu…",
         gameDone: "Connecté. Retournez dans le jeu.",
         gameRejected: "Impossible de se connecter : le jeu a refusé la demande. Reconnectez-vous depuis le jeu.",
-        gameLocalNetwork: "Si votre navigateur demande l'accès aux appareils de votre réseau local, autorisez-le.",
+        gameLocalNetwork:
+            "Si votre navigateur demande l'accès aux appareils de votre réseau local, autorisez-le pour que le jeu puisse recevoir la connexion.",
         retry: "Réessayer",
         errors: {
             bad_request: "Impossible de terminer la requête : une valeur n'est pas valide.",

@@ -264,7 +264,8 @@ const id: Messages = {
         gameSending: "Masuk ke gim…",
         gameDone: "Sudah masuk. Kembali ke gim.",
         gameRejected: "Tidak dapat masuk: gim menolak permintaan. Masuk lagi dari gim.",
-        gameLocalNetwork: "Jika browser Anda meminta akses ke perangkat di jaringan lokal Anda, izinkan.",
+        gameLocalNetwork:
+            "Jika browser Anda meminta akses ke perangkat di jaringan lokal Anda, izinkan agar game dapat menerima proses masuk.",
         retry: "Coba lagi",
         errors: {
             bad_request: "Tidak dapat menyelesaikan permintaan: ada nilai yang tidak valid.",

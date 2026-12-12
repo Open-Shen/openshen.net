@@ -266,7 +266,7 @@ const de: Messages = {
         gameRejected:
             "Anmeldung nicht möglich: Das Spiel hat die Anfrage abgelehnt. Melde dich erneut über das Spiel an.",
         gameLocalNetwork:
-            "Wenn dein Browser fragt, ob er auf Geräte in deinem lokalen Netzwerk zugreifen darf, erlaube es.",
+            "Wenn dein Browser fragt, ob er auf Geräte in deinem lokalen Netzwerk zugreifen darf, erlaube es, damit das Spiel die Anmeldung empfangen kann.",
         retry: "Erneut versuchen",
         errors: {
             bad_request: "Die Anfrage konnte nicht abgeschlossen werden: Ein Wert ist ungültig.",

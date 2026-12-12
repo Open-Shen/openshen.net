@@ -264,7 +264,8 @@ const pt: Messages = {
         gameSending: "Entrando no jogo…",
         gameDone: "Você entrou. Volte ao jogo.",
         gameRejected: "Não foi possível entrar: o jogo recusou a solicitação. Entre novamente pelo jogo.",
-        gameLocalNetwork: "Se o navegador pedir acesso a dispositivos da sua rede local, permita.",
+        gameLocalNetwork:
+            "Se o navegador pedir acesso a dispositivos da sua rede local, permita para que o jogo possa receber o login.",
         retry: "Tentar novamente",
         errors: {
             bad_request: "Não foi possível concluir a solicitação: um valor é inválido.",

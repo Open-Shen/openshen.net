@@ -260,7 +260,7 @@ const zhHans: Messages = {
         gameSending: "正在登录游戏…",
         gameDone: "已登录。请返回游戏。",
         gameRejected: "无法登录：游戏拒绝了请求。请从游戏中重新登录。",
-        gameLocalNetwork: "如果浏览器请求访问你本地网络中的设备，请允许。",
+        gameLocalNetwork: "如果浏览器请求访问你本地网络中的设备，请允许，以便游戏接收登录信息。",
         retry: "重试",
         errors: {
             bad_request: "无法完成请求：有值无效。",

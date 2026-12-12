@@ -264,7 +264,8 @@ const tr: Messages = {
         gameSending: "Oyuna giriş yapılıyor…",
         gameDone: "Giriş yapıldı. Oyuna dönün.",
         gameRejected: "Giriş yapılamıyor: oyun isteği reddetti. Oyundan yeniden giriş yapın.",
-        gameLocalNetwork: "Tarayıcınız yerel ağınızdaki cihazlara erişim isterse izin verin.",
+        gameLocalNetwork:
+            "Tarayıcınız yerel ağınızdaki cihazlara erişim isterse oyunun girişi alabilmesi için izin verin.",
         retry: "Tekrar dene",
         errors: {
             bad_request: "İstek tamamlanamıyor: bir değer geçersiz.",

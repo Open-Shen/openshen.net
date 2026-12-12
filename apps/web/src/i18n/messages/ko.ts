@@ -263,7 +263,7 @@ const ko: Messages = {
         gameSending: "게임에 로그인하는 중…",
         gameDone: "로그인했습니다. 게임으로 돌아가세요.",
         gameRejected: "로그인할 수 없습니다. 게임에서 요청을 거부했습니다. 게임에서 다시 로그인하세요.",
-        gameLocalNetwork: "브라우저가 로컬 네트워크의 기기에 접근할지 물으면 허용하세요.",
+        gameLocalNetwork: "브라우저가 로컬 네트워크의 기기에 접근할지 물으면 게임이 로그인 정보를 받을 수 있도록 허용하세요.",
         retry: "다시 시도",
         errors: {
             bad_request: "요청을 완료할 수 없습니다. 올바르지 않은 값이 있습니다.",

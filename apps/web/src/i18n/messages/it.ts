@@ -263,7 +263,8 @@ const it: Messages = {
         gameSending: "Accesso al gioco in corso…",
         gameDone: "Accesso effettuato. Torna al gioco.",
         gameRejected: "Impossibile accedere: il gioco ha rifiutato la richiesta. Accedi di nuovo dal gioco.",
-        gameLocalNetwork: "Se il browser chiede di accedere ai dispositivi della tua rete locale, consentilo.",
+        gameLocalNetwork:
+            "Se il browser chiede di accedere ai dispositivi della tua rete locale, consentilo affinché il gioco possa ricevere l'accesso.",
         retry: "Riprova",
         errors: {
             bad_request: "Impossibile completare la richiesta: un valore non è valido.",

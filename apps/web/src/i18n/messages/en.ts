@@ -269,7 +269,8 @@ const en = {
         gameSending: "Signing in to the game…",
         gameDone: "Signed in. Return to the game.",
         gameRejected: "Unable to sign in: the game refused the request. Sign in again from the game.",
-        gameLocalNetwork: "If your browser asks to access devices on your local network, allow it.",
+        gameLocalNetwork:
+            "If your browser asks to access devices on your local network, allow it so the game can receive the sign-in.",
         retry: "Try Again",
         errors: {
             bad_request: "Unable to complete the request: a value is invalid.",
