@@ -2,8 +2,8 @@ import { Elysia } from "elysia";
 import { projects, type ReleaseFile, type ReleaseSource } from "@openshen/projects";
 import { listReleases, looksPrerelease, versionFromTag, type Clients } from "./releases";
 
-export type StreamId = "bin" | "client" | "compass" | "resources";
-export const streamIds: StreamId[] = ["bin", "client", "compass", "resources"];
+export type StreamId = "bin" | "client" | "compass" | "resources" | "gm";
+export const streamIds: StreamId[] = ["bin", "client", "compass", "resources", "gm"];
 
 interface Stream {
     source: ReleaseSource;
@@ -11,7 +11,7 @@ interface Stream {
     assets: Record<string, string>;
 }
 
-/** Resources has no platform or edition; its one asset sits under this key. */
+/** Resources and GM tools have no platform or edition; their one asset sits under this key. */
 const ANY = "any";
 
 export const streams: Record<StreamId, Stream> = {
@@ -40,6 +40,10 @@ export const streams: Record<StreamId, Stream> = {
     resources: {
         source: { gitlab: "ys4e/open-shen-resources" },
         assets: { [ANY]: "resources.zip" },
+    },
+    gm: {
+        source: { gitlab: "ys4e/open-shen-tools" },
+        assets: { [ANY]: "gm_overlay.dll" },
     },
 };
 
@@ -180,6 +184,7 @@ export function autopatchRoutes(getStream: (id: StreamId) => Promise<AutopatchRe
         .get("/manifest/bin/:platform", ({ params, set }) => manifest("bin", params.platform, set))
         .get("/manifest/compass/:platform", ({ params, set }) => manifest("compass", params.platform, set))
         .get("/manifest/resources", ({ set }) => manifest("resources", ANY, set))
+        .get("/manifest/gm", ({ set }) => manifest("gm", ANY, set))
         .get("/manifest/client", ({ query, set }) =>
             assetFor("client", query.edition) ? manifest("client", query.edition, set) : badEdition(set),
         )
@@ -188,6 +193,7 @@ export function autopatchRoutes(getStream: (id: StreamId) => Promise<AutopatchRe
             download("compass", params.platform, params.version, set),
         )
         .get("/resources/:version", ({ params, set }) => download("resources", ANY, params.version, set))
+        .get("/gm/:version", ({ params, set }) => download("gm", ANY, params.version, set))
         .get("/client/:version", ({ params, query, set }) =>
             assetFor("client", query.edition)
                 ? download("client", query.edition, params.version, set)

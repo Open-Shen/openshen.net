@@ -160,10 +160,19 @@ describe("buildManifest", () => {
     });
 });
 
+const gmSample: AutopatchRelease[] = [
+    {
+        version: "0.1.0",
+        prerelease: false,
+        released: "2026-12-11T00:00:00.000Z",
+        files: { "gm_overlay.dll": { name: "gm_overlay.dll", url: "https://dl.test/gm010", size: 40, sha256: H("9") } },
+    },
+];
+
 describe("autopatch routes", () => {
     const app = createApp({
         getReleases: () => Promise.reject(new Error("unused")),
-        getStream: async (id) => (id === "bin" ? sample : []),
+        getStream: async (id) => (id === "bin" ? sample : id === "gm" ? gmSample : []),
         version: "0.1.0",
     });
     const get = (path: string) => app.handle(new Request(`http://localhost/api/autopatch${path}`));
@@ -204,6 +213,13 @@ describe("autopatch routes", () => {
             expect([path, res.status]).toEqual([path, 404]);
             expect(res.headers.get("cache-control")).toBe("no-store");
         }
+    });
+
+    test("gm serves its one DLL with no platform or edition", async () => {
+        expect((await (await get("/manifest/gm")).json()).latest).toBe("0.1.0");
+        expect((await get("/gm/latest")).headers.get("location")).toBe("https://dl.test/gm010");
+        expect((await get("/gm/0.1.0")).headers.get("cache-control")).toContain("immutable");
+        expect((await get("/gm/9.9.9")).status).toBe(404);
     });
 
     test("400 for a missing or bad edition", async () => {
