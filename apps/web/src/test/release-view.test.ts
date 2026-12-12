@@ -57,7 +57,7 @@ describe("projectView", () => {
         // A project on pre-releases: GitHub's latest address would skip it, so the release list.
         const launcher = { ...unrenamed(projects.launcher), status: "prerelease" as const };
         expect(downloadUrl(launcher, launcher.files[0]!, { kind: "loading" })).toBe(
-            "https://github.com/ys4e/ys-compass/releases",
+            "https://github.com/Open-Shen/ys-compass/releases",
         );
     });
 });

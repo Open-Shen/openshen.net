@@ -94,8 +94,8 @@ export const projects: Record<ProjectId, Project> = {
         id: "launcher",
         icon: "rocket-launch",
         sourceHost: "github",
-        sourceUrl: "https://github.com/ys4e/ys-compass",
-        releases: { github: { owner: "ys4e", repo: "ys-compass" } },
+        sourceUrl: `https://github.com/${GITHUB_ORG}/ys-compass`,
+        releases: { github: { owner: GITHUB_ORG, repo: "ys-compass" } },
         status: "unreleased",
         files: [
             { name: "openshen-launcher-windows-x64.exe", saveAs: "ys-compass.exe", system: "windows", type: "EXE" },
