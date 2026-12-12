@@ -40,7 +40,7 @@ describe("format", () => {
         expect(formatSize("en", 640_000)).toBe("640 kB");
     });
     test("formatDate is long and in UTC", () => {
-        expect(formatDate("en", "2026-12-02T23:30:00Z")).toBe("2 December 2026");
+        expect(formatDate("en", "2026-12-02T23:30:00Z")).toBe("December 2, 2026");
         expect(formatDate("ja", "2026-12-02T00:00:00Z")).toContain("2026");
     });
     test("localizePath swaps the language segment", () => {

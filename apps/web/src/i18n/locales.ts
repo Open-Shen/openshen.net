@@ -18,7 +18,7 @@ export interface LocaleInfo {
 }
 
 export const localeInfo: Record<Locale, LocaleInfo> = {
-    en: { lang: "en", dir: "ltr", name: "English", intl: "en-GB", og: "en_GB" },
+    en: { lang: "en", dir: "ltr", name: "English", intl: "en-US", og: "en_US" },
     "zh-hans": { lang: "zh-Hans", dir: "ltr", name: "简体中文", intl: "zh-Hans", og: "zh_CN" },
     "zh-hant": { lang: "zh-Hant", dir: "ltr", name: "繁體中文", intl: "zh-Hant", og: "zh_TW" },
     ja: { lang: "ja", dir: "ltr", name: "日本語", intl: "ja", og: "ja_JP" },

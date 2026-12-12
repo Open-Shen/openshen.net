@@ -14,15 +14,15 @@ export interface Mail {
 export type SendMail = (mail: Mail) => Promise<boolean>;
 
 const subjects: Record<MailKind, string> = {
-    "password-reset": "Reset your Open Shen password",
-    "verify-email": "Verify your Open Shen email address",
-    "change-email": "Confirm your new Open Shen email address",
+    "password-reset": "Reset Your Open Shen Password",
+    "verify-email": "Verify Your Open Shen Email Address",
+    "change-email": "Confirm Your New Open Shen Email Address",
 };
 
 const intros: Record<MailKind, string> = {
-    "password-reset": "Someone asked to reset the password of the Open Shen account that uses this address.",
-    "verify-email": "Confirm that this address belongs to your Open Shen account.",
-    "change-email": "Someone asked to move an Open Shen account to this address.",
+    "password-reset": "A password reset was requested for the Open Shen account with this email address.",
+    "verify-email": "Verify this email address for your Open Shen account.",
+    "change-email": "A request was made to use this email address for an Open Shen account.",
 };
 
 export function mailText({ kind, link, expiresAtMs }: Mail, now = Date.now()): string {
@@ -31,10 +31,10 @@ export function mailText({ kind, link, expiresAtMs }: Mail, now = Date.now()): s
     return [
         intros[kind],
         "",
-        `Open this link within ${lifetime}. It works once:`,
+        `This single-use link expires in ${lifetime}:`,
         link,
         "",
-        "If this wasn't you, ignore this email and nothing changes.",
+        "If you did not request this, ignore this email.",
         "",
         "Open Shen",
     ].join("\n");
