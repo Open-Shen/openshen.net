@@ -19,6 +19,7 @@ export function serverJsonLoader(url: string, timeoutMs: number, fetchImpl: Fetc
             if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) throw new Error("not a JSON object");
             return text;
         },
-        { ttlMs: 30_000 },
+        // A hung upstream would otherwise hold every client for the full timeout.
+        { ttlMs: 30_000, retryAfterMs: 30_000 },
     );
 }

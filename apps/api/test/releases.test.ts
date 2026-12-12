@@ -256,6 +256,27 @@ describe("cachedLoader", () => {
         expect(await cache.get()).toBe(2);
     });
 
+    test("with retryAfterMs, waits that long after a failed reload before trying again", async () => {
+        let clock = 0;
+        let loads = 0;
+        const cache = cachedLoader(
+            async () => {
+                if (++loads > 1) throw new Error("down");
+                return loads;
+            },
+            { ttlMs: 100, retryAfterMs: 50, now: () => clock },
+        );
+        expect(await cache.get()).toBe(1);
+        clock = 200;
+        expect(await cache.get()).toBe(1);
+        clock = 249;
+        expect(await cache.get()).toBe(1);
+        expect(loads).toBe(2);
+        clock = 250;
+        expect(await cache.get()).toBe(1);
+        expect(loads).toBe(3);
+    });
+
     test("throws when there is no value yet", async () => {
         const cache = cachedLoader(() => Promise.reject(new Error("down")), { ttlMs: 100 });
         await expect(cache.get()).rejects.toThrow("down");
