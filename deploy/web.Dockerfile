@@ -25,4 +25,5 @@ COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY nginx/conf.d/ /etc/nginx/conf.d/
 COPY nginx/snippets/ /etc/nginx/snippets/
 COPY --from=build /app/apps/web/out /srv/openshen.net/web
+COPY deploy/install.sh /srv/openshen.net/one/install.sh
 EXPOSE 80
