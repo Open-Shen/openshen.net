@@ -72,12 +72,17 @@ social buttons will open. The pages are static; the API service answers `/api/ac
   the pages hide them.
 - Reset and verification links carry their token in the URL fragment, so it never reaches a server
   log. Each address gets at most three mails an hour.
-- The API forwards the request's `X-Forwarded-For`. The account service limits per address, so its
-  `[sdk.http] trusted_proxies` must include this deployment, or every player shares one budget.
+- The API sends the account service the player's address (`CF-Connecting-IP`, else NGINX's
+  `X-Real-IP`) as `X-Forwarded-For`. The service limits per address and trusts only its listed
+  proxies, so `SDK_API_URL` must reach its listener directly with this API's address in
+  `[sdk.http] trusted_proxies` and `trusted_proxy_count = 1`. Through the service's own Caddy or
+  Cloudflare, every player shares this API's budget.
 
 `GET /` and `GET /server.json` with the User-Agent `open-shen-client` (the client patch) or
 `ys-compass/…` (YS Compass) answer `deploy/server.json` with status 200, which points clients at
-the demo server. Everyone else gets the website.
+the demo server. Its keys are the community set from Open Shen's `resources/keys/`; regenerate it
+from the demo server's own `/server.json` if that runs a private set. Everyone else gets the
+website.
 
 ## Development
 

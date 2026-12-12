@@ -14,6 +14,7 @@ import {
     Notice,
     Or,
     Submit,
+    focusOnMount,
     formValues,
     useAccountConfig,
     useCleanAddress,
@@ -83,7 +84,9 @@ export function LoginForm() {
         return (
             <div className="account-form">
                 <div className="panel">
-                    <h2 className="panel__title">{a.deletedHeading}</h2>
+                    <h2 className="panel__title" tabIndex={-1} ref={focusOnMount}>
+                        {a.deletedHeading}
+                    </h2>
                     <p>{deleted.purgeAfterMs ? fmt(a.deletedText, { date: formatDateTime(locale, deleted.purgeAfterMs) }) : m.account.errors.deletedSoon}</p>
                     <ErrorNotice error={error} />
                     <div className="btn-row">

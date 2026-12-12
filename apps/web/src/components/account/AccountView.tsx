@@ -14,13 +14,14 @@ import {
     Field,
     Notice,
     Submit,
+    focusOnMount,
     formValues,
     useAccountConfig,
     useCleanAddress,
     useSubmit,
 } from "./Form";
 
-type Loaded = { account: Account; identities: Identity[] };
+type Loaded = { account: Account; identities: Identity[] | AccountError };
 type Banner = { kind: "success"; text: string } | { kind: "error"; error: AccountError };
 
 /** The Discord link callback lands here with what happened in the query. */
@@ -37,7 +38,7 @@ async function fetchAccount(): Promise<Loaded | AccountError> {
         accountApi<{ identities: Identity[] }>("account/identities", { method: "GET" }),
     ]);
     if (!me.ok) return me.error;
-    return { account: me.data.account, identities: ids.ok ? ids.data.identities : [] };
+    return { account: me.data.account, identities: ids.ok ? ids.data.identities : ids.error };
 }
 
 export function AccountView() {
@@ -74,7 +75,7 @@ export function AccountView() {
             <div className="account">
                 <Notice kind="info">{fmt(a.deletedNow, { date: formatDateTime(locale, deletedUntil) })}</Notice>
                 <p>
-                    <Link className="btn btn--secondary" href={`/${locale}/login/`}>
+                    <Link className="btn btn--secondary" href={`/${locale}/login/`} ref={focusOnMount}>
                         {a.signInLink}
                     </Link>
                 </p>
@@ -86,6 +87,11 @@ export function AccountView() {
         return (
             <div className="account">
                 <ErrorNotice error={loadError} />
+                <p>
+                    <button type="button" className="btn btn--secondary" onClick={() => void load()}>
+                        {a.retry}
+                    </button>
+                </p>
             </div>
         );
     }
@@ -115,14 +121,15 @@ export function AccountView() {
 function Summary({ account }: { account: Account }) {
     const { m, locale } = useSite();
     const a = m.account;
-    const router = useRouter();
     const { busy, error, run } = useSubmit();
     const ban = account.ban;
 
     function signOut() {
         void run(async () => {
             await accountApi("account/logout");
-            router.push(`/${locale}/login/?signed_out=1`);
+            // A full load: the login page reads its query before a client push has updated it.
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+            window.location.assign(`/${locale}/login/?signed_out=1`);
             return null;
         });
     }
@@ -297,7 +304,7 @@ function IdentitiesPanel({
     onChanged,
 }: {
     account: Account;
-    identities: Identity[];
+    identities: Identity[] | AccountError;
     config: AccountConfig | null | undefined;
     onChanged: () => Promise<void>;
 }) {
@@ -305,6 +312,18 @@ function IdentitiesPanel({
     const a = m.account;
     const { busy, error, run } = useSubmit();
     const [done, setDone] = useState<string | null>(null);
+
+    if (!Array.isArray(identities)) {
+        return (
+            <section className="panel" aria-labelledby="identities-h">
+                <h2 className="panel__title" id="identities-h">
+                    {a.identitiesHeading}
+                </h2>
+                <ErrorNotice error={identities} />
+            </section>
+        );
+    }
+
     const hasDiscord = identities.some((i) => i.provider === "discord");
 
     function unlink(identity: Identity) {

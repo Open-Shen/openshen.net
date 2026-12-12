@@ -65,7 +65,7 @@ export function RegisterForm() {
                     autoCapitalize="none"
                     spellCheck={false}
                 />
-                <Field label={a.emailOptional} hint={a.emailHint} name="email" type="email" autoComplete="email" maxLength={254} />
+                <Field label={a.emailOptional} hint={config?.mail ? a.emailHint : undefined} name="email" type="email" autoComplete="email" maxLength={254} />
                 <Field
                     label={a.password}
                     hint={a.passwordHint}

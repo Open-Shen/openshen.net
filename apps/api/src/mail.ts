@@ -84,10 +84,10 @@ export function createLimiter(limit: number, windowMs: number) {
                 return Math.ceil((recent[0]! + windowMs - now) / 1000);
             }
             recent.push(now);
+            // Re-inserted so the stalest key is first in line once we pass 10k.
+            hits.delete(key);
             hits.set(key, recent);
-            if (hits.size > 10_000) {
-                for (const [k, times] of hits) if (times.every((t) => now - t >= windowMs)) hits.delete(k);
-            }
+            if (hits.size > 10_000) hits.delete(hits.keys().next().value!);
             return 0;
         },
     };

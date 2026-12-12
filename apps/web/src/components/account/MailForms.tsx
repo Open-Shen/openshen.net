@@ -12,6 +12,7 @@ import {
     Field,
     Notice,
     Submit,
+    focusOnMount,
     formValues,
     useAccountConfig,
     useCleanAddress,
@@ -78,7 +79,11 @@ export function RedeemForm({ kind }: { kind: "reset" | "verify" | "change" }) {
             <div className="account-form">
                 <Notice kind="success">{doneText}</Notice>
                 <p>
-                    <Link className="btn btn--secondary" href={kind === "reset" ? `/${locale}/login/` : `/${locale}/account/`}>
+                    <Link
+                        className="btn btn--secondary"
+                        href={kind === "reset" ? `/${locale}/login/` : `/${locale}/account/`}
+                        ref={focusOnMount}
+                    >
                         {kind === "reset" ? a.signInLink : a.toAccount}
                     </Link>
                 </p>

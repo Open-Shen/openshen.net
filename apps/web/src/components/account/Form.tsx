@@ -1,6 +1,7 @@
 "use client";
 
 import type { AccountConfig, AccountError } from "@openshen/projects";
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { accountApi, errorText } from "@/lib/account";
 import { Icon } from "../Icon";
@@ -25,15 +26,27 @@ export function Field({
     );
 }
 
-/** Errors interrupt (role=alert); confirmations wait their turn (role=status). */
+/** Errors interrupt (role=alert); confirmations go through the site's one live status region. */
 export function Notice({ kind, children }: { kind: "error" | "success" | "info"; children: ReactNode }) {
+    const { announce } = useSite();
+    const body = useRef<HTMLDivElement>(null);
+    const said = useRef("");
+    // Screen readers skip a live region that mounts with its text already in it.
+    useEffect(() => {
+        const text = kind === "error" ? "" : (body.current?.textContent ?? "");
+        if (text && text !== said.current) announce(text);
+        said.current = text;
+    });
     return (
-        <div className={`notice notice--${kind}`} role={kind === "error" ? "alert" : "status"}>
+        <div className={`notice notice--${kind}`} role={kind === "error" ? "alert" : undefined}>
             <Icon name={kind === "error" ? "warning-circle" : kind === "success" ? "check-circle" : "info"} />
-            <div>{children}</div>
+            <div ref={body}>{children}</div>
         </div>
     );
 }
+
+/** A ref for whatever replaces a form, so focus doesn't fall back to the page. */
+export const focusOnMount = (element: HTMLElement | null) => element?.focus();
 
 export function ErrorNotice({ error }: { error: AccountError | null }) {
     const { m, locale } = useSite();
@@ -75,7 +88,11 @@ let configPromise: Promise<AccountConfig | null> | undefined;
 export function useAccountConfig(): AccountConfig | null | undefined {
     const [config, setConfig] = useState<AccountConfig | null | undefined>(undefined);
     useEffect(() => {
-        configPromise ??= accountApi<AccountConfig>("account/config", { method: "GET" }).then((r) => (r.ok ? r.data : null));
+        configPromise ??= accountApi<AccountConfig>("account/config", { method: "GET" }).then((r) => {
+            // A failed load isn't kept, so the next page asks again.
+            if (!r.ok) configPromise = undefined;
+            return r.ok ? r.data : null;
+        });
         let live = true;
         void configPromise.then((c) => live && setConfig(c));
         return () => {
@@ -85,8 +102,10 @@ export function useAccountConfig(): AccountConfig | null | undefined {
     return config;
 }
 
-/** Runs one form submission at a time and keeps its error. */
+/** Runs one form submission at a time and keeps its error; a dead session goes to sign-in. */
 export function useSubmit(initialError: AccountError | null = null) {
+    const { locale } = useSite();
+    const router = useRouter();
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<AccountError | null>(initialError);
     const running = useRef(false);
@@ -96,7 +115,9 @@ export function useSubmit(initialError: AccountError | null = null) {
         setBusy(true);
         setError(null);
         try {
-            setError(await task());
+            const failed = await task();
+            if (failed?.code === "invalid_session") router.replace(`/${locale}/login/`);
+            setError(failed);
         } finally {
             running.current = false;
             setBusy(false);

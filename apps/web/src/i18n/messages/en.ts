@@ -263,6 +263,7 @@ const en = {
         missingToken: "This link is incomplete. Open the link from the email again.",
         newLink: "Ask for a new link",
         toAccount: "Go to your account",
+        retry: "Try again",
         gameButton: "Continue with Discord",
         gameDoneText: "You can close this page.",
         errors: {

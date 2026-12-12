@@ -1,7 +1,7 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, spyOn, test } from "bun:test";
 import { createApp } from "../src/app";
 import type { AccountSettings } from "../src/config";
-import type { Mail } from "../src/mail";
+import type { Mail, SendMail } from "../src/mail";
 import { createSdk } from "../src/sdk";
 
 const SITE = "https://openshen.test";
@@ -20,7 +20,11 @@ const account = {
 
 type Call = { url: string; init?: RequestInit };
 
-function harness(routes: Record<string, (init?: RequestInit) => Response>, extra: Partial<AccountSettings> = {}) {
+function harness(
+    routes: Record<string, (init?: RequestInit) => Response>,
+    extra: Partial<AccountSettings> = {},
+    sent: SendMail = async () => true,
+) {
     const calls: Call[] = [];
     const mails: Mail[] = [];
     const fetch = async (url: string, init?: RequestInit) => {
@@ -52,7 +56,7 @@ function harness(routes: Record<string, (init?: RequestInit) => Response>, extra
             fetch,
             sendMail: async (mail) => {
                 mails.push(mail);
-                return true;
+                return sent(mail);
             },
             now: () => 1_000_000,
         },
@@ -80,7 +84,7 @@ describe("account routes", () => {
         const res = await h.send("/api/account/login", {
             method: "POST",
             json: { identifier: "traveler", password: "hunter22", extra: "dropped" },
-            headers: { origin: SITE, "x-forwarded-for": "203.0.113.9" },
+            headers: { origin: SITE, "cf-connecting-ip": "203.0.113.9", "x-forwarded-for": "6.6.6.6, 10.0.0.2" },
         });
         expect(res.status).toBe(200);
         const text = await res.text();
@@ -130,6 +134,26 @@ describe("account routes", () => {
         expect(res.status).toBe(401);
         expect(res.headers.get("set-cookie")).toContain("Max-Age=0");
         expect(new Headers(h.calls[0]!.init?.headers).get("authorization")).toBe("Bearer old");
+    });
+
+    test("the account lookup counts against the player's address", async () => {
+        const h = harness({ [`GET ${SDK}/account`]: () => Response.json(account) });
+        const res = await h.send("/api/account/me", { headers: { cookie: "os_session=s", "x-real-ip": "203.0.113.9" } });
+        expect(res.status).toBe(200);
+        expect(new Headers(h.calls[0]!.init?.headers).get("x-forwarded-for")).toBe("203.0.113.9");
+    });
+
+    test("unlink re-encodes the subject once and keeps it out of the log", async () => {
+        const h = harness({});
+        const warn = spyOn(console, "warn").mockImplementation(() => {});
+        await h.send("/api/account/identities/discord/a%2Fb%20c%C3%A9", {
+            method: "DELETE",
+            headers: { cookie: "os_session=s" },
+        });
+        expect(h.calls[0]!.url).toBe(`${SDK}/account/identities/discord/a%2Fb%20c%C3%A9`);
+        expect(String(warn.mock.calls[0]?.[0])).toContain("/account/identities/discord/:subject");
+        expect(String(warn.mock.calls[0]?.[0])).not.toContain("a%2Fb");
+        warn.mockRestore();
     });
 
     test("an answer without an error body is unavailable", async () => {
@@ -211,6 +235,36 @@ describe("account routes", () => {
         }
         expect(statuses).toEqual([202, 202, 202, 429]);
         expect(h.mails).toHaveLength(3);
+    });
+
+    test("one client hammering an address doesn't use up everyone else's mail", async () => {
+        const h = harness({
+            [`POST ${SDK}/password-reset/tokens`]: () =>
+                Response.json({ code: "account_not_found", message: "x" }, { status: 404 }),
+        });
+        const reset = (email: string, ip: string) =>
+            h.send("/api/account/password-reset/request", { method: "POST", json: { email }, headers: { "x-real-ip": ip } });
+        for (let i = 0; i < 250; i++) await reset("victim@example.com", "198.51.100.1");
+        const spray = [];
+        for (let i = 0; i < 11; i++) spray.push((await reset(`n${i}@example.com`, "198.51.100.2")).status);
+        expect(spray.slice(0, 10).every((s) => s === 202)).toBe(true);
+        expect(spray[10]).toBe(429);
+        expect((await reset("other@example.com", "198.51.100.3")).status).toBe(202);
+        expect(h.calls).toHaveLength(3 + 10 + 1);
+    });
+
+    test("a reset mail that fails to send still answers like any other address", async () => {
+        const h = harness(
+            {
+                [`POST ${SDK}/password-reset/tokens`]: () =>
+                    Response.json({ account_id: 7, email: account.email, token: "t", expires_at_ms: 2_000_000 }, { status: 201 }),
+            },
+            {},
+            async () => false,
+        );
+        const res = await h.send("/api/account/password-reset/request", { method: "POST", json: { email: account.email } });
+        expect(res.status).toBe(202);
+        expect(await res.json()).toEqual({ email: account.email });
     });
 });
 

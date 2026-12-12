@@ -2,7 +2,7 @@ import { Elysia } from "elysia";
 import type { Account, AccountErrorCode } from "@openshen/projects";
 import { SESSION_COOKIE, sessionCookie } from "./account";
 import type { AccountSettings } from "./config";
-import { cookie, readCookie, type Fetch, type Sdk } from "./sdk";
+import { clientIp, cookie, type Fetch, readCookie, type Sdk } from "./sdk";
 
 const STATE_COOKIE = "os_oauth";
 const modes = ["signin", "link", "game"] as const;
@@ -142,7 +142,7 @@ export function discordRoutes({
             const body = { provider: "discord", subject, ...(pending.reactivate ? { reactivate: true } : {}) };
             const result = await sdk<{ account: Account; session: { token: string; expires_at_ms: number } }>(
                 "/social/sign-in",
-                { key: true, body, forwardedFor: request.headers.get("x-forwarded-for") },
+                { key: true, body, forwardedFor: clientIp(request) },
             );
             if (!result.ok) {
                 const purge = result.error.details?.purge_after_ms;
