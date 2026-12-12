@@ -1,4 +1,4 @@
-import type { Messages } from "./en";
+import en, { type Messages } from "./en";
 
 /** ภาษาไทย ฉบับแปลร่าง รอผู้ดูแลตรวจทาน */
 const th: Messages = {
@@ -32,6 +32,7 @@ const th: Messages = {
         prerelease: "รุ่นทดลอง",
         downloadProject: "ดาวน์โหลด {project}",
         projectSuffix: " {project}",
+        account: en.common.account,
     },
     projects: {
         installer: {
@@ -157,6 +158,7 @@ const th: Messages = {
         iconLicence: "สัญญาอนุญาตของ Phosphor Icons (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
     },
+    account: en.account,
     notFound: {
         text: "ไม่มีหน้าที่คุณต้องการ หรือหน้านั้นถูกย้ายไปแล้ว",
         home: "ไปที่หน้าแรก",

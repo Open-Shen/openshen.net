@@ -1,4 +1,4 @@
-import type { Messages } from "./en";
+import en, { type Messages } from "./en";
 
 /** Türkçe. Taslak çeviri, bakımcıların incelemesini bekliyor. */
 const tr: Messages = {
@@ -32,6 +32,7 @@ const tr: Messages = {
         prerelease: "Ön sürüm",
         downloadProject: "İndir, {project}",
         projectSuffix: ", {project}",
+        account: en.common.account,
     },
     projects: {
         installer: {
@@ -158,6 +159,7 @@ const tr: Messages = {
         iconLicence: "Phosphor Icons lisansı (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
     },
+    account: en.account,
     notFound: {
         text: "İstediğiniz sayfa mevcut değil ya da taşınmış.",
         home: "Ana sayfaya git",

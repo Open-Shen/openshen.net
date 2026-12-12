@@ -1,4 +1,4 @@
-import type { Messages } from "./en";
+import en, { type Messages } from "./en";
 
 /** 繁體中文。初稿，待維護者審校。 */
 const zhHant: Messages = {
@@ -30,6 +30,7 @@ const zhHant: Messages = {
         prerelease: "預覽版",
         downloadProject: "下載，{project}",
         projectSuffix: "，{project}",
+        account: en.common.account,
     },
     projects: {
         installer: {
@@ -154,6 +155,7 @@ const zhHant: Messages = {
         iconLicence: "Phosphor Icons 授權條款（MIT）",
         agplLicence: "GNU Affero General Public License v3.0",
     },
+    account: en.account,
     notFound: {
         text: "你要找的頁面不存在，或已經移動。",
         home: "回到首頁",

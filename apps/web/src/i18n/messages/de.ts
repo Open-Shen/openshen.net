@@ -1,4 +1,4 @@
-import type { Messages } from "./en";
+import en, { type Messages } from "./en";
 
 /** Deutsch. Entwurf, wartet auf Prüfung durch die Maintainer. */
 const de: Messages = {
@@ -32,6 +32,7 @@ const de: Messages = {
         prerelease: "Vorabversion",
         downloadProject: "Herunterladen, {project}",
         projectSuffix: ", {project}",
+        account: en.common.account,
     },
     projects: {
         installer: {
@@ -158,6 +159,7 @@ const de: Messages = {
         iconLicence: "Lizenz von Phosphor Icons (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
     },
+    account: en.account,
     notFound: {
         text: "Die angeforderte Seite existiert nicht oder wurde verschoben.",
         home: "Zur Startseite",

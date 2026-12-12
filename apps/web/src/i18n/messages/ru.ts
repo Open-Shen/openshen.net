@@ -1,4 +1,4 @@
-import type { Messages } from "./en";
+import en, { type Messages } from "./en";
 
 /** Русский. Черновой перевод, ждёт проверки сопровождающими. */
 const ru: Messages = {
@@ -32,6 +32,7 @@ const ru: Messages = {
         prerelease: "Предварительная версия",
         downloadProject: "Скачать, {project}",
         projectSuffix: ", {project}",
+        account: en.common.account,
     },
     projects: {
         installer: {
@@ -157,6 +158,7 @@ const ru: Messages = {
         iconLicence: "Лицензия Phosphor Icons (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
     },
+    account: en.account,
     notFound: {
         text: "Запрошенной страницы нет или она перемещена.",
         home: "На главную",

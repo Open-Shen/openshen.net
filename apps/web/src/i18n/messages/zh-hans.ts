@@ -1,4 +1,4 @@
-import type { Messages } from "./en";
+import en, { type Messages } from "./en";
 
 /** 简体中文。初稿，待维护者审校。 */
 const zhHans: Messages = {
@@ -30,6 +30,7 @@ const zhHans: Messages = {
         prerelease: "预发布",
         downloadProject: "下载，{project}",
         projectSuffix: "，{project}",
+        account: en.common.account,
     },
     projects: {
         installer: {
@@ -154,6 +155,7 @@ const zhHans: Messages = {
         iconLicence: "Phosphor Icons 许可证（MIT）",
         agplLicence: "GNU Affero 通用公共许可证 v3.0",
     },
+    account: en.account,
     notFound: {
         text: "你要找的页面不存在，或已被移动。",
         home: "返回首页",

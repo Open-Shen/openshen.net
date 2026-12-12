@@ -1,4 +1,4 @@
-import type { Messages } from "./en";
+import en, { type Messages } from "./en";
 
 /** Português (Brasil). Tradução provisória, aguardando revisão dos mantenedores. */
 const pt: Messages = {
@@ -32,6 +32,7 @@ const pt: Messages = {
         prerelease: "Pré-lançamento",
         downloadProject: "Baixar, {project}",
         projectSuffix: ", {project}",
+        account: en.common.account,
     },
     projects: {
         installer: {
@@ -158,6 +159,7 @@ const pt: Messages = {
         iconLicence: "Licença do Phosphor Icons (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
     },
+    account: en.account,
     notFound: {
         text: "A página que você procurou não existe ou foi movida.",
         home: "Ir para a página inicial",

@@ -1,4 +1,4 @@
-import type { Messages } from "./en";
+import en, { type Messages } from "./en";
 
 /** 日本語。翻訳の初稿で、メンテナーのレビュー待ちです。 */
 const ja: Messages = {
@@ -32,6 +32,7 @@ const ja: Messages = {
         prerelease: "プレリリース",
         downloadProject: "ダウンロード、{project}",
         projectSuffix: "、{project}",
+        account: en.common.account,
     },
     projects: {
         installer: {
@@ -157,6 +158,7 @@ const ja: Messages = {
         iconLicence: "Phosphor Icons のライセンス（MIT）",
         agplLicence: "GNU Affero General Public License v3.0",
     },
+    account: en.account,
     notFound: {
         text: "お探しのページは存在しないか、移動した可能性があります。",
         home: "トップページへ戻る",

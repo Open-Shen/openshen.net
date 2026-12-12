@@ -21,6 +21,8 @@ export function Header() {
     const home = `/${locale}/`;
     const downloads = `/${locale}/downloads/`;
     const onDownloads = pathname.startsWith(downloads);
+    const account = `/${locale}/account/`;
+    const onAccount = pathname.startsWith(account);
     const sourceHost = projects.server.sourceHost;
     const sourceLabel = sourceHost === "github" ? m.common.sourceCodeOnGitHub : m.common.sourceCodeOnGitLab;
     const sourceIcon = sourceHost === "github" ? "github-logo" : "gitlab-logo-simple";
@@ -61,6 +63,9 @@ export function Header() {
                             {m.common.downloads}
                         </Link>
                         <Link href={`${home}#about`}>{m.common.about}</Link>
+                        <Link href={account} aria-current={onAccount ? "page" : undefined}>
+                            {m.common.account}
+                        </Link>
                         <a href={links.sourceCode} aria-label={sourceLabel}>
                             <Icon name={sourceIcon} />
                         </a>
@@ -123,6 +128,10 @@ export function Header() {
                     {m.common.downloads}
                 </Link>
                 <Link href={`${home}#about`}>{m.common.about}</Link>
+                <Link href={account} aria-current={onAccount ? "page" : undefined}>
+                    <Icon name="user-circle" />
+                    {m.common.account}
+                </Link>
                 <a href={links.sourceCode}>
                     <Icon name={sourceIcon} />
                     {sourceLabel}

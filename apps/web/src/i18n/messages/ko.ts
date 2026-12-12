@@ -1,4 +1,4 @@
-import type { Messages } from "./en";
+import en, { type Messages } from "./en";
 
 /** 한국어. 번역 초안이며 메인테이너의 검토를 기다리고 있습니다. */
 const ko: Messages = {
@@ -32,6 +32,7 @@ const ko: Messages = {
         prerelease: "사전 릴리스",
         downloadProject: "다운로드, {project}",
         projectSuffix: ", {project}",
+        account: en.common.account,
     },
     projects: {
         installer: {
@@ -157,6 +158,7 @@ const ko: Messages = {
         iconLicence: "Phosphor Icons 라이선스(MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
     },
+    account: en.account,
     notFound: {
         text: "요청한 페이지가 존재하지 않거나 이동되었습니다.",
         home: "홈페이지로 이동",

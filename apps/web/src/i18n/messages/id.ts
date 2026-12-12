@@ -1,4 +1,4 @@
-import type { Messages } from "./en";
+import en, { type Messages } from "./en";
 
 /** Bahasa Indonesia. Terjemahan draf, menunggu tinjauan pengelola. */
 const id: Messages = {
@@ -32,6 +32,7 @@ const id: Messages = {
         prerelease: "Prarilis",
         downloadProject: "Unduh, {project}",
         projectSuffix: ", {project}",
+        account: en.common.account,
     },
     projects: {
         installer: {
@@ -158,6 +159,7 @@ const id: Messages = {
         iconLicence: "Lisensi Phosphor Icons (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
     },
+    account: en.account,
     notFound: {
         text: "Halaman yang Anda cari tidak ada, atau sudah dipindahkan.",
         home: "Kembali ke beranda",

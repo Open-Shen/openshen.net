@@ -1,4 +1,4 @@
-import type { Messages } from "./en";
+import en, { type Messages } from "./en";
 
 /** Tiếng Việt. Bản dịch nháp, đang chờ người bảo trì xem xét. */
 const vi: Messages = {
@@ -32,6 +32,7 @@ const vi: Messages = {
         prerelease: "Bản thử nghiệm",
         downloadProject: "Tải xuống, {project}",
         projectSuffix: ", {project}",
+        account: en.common.account,
     },
     projects: {
         installer: {
@@ -157,6 +158,7 @@ const vi: Messages = {
         iconLicence: "Giấy phép Phosphor Icons (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
     },
+    account: en.account,
     notFound: {
         text: "Trang bạn yêu cầu không tồn tại hoặc đã được chuyển đi.",
         home: "Về trang chủ",
