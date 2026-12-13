@@ -213,12 +213,37 @@ function UsernamePanel({
         });
     }
 
+    if (autoNamed) {
+        return (
+            <section className="panel panel--choose" aria-labelledby="username-h">
+                <form className="choose" onSubmit={submit}>
+                    <h2 className="panel__title" id="username-h">
+                        {a.usernameChooseHeading}
+                    </h2>
+                    <div className="choose__input">
+                        <input
+                            name="username"
+                            aria-labelledby="username-h"
+                            autoComplete="username"
+                            required
+                            minLength={3}
+                            maxLength={64}
+                            autoCapitalize="none"
+                            spellCheck={false}
+                        />
+                        <Submit busy={busy}>{a.saveUsername}</Submit>
+                    </div>
+                </form>
+                <ErrorNotice error={error} />
+            </section>
+        );
+    }
+
     return (
-        <section className={autoNamed ? "panel panel--first" : "panel"} aria-labelledby="username-h">
+        <section className="panel" aria-labelledby="username-h">
             <h2 className="panel__title" id="username-h">
-                {autoNamed ? a.usernameChooseHeading : a.usernameHeading}
+                {a.usernameHeading}
             </h2>
-            {autoNamed && <p className="muted">{fmt(a.usernameChooseText, { username: account.username })}</p>}
             {done && <Notice kind="success">{a.usernameChanged}</Notice>}
             <ErrorNotice error={error} />
             <form className="form" onSubmit={submit}>
@@ -227,7 +252,7 @@ function UsernamePanel({
                     hint={a.usernameHint}
                     name="username"
                     autoComplete="username"
-                    defaultValue={autoNamed ? "" : account.username}
+                    defaultValue={account.username}
                     required
                     minLength={3}
                     maxLength={64}
