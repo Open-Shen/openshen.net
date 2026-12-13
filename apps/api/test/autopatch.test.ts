@@ -254,3 +254,25 @@ test("GitLab token goes to the API, not to asset downloads", async () => {
     await gitlab.downloadText("https://dl.test/SHA256SUMS");
     expect(seen).toEqual({ api: "t0k", dl: undefined });
 });
+
+test("a 429 on a GitLab checksum file fails the load instead of dropping the hashes", async () => {
+    const release: GitLabRelease = {
+        tag_name: "v1.0.0",
+        released_at: "2026-11-25T08:00:00Z",
+        created_at: "",
+        assets: {
+            links: [
+                { name: "gm_overlay.dll", url: "https://gl.test/f/gm.dll" },
+                { name: "SHA256SUMS", url: "https://gl.test/f/SHA256SUMS" },
+            ],
+        },
+    } as GitLabRelease;
+    const fetch = fakeFetch({
+        "https://gl.test/api/v4/projects/ys4e%2Fopen-shen-tools/releases": () => json([release]),
+        "https://gl.test/f/SHA256SUMS": () => new Response("slow down", { status: 429 }),
+        "https://gl.test/f/gm.dll": () => new Response("x", { status: 206, headers: { "content-range": "bytes 0-0/9" } }),
+    });
+    const github = createGitHubClient({ apiUrl: "https://api.test", timeoutMs: 1000, fetch });
+    const gitlab = createGitLabClient({ apiUrl: "https://gl.test", timeoutMs: 1000, fetch });
+    await expect(loadStream({ github, gitlab }, streams.gm)).rejects.toThrow("429");
+});

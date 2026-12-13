@@ -83,6 +83,10 @@ export function createGitLabClient(options: GitLabClientOptions): GitLabClient {
         async sizeOf(url) {
             // GET with a one-byte range, not HEAD: object-store URLs signed for GET refuse HEAD.
             const res = await get(url, { Range: "bytes=0-0" });
+            if (res.status === 429 || res.status >= 500) {
+                await res.body?.cancel();
+                throw new GitLabError(`Size of ${url} answered ${res.status}`, res.status);
+            }
             const total =
                 res.status === 206
                     ? /\/(\d+)$/.exec(res.headers.get("content-range") ?? "")?.[1]

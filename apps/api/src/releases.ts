@@ -19,6 +19,12 @@ export interface Clients {
 }
 
 const HEX64 = /^[0-9a-f]{64}$/;
+
+/** Only a plain 4xx means the file isn't there; a 429, 5xx or dropped request fails the whole load. */
+function rethrowIfTransient(error: unknown) {
+    const status = (error as { status?: unknown }).status;
+    if (typeof status !== "number" || status === 429 || status >= 500) throw error;
+}
 export const CHECKSUM_FILE = /^(?:sha256sums|sha256sum|checksums|checksums[-_.]sha256)(?:\.txt)?$/i;
 
 /** "v1.2.3" → "1.2.3". Other tags are shown as they are. */
@@ -124,6 +130,7 @@ export async function hashesFromChecksumAssets<A extends { name: string }>(
         try {
             for (const [name, hash] of parseChecksums(await download(sums))) found.set(name, hash);
         } catch (error) {
+            rethrowIfTransient(error);
             console.warn(`[releases] could not read ${sums.name} of ${where}:`, error);
         }
     }
@@ -136,6 +143,7 @@ export async function hashesFromChecksumAssets<A extends { name: string }>(
             const hex = (await download(single)).trim().split(/\s+/)[0]?.toLowerCase();
             if (hex && HEX64.test(hex)) found.set(name, hex);
         } catch (error) {
+            rethrowIfTransient(error);
             console.warn(`[releases] could not read ${single.name}:`, error);
         }
     }
@@ -193,6 +201,7 @@ export async function resolveGitLabFiles(
         links.map(async (l) => {
             const url = linkUrl(l);
             const size = await gitlab.sizeOf(url).catch((error: unknown) => {
+                rethrowIfTransient(error);
                 console.warn(`[releases] no size for ${url}:`, error);
                 return null;
             });
