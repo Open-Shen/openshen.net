@@ -66,6 +66,7 @@ export function Turnstile({
                 const id = api.render(box.current, {
                     sitekey: siteKey,
                     theme: "auto",
+                    size: "flexible",
                     callback: (token: string) => callback.current(token),
                     "expired-callback": () => callback.current(null),
                     "error-callback": () => callback.current(null),

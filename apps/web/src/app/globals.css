@@ -553,7 +553,6 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .centered .btn-row { flex-direction: column; align-items: stretch; text-align: center; }
 .centered .btn-row > :not(.btn) { align-self: center; }
 .centered .btn--discord { justify-self: stretch; }
-.centered .turnstile { display: grid; justify-content: center; }
 /* Discord's colour mixed 85% with black, written out so Chromium 100 gets it too. */
 .btn--discord:hover { background: #4b56ce; }
 .badge--danger { color: var(--danger); }
