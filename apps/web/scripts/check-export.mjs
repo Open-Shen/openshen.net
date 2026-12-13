@@ -15,7 +15,7 @@ for (const locale of locales) {
         if (!existsSync(file)) problems.push(`missing ${file}`);
     }
 }
-for (const file of ["sitemap.xml", "robots.txt", "resources/fonts/Inter-Variable.woff2", "resources/scenes/hero-dark.svg"]) {
+for (const file of ["sitemap.xml", "robots.txt", "resources/fonts/Inter-Variable.woff2", "resources/scenes/celestia.webp"]) {
     if (!existsSync(join(out, file))) problems.push(`missing ${file}`);
 }
 
@@ -30,7 +30,7 @@ const walk = (dir) => {
 };
 walk(cssDir);
 const all = css.join("\n");
-for (const needle of ["light-dark(", "animation-timeline", "inset-inline", "/resources/scenes/hero-light.svg", ":dir(rtl)"]) {
+for (const needle of ["light-dark(", "animation-timeline", "inset-inline", "/resources/scenes/celestia.webp", ":dir(rtl)"]) {
     if (!all.includes(needle)) problems.push(`built CSS lost "${needle}"`);
 }
 

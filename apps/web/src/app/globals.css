@@ -21,28 +21,28 @@
 :root {
     color-scheme: light dark;
 
-    --azurite-950: #0c2233; --azurite-900: #102a3d; --azurite-800: #17384f; --azurite-700: #1f4a66;
-    --azurite-600: #1f5f86; --azurite-400: #6a8da3; --azurite-300: #8fc4e4;
+    --iris-950: #10101f; --iris-900: #16162b; --iris-800: #1f1f3a; --iris-700: #30305a;
+    --iris-650: #4f4fa0; --iris-600: #4848a8; --iris-500: #7f7fcb; --iris-450: #9696d9;
+    --iris-400: #7878a8; --iris-300: #b3b3f2;
     --malachite-700: #17604f; --malachite-400: #6cc7ab;
-    --gold-700: #8a5a00; --gold-500: #e5a823; --gold-400: #f2bc45;
     --cinnabar-600: #b93a26; --cinnabar-300: #f08a75;
-    --mist-0: #ffffff; --mist-50: #f4f8f7; --mist-100: #e8f0ee; --mist-200: #d3e0dd; --mist-300: #a9bdc6; --mist-500: #647c88;
-    --ink-900: #0f2230; --ink-600: #44596a; --snow: #eaf2f1;
+    --mist-0: #ffffff; --mist-50: #f6f6fc; --mist-100: #ececf7; --mist-200: #dcdcee; --mist-300: #aaaacb; --mist-500: #6c6c92;
+    --ink-900: #17172e; --ink-600: #4e4e6c; --snow: #eeeefa;
 
-    --canvas: light-dark(var(--mist-50), var(--azurite-900));
-    --surface: light-dark(var(--mist-0), var(--azurite-800));
-    --sunk: light-dark(var(--mist-100), var(--azurite-950));
+    --canvas: light-dark(var(--mist-50), var(--iris-900));
+    --surface: light-dark(var(--mist-0), var(--iris-800));
+    --sunk: light-dark(var(--mist-100), var(--iris-950));
     --text: light-dark(var(--ink-900), var(--snow));
     --text-muted: light-dark(var(--ink-600), var(--mist-300));
-    --border: light-dark(var(--mist-200), var(--azurite-700));
-    --border-strong: light-dark(var(--mist-500), var(--azurite-400));
-    --link: light-dark(var(--azurite-600), var(--azurite-300));
-    --accent: var(--gold-500);
-    --accent-hover: var(--gold-400);
-    --accent-border: light-dark(var(--gold-700), transparent);
+    --border: light-dark(var(--mist-200), var(--iris-700));
+    --border-strong: light-dark(var(--mist-500), var(--iris-400));
+    --link: light-dark(var(--iris-600), var(--iris-300));
+    --accent: var(--iris-500);
+    --accent-hover: var(--iris-450);
+    --accent-border: light-dark(var(--iris-650), transparent);
     --accent-line: var(--text);
     --on-accent: var(--ink-900);
-    --focus: light-dark(var(--azurite-600), var(--azurite-300));
+    --focus: light-dark(var(--iris-600), var(--iris-300));
     --success: light-dark(var(--malachite-700), var(--malachite-400));
     --caution: var(--text);
     --danger: light-dark(var(--cinnabar-600), var(--cinnabar-300));
@@ -72,28 +72,20 @@
 
     /* 4.2 Scene slots and 4.4 pin strength. */
     --scene-pin: 0.75;
-    --scene-hero: url("/resources/scenes/hero-light.svg");
-    --scene-contribute: url("/resources/scenes/contribute-light.svg");
-}
-/* Scenes switch on the same signal as the tokens, so artwork and colours never disagree. */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --scene-hero: url("/resources/scenes/hero-dark.svg");
-        --scene-contribute: url("/resources/scenes/contribute-dark.svg");
-    }
+    --scene: url("/resources/scenes/celestia.webp");
 }
 @supports not (color: light-dark(#000, #fff)) {
     :root {
         --canvas: var(--mist-50); --surface: var(--mist-0); --sunk: var(--mist-100); --text: var(--ink-900);
         --text-muted: var(--ink-600); --border: var(--mist-200); --border-strong: var(--mist-500);
-        --link: var(--azurite-600); --accent-border: var(--gold-700); --focus: var(--azurite-600);
+        --link: var(--iris-600); --accent-border: var(--iris-650); --focus: var(--iris-600);
         --success: var(--malachite-700); --danger: var(--cinnabar-600);
     }
     @media (prefers-color-scheme: dark) {
         :root {
-            --canvas: var(--azurite-900); --surface: var(--azurite-800); --sunk: var(--azurite-950); --text: var(--snow);
-            --text-muted: var(--mist-300); --border: var(--azurite-700); --border-strong: var(--azurite-400);
-            --link: var(--azurite-300); --accent-border: transparent; --focus: var(--azurite-300);
+            --canvas: var(--iris-900); --surface: var(--iris-800); --sunk: var(--iris-950); --text: var(--snow);
+            --text-muted: var(--mist-300); --border: var(--iris-700); --border-strong: var(--iris-400);
+            --link: var(--iris-300); --accent-border: transparent; --focus: var(--iris-300);
             --success: var(--malachite-400); --danger: var(--cinnabar-300);
         }
     }
@@ -257,7 +249,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 }
 .band--mirrored .band__content::before { inset-inline: -16rem -100vi; }
 @media (width < 53.75rem) {
-    .band { align-items: start; padding-block-end: max(10rem, 35vw); }
+    .band { align-items: start; padding-block-end: calc(56.25vw + 4rem); }
     .band--short { padding-block-end: 5rem; }
     .band .band__content::before {
         inset-inline: -100vi; inset-block: -100vb -10rem;
@@ -271,8 +263,32 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 }
 
 /* 4.2 Scene, 4.4 pinned background */
-.scene { position: absolute; inset: 0; z-index: -1; background: var(--sunk) var(--scene-hero) center bottom / cover no-repeat; }
-.scene--contribute { background-image: var(--scene-contribute); }
+/* One painting for both bands: Lumine leads beside the hero, Aether beside Contributing. */
+.scene { position: absolute; inset: 0; z-index: -1; background: var(--sunk) var(--scene) left center / cover no-repeat; }
+.scene--contribute { background-position: right center; }
+.scene-credit {
+    position: absolute; inset-inline-end: var(--gutter); inset-block-end: var(--space-3);
+    font-size: var(--text-caption); color: #fff; text-decoration: none; text-shadow: 0 1px 6px rgb(0 0 0 / 0.7);
+}
+.scene-credit:hover { text-decoration: underline; }
+/* Narrow bands show the whole painting below the text. */
+@media (width < 53.75rem) {
+    .scene {
+        inset-block-start: auto; block-size: 56.25vw; background-position: center;
+        mask-image: linear-gradient(to bottom, transparent, #000 4rem);
+    }
+}
+/* The box starts where the text's fade thins out, so its twin is never under the fade. */
+@media (width >= 53.75rem) {
+    .scene {
+        inset-inline-start: max(35%, max(var(--gutter), (100% - 75rem) / 2 + var(--gutter)) + 24rem);
+        mask-image: linear-gradient(to right, transparent, #000 12rem);
+    }
+    .scene--contribute {
+        inset-inline: 0 max(35%, max(var(--gutter), (100% - 75rem) / 2 + var(--gutter)) + 38rem);
+        mask-image: linear-gradient(to left, transparent, #000 12rem);
+    }
+}
 /* Flip the art with the text column; scale composes with the pin transform. */
 :dir(rtl) .scene { scale: -1 1; }
 @media (prefers-reduced-motion: no-preference) {

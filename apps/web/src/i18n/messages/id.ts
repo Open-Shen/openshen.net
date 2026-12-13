@@ -5,7 +5,7 @@ const id: Messages = {
     meta: {
         siteName: "Open Shen",
         homeDescription:
-            "Open Shen adalah server sumber terbuka untuk sebuah gim anime tertentu, dibangun oleh komunitas sebagai penerus Grasscutter.",
+            "Open Shen adalah server sumber terbuka untuk sebuah gim anime tertentu, dibangun sebagai penerus Grasscutter.",
         downloadsTitle: "Unduhan",
         downloadsDescription:
             "Unduh penginstal Open Shen, atau server, klien, dan peluncurnya secara terpisah, untuk Windows dan Linux.",
@@ -158,6 +158,7 @@ const id: Messages = {
         fontLicenceRubik: "Lisensi Rubik (SIL OFL 1.1)",
         iconLicence: "Lisensi Phosphor Icons (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
+        artCredit: "Ilustrasi oleh Joanne Tran",
     },
     account: {
         meta: {

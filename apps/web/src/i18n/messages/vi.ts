@@ -5,7 +5,7 @@ const vi: Messages = {
     meta: {
         siteName: "Open Shen",
         homeDescription:
-            "Open Shen là máy chủ mã nguồn mở cho một tựa game anime nọ, do cộng đồng xây dựng để kế thừa Grasscutter.",
+            "Open Shen là máy chủ mã nguồn mở cho một tựa game anime nọ, được xây dựng để kế thừa Grasscutter.",
         downloadsTitle: "Tải xuống",
         downloadsDescription:
             "Tải trình cài đặt Open Shen, hoặc tải riêng máy chủ, máy khách và trình khởi chạy, cho Windows và Linux.",
@@ -157,6 +157,7 @@ const vi: Messages = {
         fontLicenceRubik: "Giấy phép Rubik (SIL OFL 1.1)",
         iconLicence: "Giấy phép Phosphor Icons (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
+        artCredit: "Minh họa bởi Joanne Tran",
     },
     account: {
         meta: {

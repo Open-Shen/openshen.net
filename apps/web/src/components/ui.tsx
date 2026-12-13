@@ -9,6 +9,7 @@ export function Band({
     top = false,
     scene = "hero",
     labelledBy,
+    credit,
     children,
 }: {
     variant: "hero" | "mirrored" | "short";
@@ -16,6 +17,8 @@ export function Band({
     top?: boolean;
     scene?: "hero" | "contribute";
     labelledBy: string;
+    /** Credit line for the painting, shown in the band's corner. */
+    credit?: string;
     children: ReactNode;
 }) {
     const classes = ["band", `band--${variant}`, top && "band--top"].filter(Boolean).join(" ");
@@ -25,6 +28,11 @@ export function Band({
             <div className="container">
                 <div className="band__content">{children}</div>
             </div>
+            {credit && (
+                <a className="scene-credit" href="https://joannetran.artstation.com">
+                    {credit}
+                </a>
+            )}
         </section>
     );
 }

@@ -5,7 +5,7 @@ const th: Messages = {
     meta: {
         siteName: "Open Shen",
         homeDescription:
-            "Open Shen คือเซิร์ฟเวอร์โอเพนซอร์สสำหรับเกมอนิเมะเกมหนึ่ง สร้างโดยชุมชนเพื่อสืบทอดต่อจาก Grasscutter",
+            "Open Shen คือเซิร์ฟเวอร์โอเพนซอร์สสำหรับเกมอนิเมะเกมหนึ่ง สร้างขึ้นเพื่อสืบทอดต่อจาก Grasscutter",
         downloadsTitle: "ดาวน์โหลด",
         downloadsDescription:
             "ดาวน์โหลดตัวติดตั้ง Open Shen หรือเลือกดาวน์โหลดเซิร์ฟเวอร์ ไคลเอนต์ และลอนเชอร์แยกกัน สำหรับ Windows และ Linux",
@@ -157,6 +157,7 @@ const th: Messages = {
         fontLicenceRubik: "สัญญาอนุญาตของ Rubik (SIL OFL 1.1)",
         iconLicence: "สัญญาอนุญาตของ Phosphor Icons (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
+        artCredit: "ภาพประกอบโดย Joanne Tran",
     },
     account: {
         meta: {

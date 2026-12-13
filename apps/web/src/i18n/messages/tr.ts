@@ -5,7 +5,7 @@ const tr: Messages = {
     meta: {
         siteName: "Open Shen",
         homeDescription:
-            "Open Shen, belli bir anime oyunu için topluluk tarafından Grasscutter projesinin halefi olarak geliştirilen açık kaynaklı bir sunucudur.",
+            "Open Shen, belli bir anime oyunu için Grasscutter projesinin halefi olarak geliştirilen açık kaynaklı bir sunucudur.",
         downloadsTitle: "İndirmeler",
         downloadsDescription:
             "Open Shen yükleyicisini ya da sunucu, istemci ve başlatıcıyı ayrı ayrı, Windows ve Linux için indirin.",
@@ -158,6 +158,7 @@ const tr: Messages = {
         fontLicenceRubik: "Rubik lisansı (SIL OFL 1.1)",
         iconLicence: "Phosphor Icons lisansı (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
+        artCredit: "Çizim: Joanne Tran",
     },
     account: {
         meta: {

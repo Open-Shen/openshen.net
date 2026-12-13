@@ -4,8 +4,7 @@ import type { Messages } from "./en";
 const ja: Messages = {
     meta: {
         siteName: "Open Shen",
-        homeDescription:
-            "Open Shen は、とあるアニメ調ゲームのためのオープンソースサーバーです。Grasscutter の後継としてコミュニティによって開発されています。",
+        homeDescription: "Open Shen は、とあるアニメ調ゲームのためのオープンソースサーバーです。Grasscutter の後継として開発されています。",
         downloadsTitle: "ダウンロード",
         downloadsDescription:
             "Open Shen のオールインワンインストーラー、またはサーバー・クライアント・ランチャーを個別にダウンロードできます。Windows と Linux に対応しています。",
@@ -157,6 +156,7 @@ const ja: Messages = {
         fontLicenceRubik: "Rubik のライセンス（SIL OFL 1.1）",
         iconLicence: "Phosphor Icons のライセンス（MIT）",
         agplLicence: "GNU Affero General Public License v3.0",
+        artCredit: "イラスト：Joanne Tran",
     },
     account: {
         meta: {

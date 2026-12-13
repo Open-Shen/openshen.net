@@ -26,7 +26,7 @@ const plan: Partial<Record<ProjectId, Array<{ tag: string; date: string; prerele
         { tag: "v1.0.0", date: "2026-12-02T08:00:00Z" },
         { tag: "v0.9.0", date: "2026-10-10T08:00:00Z" },
     ],
-    launcher: [{ tag: "v0.9.2", date: "2026-11-18T08:00:00Z", prerelease: true }],
+    launcher: [{ tag: "v0.1.0", date: "2026-12-12T21:40:00Z" }],
 };
 
 /** Autopatch assets carried by the mock releases, by project id or GitLab path. */

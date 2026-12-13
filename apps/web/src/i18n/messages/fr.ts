@@ -5,7 +5,7 @@ const fr: Messages = {
     meta: {
         siteName: "Open Shen",
         homeDescription:
-            "Open Shen est un serveur open source pour un certain jeu de style anime, créé par la communauté pour succéder à Grasscutter.",
+            "Open Shen est un serveur open source pour un certain jeu de style anime, créé pour succéder à Grasscutter.",
         downloadsTitle: "Téléchargements",
         downloadsDescription:
             "Téléchargez l'installateur d'Open Shen, ou bien le serveur, le client et le lanceur séparément, pour Windows et Linux.",
@@ -159,6 +159,7 @@ const fr: Messages = {
         fontLicenceRubik: "Licence de Rubik (SIL OFL 1.1)",
         iconLicence: "Licence de Phosphor Icons (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
+        artCredit: "Illustration de Joanne Tran",
     },
     account: {
         meta: {

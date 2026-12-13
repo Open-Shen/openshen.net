@@ -8,7 +8,7 @@ const en = {
     meta: {
         siteName: "Open Shen",
         homeDescription:
-            "Open Shen is an open-source server for a certain anime game, built by the community as a successor to Grasscutter.",
+            "Open Shen is an open-source server for a certain anime game, built as a successor to Grasscutter.",
         downloadsTitle: "Downloads",
         downloadsDescription:
             "Download the Open Shen installer, or the server, client and launcher separately, for Windows and Linux.",
@@ -163,6 +163,7 @@ const en = {
         fontLicenceRubik: "Rubik License (SIL OFL 1.1)",
         iconLicence: "Phosphor Icons License (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
+        artCredit: "Artwork by Joanne Tran",
     },
     account: {
         meta: {

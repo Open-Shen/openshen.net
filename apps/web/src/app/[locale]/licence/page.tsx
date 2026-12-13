@@ -45,6 +45,9 @@ export default async function LicencePage({ params }: Props) {
                     {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                     <a href="/resources/icons/LICENSE">{l.iconLicence}</a>
                 </li>
+                <li>
+                    <a href="https://joannetran.artstation.com">{l.artCredit}</a>
+                </li>
             </ul>
         </TextPage>
     );

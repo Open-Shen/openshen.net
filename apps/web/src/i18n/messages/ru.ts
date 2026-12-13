@@ -5,7 +5,7 @@ const ru: Messages = {
     meta: {
         siteName: "Open Shen",
         homeDescription:
-            "Open Shen — сервер с открытым исходным кодом для одной аниме-игры, созданный сообществом как преемник Grasscutter.",
+            "Open Shen — сервер с открытым исходным кодом для одной аниме-игры, созданный как преемник Grasscutter.",
         downloadsTitle: "Загрузки",
         downloadsDescription:
             "Скачайте установщик Open Shen или отдельно сервер, клиент и лаунчер для Windows и Linux.",
@@ -157,6 +157,7 @@ const ru: Messages = {
         fontLicenceRubik: "Лицензия Rubik (SIL OFL 1.1)",
         iconLicence: "Лицензия Phosphor Icons (MIT)",
         agplLicence: "GNU Affero General Public License v3.0",
+        artCredit: "Иллюстрация: Joanne Tran",
     },
     account: {
         meta: {

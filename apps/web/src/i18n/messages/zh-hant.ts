@@ -4,7 +4,7 @@ import type { Messages } from "./en";
 const zhHant: Messages = {
     meta: {
         siteName: "Open Shen",
-        homeDescription: "Open Shen 是某款二次元遊戲的開源伺服器，由社群開發，是 Grasscutter 的後繼者。",
+        homeDescription: "Open Shen 是某款二次元遊戲的開源伺服器，作為 Grasscutter 的後繼者而開發。",
         downloadsTitle: "下載",
         downloadsDescription: "下載 Open Shen 整合安裝程式，或單獨下載伺服器、用戶端和啟動器，支援 Windows 和 Linux。",
         licenceTitle: "授權條款",
@@ -154,6 +154,7 @@ const zhHant: Messages = {
         fontLicenceRubik: "Rubik 授權條款（SIL OFL 1.1）",
         iconLicence: "Phosphor Icons 授權條款（MIT）",
         agplLicence: "GNU Affero General Public License v3.0",
+        artCredit: "插畫：Joanne Tran",
     },
     account: {
         meta: {

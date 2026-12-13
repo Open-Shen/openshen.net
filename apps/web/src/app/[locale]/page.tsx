@@ -6,7 +6,7 @@ import { Icon } from "@/components/Icon";
 import { Band, hostIcon, RecommendedBadge, SourceLink } from "@/components/ui";
 import { fmt, getMessages, rich } from "@/i18n";
 import { isLocale, type Locale } from "@/i18n/locales";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, siteUrl } from "@/lib/metadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -31,9 +31,25 @@ export default async function HomePage({ params }: Props) {
     const server = projects.server;
     const gitlabProject = Object.values(projects).find((p) => p.sourceHost === "gitlab");
 
+    // Google reads the site name and logo for search results from this.
+    const structured = {
+        "@context": "https://schema.org",
+        "@graph": [
+            { "@type": "WebSite", name: m.meta.siteName, url: `${siteUrl}/`, description: m.meta.homeDescription },
+            {
+                "@type": "Organization",
+                name: m.meta.siteName,
+                url: `${siteUrl}/`,
+                logo: `${siteUrl}/resources/brand/icon-512.png`,
+                sameAs: [links.sourceCode, links.discord],
+            },
+        ],
+    };
+
     return (
         <main id="content" tabIndex={-1}>
-            <Band variant="hero" top labelledBy="home-h">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured) }} />
+            <Band variant="hero" top labelledBy="home-h" credit={m.licence.artCredit}>
                 <h1 id="home-h">{m.meta.siteName}</h1>
                 <p className="lead">{h.lead}</p>
                 <p>{h.body}</p>
