@@ -564,8 +564,9 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 ul.identities { list-style: none; margin: 0; padding: 0; }
 .identities li {
     display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-3); align-items: center;
-    min-block-size: 3rem; border-block-start: 1px solid var(--border);
+    min-block-size: 3rem;
 }
+.identities li + li { border-block-start: 1px solid var(--border); }
 .identities li > .icon { inline-size: 1.5rem; block-size: 1.5rem; }
 
 /* 6.22 Footer */
