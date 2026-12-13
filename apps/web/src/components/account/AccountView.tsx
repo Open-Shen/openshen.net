@@ -110,19 +110,13 @@ export function AccountView() {
         <div className="account">
             {banner?.kind === "success" && <Notice kind="success">{banner.text}</Notice>}
             {banner?.kind === "error" && <ErrorNotice error={banner.error} />}
-            <div className="account__cols">
-                <div className="account__col">
-                    {/* Summary moves instead, so a pick doesn't remount the panel and drop its notice. */}
-                    {!autoNamed && <Summary account={account} />}
-                    <UsernamePanel account={account} autoNamed={autoNamed} onChanged={load} />
-                    {autoNamed && <Summary account={account} />}
-                    <PasswordPanel account={account} onChanged={load} />
-                </div>
-                <div className="account__col">
-                    {config?.mail && <EmailPanel account={account} />}
-                    <IdentitiesPanel account={account} identities={identities} config={config} onChanged={load} />
-                    <DeletePanel account={account} onDeleted={setDeletedUntil} />
-                </div>
+            <div className="account__grid">
+                <Summary account={account} />
+                <IdentitiesPanel account={account} identities={identities} config={config} onChanged={load} />
+                <UsernamePanel account={account} autoNamed={autoNamed} onChanged={load} />
+                {config?.mail && <EmailPanel account={account} />}
+                <PasswordPanel account={account} onChanged={load} />
+                <DeletePanel account={account} onDeleted={setDeletedUntil} />
             </div>
         </div>
     );
@@ -220,7 +214,7 @@ function UsernamePanel({
     }
 
     return (
-        <section className="panel" aria-labelledby="username-h">
+        <section className={autoNamed ? "panel panel--first" : "panel"} aria-labelledby="username-h">
             <h2 className="panel__title" id="username-h">
                 {autoNamed ? a.usernameChooseHeading : a.usernameHeading}
             </h2>

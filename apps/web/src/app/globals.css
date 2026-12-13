@@ -486,11 +486,14 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .text-page li a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
 
 /* Account pages: forms in panels, on the inner page's 40rem measure. */
-.account, .account-form, .account__col { display: grid; gap: var(--space-5); }
-.account__cols {
-    display: grid; gap: var(--space-5); align-items: start;
+.account, .account-form { display: grid; gap: var(--space-5); }
+.account__grid {
+    display: grid; gap: var(--space-5); align-content: start;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
 }
+.account__grid > .panel { align-content: start; }
+/* A Discord-made account picks its name before anything else. */
+.account__grid > .panel--first { order: -1; }
 .form { display: grid; gap: var(--space-4); }
 .field { display: grid; gap: var(--space-1); }
 .field[hidden] { display: none; }
@@ -524,7 +527,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .centered .band__content { margin-inline: auto; text-align: center; }
 .centered .section { padding-block-start: var(--space-5); }
 .centered .text-page { margin-inline: auto; max-inline-size: 26rem; }
-.text-page:has(.account__cols) { max-inline-size: 60rem; }
+.text-page:has(.account__grid) { max-inline-size: 60rem; }
 .centered .text-page > p, .centered .account-form > p:not(.or), .centered .account-form > a:not(.btn) { text-align: center; justify-self: center; }
 .centered .btn-row { flex-direction: column; align-items: stretch; text-align: center; }
 .centered .btn-row > :not(.btn) { align-self: center; }
