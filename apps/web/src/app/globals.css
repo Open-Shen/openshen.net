@@ -174,6 +174,8 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 }
 
 /* 6.4 Mobile menu */
+/* Keeps popovers shut until the polyfill loads in browsers without them. */
+@supports not selector(:popover-open) { [popover]:not(.\:popover-open) { display: none; } }
 .menu {
     position: fixed; inset: var(--header-h) 0 auto 0; inline-size: 100%; max-inline-size: none;
     max-block-size: calc(100dvh - var(--header-h)); overflow-y: auto; margin: 0;
@@ -215,7 +217,8 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .langs a:hover { background: color-mix(in srgb, var(--text) 9%, transparent); }
 .langs a:not([aria-current]) .icon { visibility: hidden; }
 
-@media (width < 53.75rem) {
+/* Narrow queries say `not all and`: Chromium 100 never matches the `not (...)` that `width <` becomes. */
+@media not all and (width >= 53.75rem) {
     .nav { display: none; }
     .menu-btn { display: inline-flex; }
     .header__inner { gap: var(--space-2); }
@@ -223,7 +226,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 @media (width >= 53.75rem) {
     .menu:popover-open { display: none; }
 }
-@media (width < 22.5rem) {
+@media not all and (width >= 22.5rem) {
     .header__cta .icon { display: none; }
 }
 
@@ -248,7 +251,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
     mask-image: linear-gradient(var(--scrim-dir), #000 calc(100% - 30rem), rgb(0 0 0 / 0.9) calc(100% - 16rem), rgb(0 0 0 / 0.3) calc(100% - 7rem), transparent);
 }
 .band--mirrored .band__content::before { inset-inline: -16rem -100vi; }
-@media (width < 53.75rem) {
+@media not all and (width >= 53.75rem) {
     .band { align-items: start; padding-block-end: calc(56.25vw + 4rem); }
     .band--short { padding-block-end: 5rem; }
     .band .band__content::before {
@@ -272,7 +275,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 }
 .scene-credit:hover { text-decoration: underline; }
 /* Narrow bands show the whole painting below the text. */
-@media (width < 53.75rem) {
+@media not all and (width >= 53.75rem) {
     .scene {
         inset-block-start: auto; block-size: 56.25vw; background-position: center;
         mask-image: linear-gradient(to bottom, transparent, #000 4rem);
@@ -340,7 +343,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .project__body { display: grid; gap: var(--space-1); min-inline-size: 0; }
 .project__title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
 .project__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
-@media (width < 53.75rem) {
+@media not all and (width >= 53.75rem) {
     .project { grid-template-columns: auto minmax(0, 1fr); }
     .project__actions { grid-column: 2; }
 }
@@ -371,7 +374,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
     padding-block-start: var(--space-4); border-block-start: 1px solid var(--border-strong);
 }
 .steps li::before { content: counter(step, decimal); font: 600 var(--text-h2)/1 var(--font-display); color: var(--link); }
-@media (width < 53.75rem) { .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); } }
+@media not all and (width >= 53.75rem) { .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); } }
 
 /* 6.12 Bundle, 6.13 Part tile */
 .bundle {
@@ -383,14 +386,14 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
     list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4);
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-@media (width < 53.75rem) { .bundle__parts { grid-template-columns: minmax(0, 1fr); } }
+@media not all and (width >= 53.75rem) { .bundle__parts { grid-template-columns: minmax(0, 1fr); } }
 .part { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-5); background: var(--sunk); border-radius: var(--radius-control); }
 .part .project__icon { margin: 0; }
 .part__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); }
 
 /* 7.1 About, 6.20 Facts, 6.21 Releases panel */
 .about { display: grid; gap: var(--space-7); grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
-@media (width < 53.75rem) { .about { grid-template-columns: minmax(0, 1fr); } }
+@media not all and (width >= 53.75rem) { .about { grid-template-columns: minmax(0, 1fr); } }
 .facts {
     margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2) var(--space-5);
     font-size: var(--text-small); line-height: 1.65;
@@ -425,7 +428,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .switch label:has(:checked) { background: var(--text); border-color: var(--text); color: var(--canvas); }
 .switch label:has(:focus-visible) { z-index: 1; outline: 2px solid var(--focus); outline-offset: 2px; }
-@media (width < 40rem) {
+@media not all and (width >= 40rem) {
     .switch__group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex-basis: 100%; }
     .switch label { justify-content: center; padding-inline: var(--space-2); text-align: center; }
     .switch label .icon { display: none; }
@@ -460,7 +463,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .checksum__status:empty { display: none; }
 .checksum__status[data-failed] { color: var(--danger); }
 .assets td:last-child .checksum__hint { inset-inline: auto 0; }
-@media (width < 53.75rem) {
+@media not all and (width >= 53.75rem) {
     .chips .checksum { position: static; }
     .chips .checksum__hint { inset-block-start: auto; inset-inline: 0; inline-size: auto; }
 }
@@ -482,7 +485,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .assets th { font-weight: 500; color: var(--text-muted); }
 .assets td:first-child { overflow-wrap: anywhere; }
 .assets td > a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
-@media (width < 40rem) {
+@media not all and (width >= 40rem) {
     .assets thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
     .assets tr {
         display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-4);
@@ -581,7 +584,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .footer ul { list-style: none; margin: 0; padding: 0; }
 .footer li a { color: var(--text-muted); }
 @media (pointer: coarse) { .footer li a { display: inline-flex; align-items: center; min-block-size: 2.75rem; } }
-@media (width < 53.75rem) {
+@media not all and (width >= 53.75rem) {
     .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .footer__grid > :first-child { grid-column: 1 / -1; }
 }

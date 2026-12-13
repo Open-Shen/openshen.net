@@ -30,9 +30,12 @@ const walk = (dir) => {
 };
 walk(cssDir);
 const all = css.join("\n");
-for (const needle of ["light-dark(", "animation-timeline", "inset-inline", "/resources/scenes/celestia.webp", ":dir(rtl)"]) {
+for (const needle of ["light-dark(", "animation-timeline", "inset-inline", "/resources/scenes/celestia.webp"]) {
     if (!all.includes(needle)) problems.push(`built CSS lost "${needle}"`);
 }
+// Lightning CSS rewrites `:dir(rtl)` into `:lang()` lists for browsers before Chrome 120.
+if (!all.includes(":dir(rtl)") && !all.includes(":lang(ar)")) problems.push('built CSS lost ":dir(rtl)"');
+if (all.includes("@media not (")) problems.push('built CSS has a bare "@media not (", which Chromium 100 never matches');
 
 if (problems.length) {
     console.error(`[check-export] ${problems.length} problem(s):\n  ${problems.join("\n  ")}`);
