@@ -25,6 +25,8 @@ services:
             GITLAB_API_URL: http://mock-github:4010
             GITHUB_TOKEN: ""
             SITE_URL: http://localhost:8080
+        # The SDK host only lets Cloudflare and the production server in.
+        extra_hosts: !reset []
 
     web:
         build:
