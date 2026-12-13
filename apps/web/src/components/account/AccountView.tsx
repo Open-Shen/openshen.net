@@ -110,14 +110,14 @@ export function AccountView() {
         <div className="account">
             {banner?.kind === "success" && <Notice kind="success">{banner.text}</Notice>}
             {banner?.kind === "error" && <ErrorNotice error={banner.error} />}
-            {/* Summary moves instead, so a pick doesn't remount the panel and drop its notice. */}
-            {!autoNamed && <Summary account={account} />}
-            <UsernamePanel account={account} autoNamed={autoNamed} onChanged={load} />
-            {autoNamed && <Summary account={account} />}
-            <PasswordPanel account={account} onChanged={load} />
-            {config?.mail && <EmailPanel account={account} />}
-            <IdentitiesPanel account={account} identities={identities} config={config} onChanged={load} />
-            <DeletePanel account={account} onDeleted={setDeletedUntil} />
+            <div className="account__grid">
+                <Summary account={account} />
+                <IdentitiesPanel account={account} identities={identities} config={config} onChanged={load} />
+                <UsernamePanel account={account} autoNamed={autoNamed} onChanged={load} />
+                {config?.mail && <EmailPanel account={account} />}
+                <PasswordPanel account={account} onChanged={load} />
+                <DeletePanel account={account} inline={autoNamed} onDeleted={setDeletedUntil} />
+            </div>
         </div>
     );
 }
@@ -213,12 +213,37 @@ function UsernamePanel({
         });
     }
 
+    if (autoNamed) {
+        return (
+            <section className="panel panel--row panel--choose" aria-labelledby="username-h">
+                <form className="choose" onSubmit={submit}>
+                    <h2 className="panel__title" id="username-h">
+                        {a.usernameChooseHeading}
+                    </h2>
+                    <div className="choose__input">
+                        <input
+                            name="username"
+                            aria-labelledby="username-h"
+                            autoComplete="username"
+                            required
+                            minLength={3}
+                            maxLength={64}
+                            autoCapitalize="none"
+                            spellCheck={false}
+                        />
+                        <Submit busy={busy}>{a.saveUsername}</Submit>
+                    </div>
+                </form>
+                <ErrorNotice error={error} />
+            </section>
+        );
+    }
+
     return (
         <section className="panel" aria-labelledby="username-h">
             <h2 className="panel__title" id="username-h">
-                {autoNamed ? a.usernameChooseHeading : a.usernameHeading}
+                {a.usernameHeading}
             </h2>
-            {autoNamed && <p className="muted">{fmt(a.usernameChooseText, { username: account.username })}</p>}
             {done && <Notice kind="success">{a.usernameChanged}</Notice>}
             <ErrorNotice error={error} />
             <form className="form" onSubmit={submit}>
@@ -227,7 +252,7 @@ function UsernamePanel({
                     hint={a.usernameHint}
                     name="username"
                     autoComplete="username"
-                    defaultValue={autoNamed ? "" : account.username}
+                    defaultValue={account.username}
                     required
                     minLength={3}
                     maxLength={64}
@@ -445,7 +470,15 @@ function IdentitiesPanel({
     );
 }
 
-function DeletePanel({ account, onDeleted }: { account: Account; onDeleted: (purgeAfterMs: number) => void }) {
+function DeletePanel({
+    account,
+    inline,
+    onDeleted,
+}: {
+    account: Account;
+    inline: boolean;
+    onDeleted: (purgeAfterMs: number) => void;
+}) {
     const { m } = useSite();
     const a = m.account;
     const { busy, error, run } = useSubmit();
@@ -460,6 +493,39 @@ function DeletePanel({ account, onDeleted }: { account: Account; onDeleted: (pur
             onDeleted(purge);
             return null;
         });
+    }
+
+    if (inline) {
+        return (
+            <section className="panel panel--danger panel--row" aria-labelledby="delete-h">
+                <form className="choose" onSubmit={submit}>
+                    <h2 className="panel__title" id="delete-h">
+                        <Icon name="trash" />
+                        {a.deleteHeading}
+                    </h2>
+                    <div className="choose__input">
+                        {account.has_password && (
+                            <input
+                                name="current_password"
+                                type="password"
+                                aria-label={a.currentPassword}
+                                placeholder={a.currentPassword}
+                                autoComplete="current-password"
+                                required
+                            />
+                        )}
+                        <label className="check">
+                            <input type="checkbox" name="confirm" required />
+                            {a.deleteConfirm}
+                        </label>
+                        <Submit busy={busy} danger>
+                            {a.deleteSubmit}
+                        </Submit>
+                    </div>
+                </form>
+                <ErrorNotice error={error} />
+            </section>
+        );
     }
 
     return (
