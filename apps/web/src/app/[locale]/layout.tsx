@@ -18,7 +18,12 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
     colorScheme: "light dark",
-    themeColor: brandColor,
+    // Safari takes the first match, Discord the last tag. Hexes mirror --canvas in globals.css.
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#f6f6fc" },
+        { media: "(prefers-color-scheme: dark)", color: "#16162b" },
+        { color: brandColor },
+    ],
 };
 
 export default async function LocaleLayout({
