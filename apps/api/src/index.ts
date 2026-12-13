@@ -27,6 +27,8 @@ const autopatch = Object.fromEntries(
         cachedLoader(() => loadStream({ github, gitlab }, streams[id]), {
             ttlMs: config.ttlMs,
             staleWhileRevalidate: true,
+            // Each load is dozens of GitLab calls; retrying per request keeps a 429 going.
+            retryAfterMs: 60_000,
         }),
     ]),
 ) as Record<StreamId, CachedLoader<AutopatchRelease[]>>;

@@ -9,7 +9,7 @@ export interface CacheOptions<T> {
     ttlMs: number | ((value: T) => number);
     /** Serve a stale value at once and reload in the background. */
     staleWhileRevalidate?: boolean;
-    /** After a failed reload, serve the stale value this long before trying again. */
+    /** After a failed load, serve the stale value (or rethrow the error) this long before trying again. */
     retryAfterMs?: number;
     now?: () => number;
 }
@@ -17,13 +17,15 @@ export interface CacheOptions<T> {
 /**
  * Keeps the last good value of `load`. While fresh it is served as is. Once stale, the next caller
  * waits for one shared reload; if the reload fails, the stale value is served and the next caller
- * tries again, or waits `retryAfterMs` first. With no value yet, a failure is thrown.
+ * tries again, or waits `retryAfterMs` first. With no value yet, a failure is thrown, and with
+ * `retryAfterMs` the same error is thrown until then.
  */
 export function cachedLoader<T>(load: () => Promise<T>, options: CacheOptions<T>): CachedLoader<T> {
     const now = options.now ?? Date.now;
     let current: { value: T; loadedAt: number; ttl: number } | undefined;
     let inflight: Promise<T> | undefined;
     let retryAt = 0;
+    let lastError: unknown;
 
     const ttlFor = (value: T) =>
         typeof options.ttlMs === "function" ? options.ttlMs(value) : options.ttlMs;
@@ -40,6 +42,8 @@ export function cachedLoader<T>(load: () => Promise<T>, options: CacheOptions<T>
                     console.warn("[cache] reload failed, serving the last good value:", error);
                     return current.value;
                 }
+                lastError = error;
+                retryAt = now() + (options.retryAfterMs ?? 0);
                 throw error;
             })
             .finally(() => {
@@ -50,6 +54,7 @@ export function cachedLoader<T>(load: () => Promise<T>, options: CacheOptions<T>
 
     return {
         get() {
+            if (!current && lastError !== undefined && now() < retryAt) return Promise.reject(lastError);
             if (current && (now() - current.loadedAt < current.ttl || now() < retryAt)) return Promise.resolve(current.value);
             if (current && options.staleWhileRevalidate) {
                 // reload() already logs a failure.
