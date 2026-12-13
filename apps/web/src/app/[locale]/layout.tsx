@@ -26,6 +26,13 @@ export const viewport: Viewport = {
     ],
 };
 
+const darkThemeFlag = `{
+const q = matchMedia("(prefers-color-scheme: dark)");
+const set = () => q.matches ? document.documentElement.dataset.theme = "dark" : delete document.documentElement.dataset.theme;
+set();
+q.addEventListener("change", set);
+}`;
+
 export default async function LocaleLayout({
     children,
     params,
@@ -39,8 +46,10 @@ export default async function LocaleLayout({
     const m = getMessages(locale);
 
     return (
-        <html lang={info.lang} dir={info.dir}>
+        <html lang={info.lang} dir={info.dir} suppressHydrationWarning>
             <head>
+                {/* Dark Reader treats data-theme="dark" as a declared theme and stays off. */}
+                <script dangerouslySetInnerHTML={{ __html: darkThemeFlag }} />
                 {/* Fonts are always fetched in CORS mode; without crossorigin the preload is fetched twice. */}
                 <link rel="preload" href="/resources/fonts/Inter-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
                 <link rel="preload" href="/resources/fonts/Rubik-700.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
