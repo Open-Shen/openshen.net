@@ -98,7 +98,7 @@ describe("loadStream from GitLab", () => {
                 return new Response("x", { status: 206, headers: { "content-range": "bytes 0-0/2048" } });
             },
             // A host that ignores Range: the full length comes from Content-Length.
-            "https://gl.test/d/v1.0.0/patch.dll": () => new Response("12345", { headers: { "content-length": "5" } }),
+            "https://store.test/v1.0.0/patch.dll": () => new Response("12345", { headers: { "content-length": "5" } }),
         });
         const github = createGitHubClient({ apiUrl: "https://api.test", timeoutMs: 1000, fetch });
         const gitlab = createGitLabClient({ apiUrl: "https://gl.test", timeoutMs: 1000, fetch });
@@ -242,17 +242,26 @@ describe("autopatch routes", () => {
     });
 });
 
-test("GitLab token goes to the API, not to asset downloads", async () => {
+test("GitLab token goes to the API host only, not where its downloads redirect", async () => {
     const seen: Record<string, string | undefined> = {};
-    const record = (key: string) => (init?: RequestInit) => {
-        seen[key] = (init?.headers as Record<string, string>)["PRIVATE-TOKEN"];
-        return key === "api" ? json([]) : new Response("x");
-    };
-    const fetch = fakeFetch({ "https://gl.test/api/": record("api"), "https://dl.test/": record("dl") });
+    const fetch = fakeFetch({
+        "https://gl.test/api/v4/projects/a%2Fb/releases": (init) => {
+            seen.list = (init?.headers as Record<string, string>)["PRIVATE-TOKEN"];
+            return json([]);
+        },
+        "https://gl.test/api/v4/projects/a%2Fb/packages/": (init) => {
+            seen.pkg = (init?.headers as Record<string, string>)["PRIVATE-TOKEN"];
+            return new Response(null, { status: 302, headers: { location: "https://dl.test/signed" } });
+        },
+        "https://dl.test/": (init) => {
+            seen.dl = (init?.headers as Record<string, string>)["PRIVATE-TOKEN"];
+            return new Response("sums");
+        },
+    });
     const gitlab = createGitLabClient({ apiUrl: "https://gl.test", token: "t0k", timeoutMs: 1000, fetch });
     await gitlab.listReleases("a/b");
-    await gitlab.downloadText("https://dl.test/SHA256SUMS");
-    expect(seen).toEqual({ api: "t0k", dl: undefined });
+    expect(await gitlab.downloadText("https://gl.test/api/v4/projects/a%2Fb/packages/generic/x/1/SHA256SUMS")).toBe("sums");
+    expect(seen).toEqual({ list: "t0k", pkg: "t0k", dl: undefined });
 });
 
 test("a 429 on a GitLab checksum file fails the load instead of dropping the hashes", async () => {

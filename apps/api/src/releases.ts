@@ -192,7 +192,8 @@ export async function resolveGitLabFiles(
     if (links.length === 0) return {};
     const hashes = await hashesFromChecksumAssets(
         release.assets.links,
-        (l) => gitlab.downloadText(linkUrl(l)),
+        // Read through `url`, the API's package path, so GITLAB_TOKEN covers it.
+        (l) => gitlab.downloadText(l.url),
         links.map((l) => l.name),
         `${path} ${release.tag_name}`,
     );
@@ -200,9 +201,9 @@ export async function resolveGitLabFiles(
     await Promise.all(
         links.map(async (l) => {
             const url = linkUrl(l);
-            const size = await gitlab.sizeOf(url).catch((error: unknown) => {
+            const size = await gitlab.sizeOf(l.url).catch((error: unknown) => {
                 rethrowIfTransient(error);
-                console.warn(`[releases] no size for ${url}:`, error);
+                console.warn(`[releases] no size for ${l.url}:`, error);
                 return null;
             });
             files[l.name] = { name: l.name, size: size ?? 0, sha256: hashes.get(l.name) ?? null, url };

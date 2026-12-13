@@ -29,7 +29,7 @@ export class GitLabError extends Error {
 
 export interface GitLabClientOptions {
     apiUrl: string;
-    /** Sent to the API only, never to asset downloads on other hosts. */
+    /** Sent to `apiUrl`'s `/api/` paths only, never to other hosts. */
     token?: string;
     timeoutMs: number;
     fetch?: typeof fetch;
@@ -53,19 +53,24 @@ export function linkUrl(link: GitLabLink): string {
 export function createGitLabClient(options: GitLabClientOptions): GitLabClient {
     const doFetch = options.fetch ?? fetch;
 
-    function get(url: string, headers: Record<string, string> = {}) {
-        return doFetch(url, {
-            headers: { "User-Agent": USER_AGENT, ...headers },
-            redirect: "follow",
+    // The token goes to the API host only; package downloads redirect to object storage.
+    async function get(url: string, headers: Record<string, string> = {}, hops = 5): Promise<Response> {
+        const withToken = options.token !== undefined && url.startsWith(`${options.apiUrl}/api/`);
+        const res = await doFetch(url, {
+            headers: { "User-Agent": USER_AGENT, ...headers, ...(withToken ? { "PRIVATE-TOKEN": options.token! } : {}) },
+            redirect: withToken ? "manual" : "follow",
             signal: AbortSignal.timeout(options.timeoutMs),
         });
+        const next = withToken && res.status >= 300 && res.status < 400 && res.headers.get("location");
+        if (!next || hops === 0) return res;
+        await res.body?.cancel();
+        return get(new URL(next, url).href, headers, hops - 1);
     }
 
     return {
         async listReleases(projectPath) {
             const path = `/api/v4/projects/${encodeURIComponent(projectPath)}/releases?per_page=20`;
-            const auth: Record<string, string> = options.token ? { "PRIVATE-TOKEN": options.token } : {};
-            const res = await get(`${options.apiUrl}${path}`, { Accept: "application/json", ...auth });
+            const res = await get(`${options.apiUrl}${path}`, { Accept: "application/json" });
             if (!res.ok) throw new GitLabError(`GitLab answered ${res.status} for ${path}`, res.status);
             return (await res.json()) as GitLabRelease[];
         },
