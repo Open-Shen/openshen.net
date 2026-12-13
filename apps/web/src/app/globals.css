@@ -492,21 +492,25 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
 }
 .account__grid > .panel { align-content: start; }
-/* A Discord-made account picks its name before anything else, on one full-width line. */
-.account__grid > .panel--choose { order: -1; grid-column: 1 / -1; }
+/* A Discord-made account picks its name first; it and Delete then sit on full-width lines. */
+.account__grid > .panel--row { grid-column: 1 / -1; }
+.account__grid > .panel--choose { order: -1; }
 .choose { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); }
-.choose__input { display: flex; gap: var(--space-3); flex: 1 1 20rem; max-inline-size: 32rem; }
-.choose__input input { flex: 1; min-inline-size: 0; }
+.choose__input {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+    gap: var(--space-3) var(--space-4); flex: 1 1 20rem; max-inline-size: 40rem;
+}
+.choose__input > input { flex: 1 1 12rem; min-inline-size: 0; }
 .form { display: grid; gap: var(--space-4); }
 .field { display: grid; gap: var(--space-1); }
 .field[hidden] { display: none; }
 .field label, .field__label { font-weight: 500; }
-.field input, .choose input {
+.field input, .choose__input > input {
     min-block-size: 2.75rem; padding: 0.5rem 0.75rem; inline-size: 100%;
     border: 1px solid var(--border-strong); border-radius: var(--radius-control);
     background: var(--surface); color: var(--text); font: inherit;
 }
-.field input:user-invalid, .choose input:user-invalid { border-color: var(--danger); }
+.field input:user-invalid, .choose__input > input:user-invalid { border-color: var(--danger); }
 .field__hint { font-size: var(--text-small); line-height: 1.5; color: var(--text-muted); }
 .field__hint--error { color: var(--danger); }
 .turnstile { min-block-size: 65px; }
