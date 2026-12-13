@@ -35,6 +35,7 @@ export const streams: Record<StreamId, Stream> = {
         assets: {
             "windows-x86": "ys-compass-windows-x86.exe",
             "linux-x86": "ys-compass-linux-x86",
+            "linux-x86-appimage": "ys-compass-linux-x86.AppImage",
         },
     },
     resources: {
