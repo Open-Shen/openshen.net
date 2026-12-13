@@ -110,14 +110,20 @@ export function AccountView() {
         <div className="account">
             {banner?.kind === "success" && <Notice kind="success">{banner.text}</Notice>}
             {banner?.kind === "error" && <ErrorNotice error={banner.error} />}
-            {/* Summary moves instead, so a pick doesn't remount the panel and drop its notice. */}
-            {!autoNamed && <Summary account={account} />}
-            <UsernamePanel account={account} autoNamed={autoNamed} onChanged={load} />
-            {autoNamed && <Summary account={account} />}
-            <PasswordPanel account={account} onChanged={load} />
-            {config?.mail && <EmailPanel account={account} />}
-            <IdentitiesPanel account={account} identities={identities} config={config} onChanged={load} />
-            <DeletePanel account={account} onDeleted={setDeletedUntil} />
+            <div className="account__cols">
+                <div className="account__col">
+                    {/* Summary moves instead, so a pick doesn't remount the panel and drop its notice. */}
+                    {!autoNamed && <Summary account={account} />}
+                    <UsernamePanel account={account} autoNamed={autoNamed} onChanged={load} />
+                    {autoNamed && <Summary account={account} />}
+                    <PasswordPanel account={account} onChanged={load} />
+                </div>
+                <div className="account__col">
+                    {config?.mail && <EmailPanel account={account} />}
+                    <IdentitiesPanel account={account} identities={identities} config={config} onChanged={load} />
+                    <DeletePanel account={account} onDeleted={setDeletedUntil} />
+                </div>
+            </div>
         </div>
     );
 }
