@@ -90,14 +90,14 @@ describe("loadReleases", () => {
         assets: [
             {
                 id: 1,
-                name: "openshen-server-windows-x64.zip",
+                name: "open-shen-windows-x86_64.zip",
                 size: 41_000_000,
                 digest: `sha256:${H("1")}`,
                 browser_download_url: "https://dl.test/server-win.zip",
             },
             {
                 id: 2,
-                name: "openshen-server-linux-x64.tar.gz",
+                name: "open-shen-linux-x86_64.tar.gz",
                 size: 39_000_000,
                 digest: null,
                 browser_download_url: "https://dl.test/server-linux.tar.gz",
@@ -129,7 +129,7 @@ describe("loadReleases", () => {
             [clientReleases]: () => new Response("boom", { status: 500 }),
             [releasesUrl(projects.launcher)]: () =>
                 json([release({ tag_name: "v0.9.2", prerelease: true, published_at: "2026-11-18T00:00:00Z" })]),
-            "https://dl.test/SHA256SUMS": () => new Response(`${H("2")}  openshen-server-linux-x64.tar.gz\n`),
+            "https://dl.test/SHA256SUMS": () => new Response(`${H("2")}  open-shen-linux-x86_64.tar.gz\n`),
         });
     }
 
@@ -146,11 +146,11 @@ describe("loadReleases", () => {
         const server = data.projects.server;
         if (server.state !== "ok") throw new Error("server should load");
         expect(server.release.version).toBe("1.0.0");
-        expect(server.release.files["openshen-server-windows-x64.zip"]?.sha256).toBe(H("1"));
+        expect(server.release.files["open-shen-windows-x86_64.zip"]?.sha256).toBe(H("1"));
         // Taken from the SHA256SUMS asset, because the asset itself has no digest.
-        expect(server.release.files["openshen-server-linux-x64.tar.gz"]?.sha256).toBe(H("2"));
+        expect(server.release.files["open-shen-linux-x86_64.tar.gz"]?.sha256).toBe(H("2"));
         // Not published on this release: left out, the site falls back to the config.
-        expect(server.release.files["openshen-server-linux-arm64.tar.gz"]).toBeUndefined();
+        expect(server.release.files["open-shen-bin-linux-x86"]).toBeUndefined();
 
         const launcher = data.projects.launcher;
         expect(launcher.state === "ok" && launcher.release.prerelease).toBe(true);
@@ -389,7 +389,7 @@ describe("app", () => {
         expect(none.headers.get("location")).toBe("https://github.com/Open-Shen/installer/releases");
 
         // Only renamed files are proxied, so this is no open relay.
-        expect((await get("server/openshen-server-windows-x64.zip")).status).toBe(404);
+        expect((await get("server/open-shen-windows-x86_64.zip")).status).toBe(404);
         expect((await get("toString/x")).status).toBe(404);
     });
 });

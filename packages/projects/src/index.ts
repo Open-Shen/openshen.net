@@ -34,6 +34,8 @@ export interface ProjectFile {
     system: SystemId | null;
     /** Short file type shown in chips: "EXE", "AppImage", "ZIP", "TAR.GZ", "DLL". */
     type: string;
+    /** The project this file belongs to when another project's release ships it. */
+    partOf?: ProjectId;
 }
 
 export interface Project {
@@ -76,9 +78,11 @@ export const projects: Record<ProjectId, Project> = {
         releases: { github: { owner: "KingRainbow44", repo: "Open-Shen" } },
         status: "prerelease",
         files: [
-            { name: "openshen-server-windows-x64.zip", system: "windows", type: "ZIP" },
-            { name: "openshen-server-linux-x64.tar.gz", system: "linux", type: "TAR.GZ" },
-            { name: "openshen-server-linux-arm64.tar.gz", system: "arm", type: "TAR.GZ" },
+            { name: "open-shen-windows-x86_64.zip", system: "windows", type: "ZIP" },
+            { name: "open-shen-linux-x86_64.tar.gz", system: "linux", type: "TAR.GZ" },
+            { name: "open-shen-bin-windows-x86.exe", system: "windows", type: "EXE" },
+            { name: "open-shen-bin-linux-x86", system: "linux", type: "Binary" },
+            { name: "openshen-windows-x86_64.zip", partOf: "client", system: "windows", type: "ZIP" },
         ],
     },
     client: {

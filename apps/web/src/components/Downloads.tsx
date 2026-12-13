@@ -155,6 +155,7 @@ function FileTable({ project, view }: { project: Project; view: ProjectView }) {
                                     <a href={downloadUrl(project, file, view)} translate="no">
                                         {file.saveAs ?? file.name}
                                     </a>
+                                    {file.partOf ? <span className="muted"> {m.projects[file.partOf].name}</span> : null}
                                 </td>
                                 <td role="cell">{systemRow(m, file)}</td>
                                 <td role="cell">
