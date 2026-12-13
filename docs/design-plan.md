@@ -225,19 +225,23 @@ Fonts ship with the site. Nothing loads from a third-party host at run time.
 
 ```
 resources/fonts/
-  Rubik-Variable.woff2      variable, wght 300 to 900
-  Inter-Variable.woff2      variable, wght 100 to 900, opsz 14 to 32
+  Rubik-600.woff2, Rubik-700.woff2
+  Inter-400.woff2, Inter-500.woff2, Inter-600.woff2, Inter-700.woff2
+  Rubik-Variable.woff2      variable, wght 300 to 900; source of the static files
+  Inter-Variable.woff2      variable, wght 100 to 900, opsz 14 to 32; source of the static files
   OFL-Rubik.txt
   OFL-Inter.txt
 ```
 
 - Both families use the SIL Open Font License. Keep the licence files beside the fonts.
-- One variable file per family, so five weights cost two requests. No `unicode-range` subsetting
-  in the first version.
-- `@font-face` uses `url()` sources only, with no `local()`: an installed static face could stand
-  in for the variable range and fake the bold weights. `font-display: swap`.
-- Preload both files with
-  `<link rel="preload" href="/resources/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>`
+- The site serves one static file per weight it uses: Inter 400, 500, 600 and 700, Rubik 600 and
+  700. The game's embedded browser runs under Wine, whose text stack ignores a variable font's
+  axes and draws every weight at the font's default (Rubik Light, for instance). No
+  `unicode-range` subsetting in the first version.
+- `@font-face` uses `url()` sources only, with no `local()`: an installed face with the same name
+  could stand in for ours. `font-display: swap`.
+- Preload Inter 400 and Rubik 700 with
+  `<link rel="preload" href="/resources/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>`
   (and the same for Rubik). Fonts are always fetched in CORS mode, so a preload without
   `crossorigin` is fetched twice.
 - The files are in the repository. Where they came from, so an update can repeat it:
@@ -250,6 +254,10 @@ resources/fonts/
     `python3 -m fontTools.ttLib.woff2 compress -o Rubik-Variable.woff2 "Rubik[wght].ttf"`
     (needs `fonttools` and `brotli`). The result is `Rubik-Variable.woff2` (112 KB); the licence
     is saved as `OFL-Rubik.txt`.
+  - The static files are instances of the variable ones, Inter at its text optical size:
+    `python3 -m fontTools.varLib.instancer -o Inter-500.woff2 Inter-Variable.woff2 wght=500 opsz=14`
+    and `python3 -m fontTools.varLib.instancer -o Rubik-700.woff2 Rubik-Variable.woff2 wght=700`,
+    once per weight.
 - Chinese, Japanese and Korean use the reader's system fonts. A web font for those scripts is too
   large to justify. `--font-script` is chosen by page language, with the language's own families
   before `system-ui`:
@@ -1406,7 +1414,7 @@ There are no entrance animations on scroll, no hover lifts, and no looping anima
 
 ```
 resources/
-  fonts/     Rubik-Variable.woff2, Inter-Variable.woff2, OFL-Rubik.txt, OFL-Inter.txt
+  fonts/     Rubik-{600,700}.woff2, Inter-{400,500,600,700}.woff2, the variable sources, OFL files
   icons/     LICENSE (Phosphor)  (not yet present)
   scenes/    hero-light.svg, hero-dark.svg, contribute-light.svg, contribute-dark.svg
 docs/

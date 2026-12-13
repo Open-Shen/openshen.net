@@ -15,7 +15,7 @@ for (const locale of locales) {
         if (!existsSync(file)) problems.push(`missing ${file}`);
     }
 }
-for (const file of ["sitemap.xml", "robots.txt", "resources/fonts/Inter-Variable.woff2", "resources/scenes/celestia.webp"]) {
+for (const file of ["sitemap.xml", "robots.txt", "resources/fonts/Inter-400.woff2", "resources/scenes/celestia.webp"]) {
     if (!existsSync(join(out, file))) problems.push(`missing ${file}`);
 }
 

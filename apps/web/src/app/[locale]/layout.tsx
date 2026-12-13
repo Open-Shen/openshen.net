@@ -37,8 +37,8 @@ export default async function LocaleLayout({
         <html lang={info.lang} dir={info.dir}>
             <head>
                 {/* Fonts are always fetched in CORS mode; without crossorigin the preload is fetched twice. */}
-                <link rel="preload" href="/resources/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-                <link rel="preload" href="/resources/fonts/Rubik-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+                <link rel="preload" href="/resources/fonts/Inter-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+                <link rel="preload" href="/resources/fonts/Rubik-700.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
                 {/* Next only picks up icon files in ico, jpg, png and svg, so the webp one is linked here. */}
                 <link rel="icon" href="/resources/brand/icon.webp" type="image/webp" sizes="256x256" />
                 <link rel="icon" href="/favicon.ico" sizes="48x48" />

@@ -4,18 +4,13 @@
  */
 
 /* 3.2 Fonts: vendored, url() sources only, no local(). */
-@font-face {
-    font-family: "Rubik";
-    src: url("/resources/fonts/Rubik-Variable.woff2") format("woff2");
-    font-weight: 300 900;
-    font-display: swap;
-}
-@font-face {
-    font-family: "Inter";
-    src: url("/resources/fonts/Inter-Variable.woff2") format("woff2");
-    font-weight: 100 900;
-    font-display: swap;
-}
+/* Static weights: the game's browser under Wine draws variable fonts at their default weight. */
+@font-face { font-family: "Rubik"; src: url("/resources/fonts/Rubik-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("/resources/fonts/Rubik-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/resources/fonts/Inter-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/resources/fonts/Inter-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/resources/fonts/Inter-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/resources/fonts/Inter-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 /* 2.1 Palette and 2.2 semantic tokens. Components use the semantic names only. */
 :root {
@@ -559,7 +554,8 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .centered .btn-row > :not(.btn) { align-self: center; }
 .centered .btn--discord { justify-self: stretch; }
 .centered .turnstile { display: grid; justify-content: center; }
-.btn--discord:hover { background: color-mix(in srgb, var(--discord) 85%, #000); }
+/* Discord's colour mixed 85% with black, written out so Chromium 100 gets it too. */
+.btn--discord:hover { background: #4b56ce; }
 .badge--danger { color: var(--danger); }
 .panel__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .panel__title { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-h3); }
@@ -587,6 +583,18 @@ ul.identities { list-style: none; margin: 0; padding: 0; }
 @media not all and (width >= 53.75rem) {
     .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .footer__grid > :first-child { grid-column: 1 / -1; }
+}
+
+/* Chromium 100 lacks color-mix() and dvb, and a value holding var() can't fall back in place. */
+@supports not (color: color-mix(in srgb, red, red)) {
+    .header, .btn--secondary { background: var(--canvas); }
+    .nav a:hover, .nav button:hover, .menu-btn:hover, .menu :is(a, button):hover, .langs a:hover, .btn--secondary:hover { background: var(--border); }
+    .btn--danger:hover { background: var(--danger); }
+    .panel--danger { border-color: var(--danger); }
+}
+@supports not (block-size: 1dvb) {
+    .menu { max-block-size: calc(100vh - var(--header-h)); }
+    .langs { inset-inline-end: max(var(--gutter), (100vw - 75rem) / 2 + var(--gutter)); max-block-size: calc(100vh - var(--header-h) - var(--space-4)); }
 }
 
 /* 9 Forced colours */
