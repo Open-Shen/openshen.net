@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { localeInfo, locales, type Locale } from "@/i18n/locales";
 
 export const siteUrl = (process.env.SITE_URL ?? "https://openshen.net").replace(/\/+$/, "");
-export const socialImage = "/resources/social/openshen-social.png";
+export const socialImage = "/resources/social/openshen-social.png?v=2";
 /** The logo's average color. */
 export const brandColor = "#7F7FCB";
 
