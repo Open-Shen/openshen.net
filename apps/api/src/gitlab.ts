@@ -11,6 +11,7 @@ export interface GitLabRelease {
     released_at: string | null;
     created_at: string;
     upcoming_release?: boolean;
+    description?: string | null;
     assets: { links: GitLabLink[] };
     /** `self` is the release's web page. */
     _links?: { self?: string };

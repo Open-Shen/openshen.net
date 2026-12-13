@@ -68,6 +68,7 @@ export interface ListedRelease {
     published: number;
     prerelease: boolean;
     url: string;
+    notes?: string;
     files: () => Promise<Record<string, ReleaseFile>>;
 }
 
@@ -93,6 +94,7 @@ export async function listReleases(
                 published: publishedTime(r),
                 prerelease: r.prerelease,
                 url: r.html_url,
+                notes: r.body ?? "",
                 files: () => resolveFiles(clients.github, r, names),
             }));
     }
@@ -104,6 +106,7 @@ export async function listReleases(
             published: Date.parse(r.released_at ?? r.created_at),
             prerelease: looksPrerelease(versionFromTag(r.tag_name)),
             url: r._links?.self ?? `https://gitlab.com/${source.gitlab}/-/releases/${encodeURIComponent(r.tag_name)}`,
+            notes: r.description ?? "",
             files: () => resolveGitLabFiles(clients.gitlab, source.gitlab, r, names),
         }));
 }

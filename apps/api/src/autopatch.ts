@@ -51,6 +51,7 @@ export interface AutopatchRelease {
     version: string;
     prerelease: boolean;
     released: string;
+    gameVersion?: string;
     /** By asset name; only the stream's assets that the release carries. */
     files: Record<string, ReleaseFile>;
 }
@@ -60,6 +61,7 @@ export interface ManifestEntry {
     sha256: string;
     size: number;
     released: string;
+    game_version?: string;
 }
 
 export interface Manifest {
@@ -74,6 +76,11 @@ function isVersion(v: string): boolean {
     return VERSION.test(v) && v !== "latest";
 }
 
+/** The `Game version: 6.2.0` line of a release's notes, if it has one. */
+function gameVersionFrom(notes: string | undefined): string | undefined {
+    return /^[ \t]*game version:[ \t]*([0-9][0-9A-Za-z.+-]*)[ \t]*$/im.exec(notes ?? "")?.[1];
+}
+
 /** A stream's releases from GitHub or GitLab, newest first. Nothing is kept beyond the caller's cache. */
 export async function loadStream(clients: Clients, stream: Stream): Promise<AutopatchRelease[]> {
     const list = await listReleases(clients, stream.source, Object.values(stream.assets));
@@ -84,6 +91,7 @@ export async function loadStream(clients: Clients, stream: Stream): Promise<Auto
                 version,
                 prerelease: r.prerelease || looksPrerelease(version),
                 released: new Date(r.published).toISOString(),
+                gameVersion: gameVersionFrom(r.notes),
                 files: await r.files(),
             };
         }),
@@ -121,6 +129,7 @@ export function buildManifest(releases: AutopatchRelease[], asset: string): Mani
             sha256: f.sha256,
             size: f.size,
             released: r.released,
+            ...(r.gameVersion && { game_version: r.gameVersion }),
         })),
     };
 }

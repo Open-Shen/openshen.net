@@ -86,7 +86,7 @@ describe("loadStream from GitLab", () => {
         ];
         const releases: GitLabRelease[] = [
             { tag_name: "v1.1.0", released_at: "2027-01-01T00:00:00Z", created_at: "", upcoming_release: true, assets: { links: links("v1.1.0") } },
-            { tag_name: "v1.0.0", released_at: "2026-11-25T08:00:00Z", created_at: "", assets: { links: links("v1.0.0") } },
+            { tag_name: "v1.0.0", released_at: "2026-11-25T08:00:00Z", created_at: "", description: "Fixes.\n\nGame version: 6.2.0\n", assets: { links: links("v1.0.0") } },
         ];
         const ranges: string[] = [];
         const fetch = fakeFetch({
@@ -105,6 +105,8 @@ describe("loadStream from GitLab", () => {
         const out = await loadStream({ github, gitlab }, streams.client);
 
         expect(out.map((r) => r.version)).toEqual(["1.0.0"]);
+        expect(out[0]?.gameVersion).toBe("6.2.0");
+        expect(buildManifest(out, "open-shen-client-patch.dll")?.versions[0]?.game_version).toBe("6.2.0");
         expect(out[0]?.files["open-shen-client-offline.dll"]).toEqual({
             name: "open-shen-client-offline.dll",
             url: "https://gl.test/f/v1.0.0/offline.dll",

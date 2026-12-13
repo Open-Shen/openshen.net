@@ -18,6 +18,7 @@ export interface GitHubRelease {
     published_at: string | null;
     created_at: string;
     html_url: string;
+    body?: string | null;
     assets: GitHubAsset[];
 }
 
