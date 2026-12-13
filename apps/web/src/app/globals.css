@@ -566,7 +566,7 @@ a.wordmark { display: inline-flex; align-items: center; min-block-size: 2.75rem;
 .panel__title, .account .facts dd, .notice > div { overflow-wrap: anywhere; }
 .panel .form { margin-block-start: var(--space-2); }
 .panel--danger { border-color: color-mix(in srgb, var(--danger) 50%, var(--border)); }
-.identities { list-style: none; margin: 0; padding: 0; }
+ul.identities { list-style: none; margin: 0; padding: 0; }
 .identities li {
     display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-3); align-items: center;
     min-block-size: 3rem; border-block-start: 1px solid var(--border);
