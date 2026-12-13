@@ -143,7 +143,6 @@ const ko: Messages = {
         sourceCode: "소스 코드",
         discord: "Discord",
         contributing: "기여 가이드",
-        codeOfConduct: "행동 강령",
         licence: "라이선스",
     },
     licence: {

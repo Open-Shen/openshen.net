@@ -131,7 +131,6 @@ export const links = {
     releaseNotes: releasesPageUrl(projects.server),
     discord: "https://discord.gg/sJ7VatCYvZ",
     contributing: `${projects.server.sourceUrl}/blob/main/CONTRIBUTING.md`,
-    codeOfConduct: `${projects.server.sourceUrl}/blob/main/CODE_OF_CONDUCT.md`,
 } as const;
 
 /** The latest stable release's page, or the release list for a project on pre-releases. */

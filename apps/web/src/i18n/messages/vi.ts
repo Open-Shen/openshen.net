@@ -144,7 +144,6 @@ const vi: Messages = {
         sourceCode: "Mã nguồn",
         discord: "Discord",
         contributing: "Đóng góp",
-        codeOfConduct: "Quy tắc ứng xử",
         licence: "Giấy phép",
     },
     licence: {

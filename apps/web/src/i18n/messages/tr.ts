@@ -145,7 +145,6 @@ const tr: Messages = {
         sourceCode: "Kaynak kod",
         discord: "Discord",
         contributing: "Katkıda bulunma",
-        codeOfConduct: "Davranış kuralları",
         licence: "Lisans",
     },
     licence: {

@@ -145,7 +145,6 @@ const de: Messages = {
         sourceCode: "Quellcode",
         discord: "Discord",
         contributing: "Mitwirken",
-        codeOfConduct: "Verhaltenskodex",
         licence: "Lizenz",
     },
     licence: {

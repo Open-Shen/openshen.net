@@ -144,7 +144,6 @@ const ru: Messages = {
         sourceCode: "Исходный код",
         discord: "Discord",
         contributing: "Как помочь проекту",
-        codeOfConduct: "Правила поведения",
         licence: "Лицензия",
     },
     licence: {

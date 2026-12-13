@@ -143,7 +143,6 @@ const ja: Messages = {
         sourceCode: "ソースコード",
         discord: "Discord",
         contributing: "貢献ガイド",
-        codeOfConduct: "行動規範",
         licence: "ライセンス",
     },
     licence: {

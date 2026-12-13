@@ -144,7 +144,6 @@ const it: Messages = {
         sourceCode: "Codice sorgente",
         discord: "Discord",
         contributing: "Come contribuire",
-        codeOfConduct: "Codice di condotta",
         licence: "Licenza",
     },
     licence: {

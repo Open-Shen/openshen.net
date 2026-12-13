@@ -150,7 +150,6 @@ const en = {
         sourceCode: "Source Code",
         discord: "Discord",
         contributing: "Contributing",
-        codeOfConduct: "Code of Conduct",
         licence: "License",
     },
     licence: {

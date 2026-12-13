@@ -146,7 +146,6 @@ const fr: Messages = {
         sourceCode: "Code source",
         discord: "Discord",
         contributing: "Contribuer",
-        codeOfConduct: "Code de conduite",
         licence: "Licence",
     },
     licence: {

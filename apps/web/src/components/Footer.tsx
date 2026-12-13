@@ -36,9 +36,6 @@ export function Footer({ locale, m }: { locale: Locale; m: Messages }) {
                         <li>
                             <a href={links.contributing}>{f.contributing}</a>
                         </li>
-                        <li>
-                            <a href={links.codeOfConduct}>{f.codeOfConduct}</a>
-                        </li>
                     </ul>
                 </div>
                 <div>

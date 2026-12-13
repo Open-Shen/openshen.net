@@ -145,7 +145,6 @@ const pt: Messages = {
         sourceCode: "Código-fonte",
         discord: "Discord",
         contributing: "Como contribuir",
-        codeOfConduct: "Código de conduta",
         licence: "Licença",
     },
     licence: {

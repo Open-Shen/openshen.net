@@ -141,7 +141,6 @@ const zhHant: Messages = {
         sourceCode: "原始碼",
         discord: "Discord",
         contributing: "貢獻指南",
-        codeOfConduct: "行為準則",
         licence: "授權條款",
     },
     licence: {

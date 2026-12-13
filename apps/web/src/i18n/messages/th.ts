@@ -144,7 +144,6 @@ const th: Messages = {
         sourceCode: "ซอร์สโค้ด",
         discord: "Discord",
         contributing: "ร่วมพัฒนา",
-        codeOfConduct: "หลักปฏิบัติของชุมชน",
         licence: "สัญญาอนุญาต",
     },
     licence: {

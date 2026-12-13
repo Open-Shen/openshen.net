@@ -145,7 +145,6 @@ const id: Messages = {
         sourceCode: "Kode sumber",
         discord: "Discord",
         contributing: "Berkontribusi",
-        codeOfConduct: "Kode etik",
         licence: "Lisensi",
     },
     licence: {
