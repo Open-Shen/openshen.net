@@ -13,6 +13,8 @@ services:
         environment:
             # Optional, read-only, no scopes: raises GitHub's limit to 5,000 requests an hour.
             GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+            # Optional, read_api scope: gitlab.com answers anonymous calls from this host with 429.
+            GITLAB_TOKEN: ${GITLAB_TOKEN:-}
             RELEASES_TTL_SECONDS: ${RELEASES_TTL_SECONDS:-600}
             # Account pages: see .env.example. Secrets stay on this service, never in the web image.
             SITE_URL: ${SITE_URL:-https://openshen.net}

@@ -16,7 +16,11 @@ const github = createGitHubClient({
     token: config.githubToken,
     timeoutMs: config.timeoutMs,
 });
-const gitlab = createGitLabClient({ apiUrl: config.gitlabApiUrl, timeoutMs: config.timeoutMs });
+const gitlab = createGitLabClient({
+    apiUrl: config.gitlabApiUrl,
+    token: config.gitlabToken,
+    timeoutMs: config.timeoutMs,
+});
 const autopatch = Object.fromEntries(
     streamIds.map((id) => [
         id,

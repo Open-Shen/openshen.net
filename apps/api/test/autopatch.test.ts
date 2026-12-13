@@ -241,3 +241,16 @@ describe("autopatch routes", () => {
         expect(res.status).toBe(502);
     });
 });
+
+test("GitLab token goes to the API, not to asset downloads", async () => {
+    const seen: Record<string, string | undefined> = {};
+    const record = (key: string) => (init?: RequestInit) => {
+        seen[key] = (init?.headers as Record<string, string>)["PRIVATE-TOKEN"];
+        return key === "api" ? json([]) : new Response("x");
+    };
+    const fetch = fakeFetch({ "https://gl.test/api/": record("api"), "https://dl.test/": record("dl") });
+    const gitlab = createGitLabClient({ apiUrl: "https://gl.test", token: "t0k", timeoutMs: 1000, fetch });
+    await gitlab.listReleases("a/b");
+    await gitlab.downloadText("https://dl.test/SHA256SUMS");
+    expect(seen).toEqual({ api: "t0k", dl: undefined });
+});

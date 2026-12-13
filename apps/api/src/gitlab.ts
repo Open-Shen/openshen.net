@@ -29,6 +29,8 @@ export class GitLabError extends Error {
 
 export interface GitLabClientOptions {
     apiUrl: string;
+    /** Sent to the API only, never to asset downloads on other hosts. */
+    token?: string;
     timeoutMs: number;
     fetch?: typeof fetch;
 }
@@ -62,7 +64,8 @@ export function createGitLabClient(options: GitLabClientOptions): GitLabClient {
     return {
         async listReleases(projectPath) {
             const path = `/api/v4/projects/${encodeURIComponent(projectPath)}/releases?per_page=20`;
-            const res = await get(`${options.apiUrl}${path}`, { Accept: "application/json" });
+            const auth: Record<string, string> = options.token ? { "PRIVATE-TOKEN": options.token } : {};
+            const res = await get(`${options.apiUrl}${path}`, { Accept: "application/json", ...auth });
             if (!res.ok) throw new GitLabError(`GitLab answered ${res.status} for ${path}`, res.status);
             return (await res.json()) as GitLabRelease[];
         },

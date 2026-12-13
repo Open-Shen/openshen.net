@@ -5,6 +5,8 @@ export interface Config {
     githubToken: string | undefined;
     githubApiUrl: string;
     gitlabApiUrl: string;
+    /** Optional. gitlab.com rate-limits anonymous API calls per IP; read_api is enough. */
+    gitlabToken: string | undefined;
     /** How long a successful result is served before GitHub is asked again. */
     ttlMs: number;
     /** How long a result with a failed project is served before trying again. */
@@ -47,6 +49,7 @@ export function loadConfig(): Config {
         githubToken: process.env.GITHUB_TOKEN || undefined,
         githubApiUrl: (process.env.GITHUB_API_URL ?? "https://api.github.com").replace(/\/+$/, ""),
         gitlabApiUrl: (process.env.GITLAB_API_URL ?? "https://gitlab.com").replace(/\/+$/, ""),
+        gitlabToken: process.env.GITLAB_TOKEN || undefined,
         ttlMs: int("RELEASES_TTL_SECONDS", 600) * 1000,
         partialTtlMs: int("RELEASES_PARTIAL_TTL_SECONDS", 60) * 1000,
         timeoutMs: int("GITHUB_TIMEOUT_MS", 8000),

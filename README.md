@@ -202,6 +202,7 @@ The release API reads these environment variables:
 | `HOST`, `PORT` | `127.0.0.1`, `3001` | Where the API listens. |
 | `GITHUB_TOKEN` | none | Optional read-only token. Without it GitHub allows 60 requests an hour; the API needs about 6 every `RELEASES_TTL_SECONDS` (4 repositories for the site, plus the server and launcher again for autopatch's bin and compass streams), and conditional requests that answer 304 are free. |
 | `GITHUB_API_URL` | `https://api.github.com` | Point at the mock for local work. |
+| `GITLAB_TOKEN` | none | Optional token with `read_api`, sent only to the GitLab API. gitlab.com rate-limits anonymous calls per IP and answers the production server with 429 without one. |
 | `GITLAB_API_URL` | `https://gitlab.com` | Where autopatch's client and resources streams are read. Point at the mock for local work. |
 | `RELEASES_TTL_SECONDS` | `600` | How long a good result is served before asking GitHub again. |
 | `RELEASES_PARTIAL_TTL_SECONDS` | `60` | The same, when one project failed to load. |
