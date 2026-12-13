@@ -10,7 +10,7 @@ export GITHUB_TOKEN GITLAB_TOKEN GIT_TERMINAL_PROMPT=0
 MIRRORS=${MIRRORS:-"Open-Shen/client=ys4e/open-shen-client Open-Shen/protocol=ys4e/open-shen-protocol Open-Shen/resources=ys4e/open-shen-resources Open-Shen/tools=ys4e/open-shen-tools"}
 # ys4e/open-shen is public and Open Shen's history tracks resources/keys: check first.
 if [ "${MIRROR_OPEN_SHEN:-false}" = true ]; then
-    MIRRORS="$MIRRORS Magix-Archive/Open-Shen=ys4e/open-shen"
+    MIRRORS="$MIRRORS KingRainbow44/Open-Shen=ys4e/open-shen"
 fi
 GITHUB_URL=${GITHUB_URL:-https://github.com}
 GITLAB_URL=${GITLAB_URL:-https://gitlab.com}
